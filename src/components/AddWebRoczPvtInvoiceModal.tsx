@@ -72,14 +72,22 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
   // Two linked boxes: type the amount before GST, or type the total with GST — the other one
   // follows. The total is what gets saved on the invoice, exactly as shown.
   const [gross, setGross] = useState("");
-  const typeBase = (v: string) => { setAmount(v); const b = Math.max(0, Math.round(Number(v) || 0)); setGross(v === "" ? "" : String(b + Math.round((b * GST_PCT) / 100))); };
-  const typeGross = (v: string) => { setGross(v); const g = Math.max(0, Math.round(Number(v) || 0)); setAmount(v === "" ? "" : String(Math.round((g * 100) / (100 + GST_PCT)))); };
-  const total = Math.max(0, Math.round(Number(gross) || 0));
-  const base = Math.max(0, Math.round(Number(amount) || 0));
-  const gstAmount = Math.max(0, total - base);
+  // Currency: ₹ by default; CAD for a Canadian client — amounts then in CA$ (with cents) and the
+  // day's exchange rate gives the ₹ value kept in the books.
+  const [currency, setCurrency] = useState<"INR" | "CAD">("INR");
+  const [fxRate, setFxRate] = useState("");
+  const cad = currency === "CAD";
+  const rnd = (v: number) => (cad ? Math.round(v * 100) / 100 : Math.round(v));
+  const money = (v: number) => (cad ? "CA$" : "₹") + (v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const typeBase = (v: string) => { setAmount(v); const b = Math.max(0, rnd(Number(v) || 0)); setGross(v === "" ? "" : String(rnd(b + (b * GST_PCT) / 100))); };
+  const typeGross = (v: string) => { setGross(v); const g = Math.max(0, rnd(Number(v) || 0)); setAmount(v === "" ? "" : String(rnd((g * 100) / (100 + GST_PCT)))); };
+  const total = Math.max(0, rnd(Number(gross) || 0));
+  const base = Math.max(0, rnd(Number(amount) || 0));
+  const gstAmount = Math.max(0, rnd(total - base));
+  const rate = Number(fxRate) || 0;
   const [err, setErr] = useState("");
   // The button stays clickable; what is missing is explained instead of silently blocking.
-  const problem = base <= 0 ? "Enter the invoice amount." : "";
+  const problem = base <= 0 ? "Enter the invoice amount." : cad && !(rate > 0) ? "Enter the exchange rate (₹ for 1 CAD)." : "";
   const check = (e: React.SyntheticEvent) => { if (problem) e.preventDefault(); setErr(problem); };
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4" style={{ background: "rgba(16,19,34,.5)", backdropFilter: "blur(4px)" }} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -125,24 +133,35 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
             <p className="mt-1.5 text-[11.5px] text-[var(--muted)]">On the invoice: <b className="text-[var(--ink-2)]">{invoiceServiceNames(picked).join(", ") || DM_LINE}</b>{invoiceServiceNames(picked).length ? "" : " (nothing selected)"}</p>
           </div>
 
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block"><span className="eyebrow">Currency</span>
+              <select name="currency" value={currency} onChange={(e) => { setCurrency(e.target.value === "CAD" ? "CAD" : "INR"); setErr(""); }} className="select mt-1">
+                <option value="INR">₹ INR · Indian Rupee</option>
+                <option value="CAD">CA$ CAD · Canadian Dollar</option>
+              </select>
+            </label>
+            {cad && <label className="block"><span className="eyebrow">Exchange rate · 1 CAD = ₹</span><input name="fxRate" type="number" min={0} step="any" value={fxRate} onChange={(e) => { setFxRate(e.target.value); setErr(""); }} className={"input mt-1" + (err && cad && !(rate > 0) ? " !border-[var(--rose)]" : "")} placeholder="e.g. 61.50" /></label>}
+          </div>
+
           <div className="rounded-[12px] border border-[var(--line-2)] px-4 py-3" style={{ background: "color-mix(in srgb, var(--violet) 6%, white)" }}>
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
-                <span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Amount (₹) <span className="font-normal normal-case text-[var(--faint)]">before GST</span></span>
+                <span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Amount ({cad ? "CA$" : "₹"}) <span className="font-normal normal-case text-[var(--faint)]">before GST</span></span>
                 <input name="amount" type="number" min={0} step="any" value={amount} onChange={(e) => { typeBase(e.target.value); setErr(""); }} className={"input mt-1.5 !text-[17px] !font-extrabold tnum" + (err && base <= 0 ? " !border-[var(--rose)]" : "")} placeholder="0" />
               </label>
               <label className="block">
-                <span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Total (₹) <span className="font-normal normal-case text-[var(--faint)]">with GST</span></span>
+                <span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Total ({cad ? "CA$" : "₹"}) <span className="font-normal normal-case text-[var(--faint)]">with GST</span></span>
                 <input name="grandTotal" type="number" min={0} step="any" value={gross} onChange={(e) => { typeGross(e.target.value); setErr(""); }} className={"input mt-1.5 !text-[17px] !font-extrabold tnum" + (err && base <= 0 ? " !border-[var(--rose)]" : "")} placeholder="0" />
               </label>
             </div>
             <div className="mt-1.5 text-[11.5px] text-[var(--faint)]">Fill either box — the other is worked out. The invoice is saved with exactly the total shown.</div>
-            <div className="mt-2 flex items-center justify-between text-[12px] text-[var(--muted)]"><span>GST {GST_PCT}%</span><span className="tnum">{inr(gstAmount)}</span></div>
-            <div className="mt-1.5 flex items-center justify-between border-t border-[var(--line)] pt-1.5"><span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Invoice total</span><span className="text-[22px] font-extrabold tnum text-[var(--violet)]">{inr(total)}</span></div>
+            <div className="mt-2 flex items-center justify-between text-[12px] text-[var(--muted)]"><span>GST {GST_PCT}%</span><span className="tnum">{money(gstAmount)}</span></div>
+            <div className="mt-1.5 flex items-center justify-between border-t border-[var(--line)] pt-1.5"><span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Invoice total</span><span className="text-[22px] font-extrabold tnum text-[var(--violet)]">{money(total)}</span></div>
+            {cad && rate > 0 && total > 0 && <div className="mt-1 text-right text-[11.5px] text-[var(--muted)]">In ₹ for the books: <b className="text-[var(--ink-2)] tnum">{inr(Math.round(total * rate))}</b> (1 CAD = ₹{rate})</div>}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <label className="block"><span className="eyebrow">Amount received (optional)</span><input name="received" type="number" min={0} className="input mt-1" placeholder="0" /></label>
+            <label className="block"><span className="eyebrow">Amount received (optional){cad ? " · CA$" : ""}</span><input name="received" type="number" min={0} step="any" className="input mt-1" placeholder="0" /></label>
             <label className="block"><span className="eyebrow">Due date (optional)</span><input name="dueDate" type="date" className="input mt-1" /></label>
           </div>
           <div className="grid grid-cols-2 gap-3">

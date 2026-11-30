@@ -19129,6 +19129,10 @@ export namespace Prisma {
     taxAmount: number | null
     total: number | null
     received: number | null
+    fxRate: number | null
+    fxSubtotal: number | null
+    fxTax: number | null
+    fxTotal: number | null
   }
 
   export type SalesInvoiceSumAggregateOutputType = {
@@ -19137,6 +19141,10 @@ export namespace Prisma {
     taxAmount: number | null
     total: number | null
     received: number | null
+    fxRate: number | null
+    fxSubtotal: number | null
+    fxTax: number | null
+    fxTotal: number | null
   }
 
   export type SalesInvoiceMinAggregateOutputType = {
@@ -19171,6 +19179,11 @@ export namespace Prisma {
     clientState: string | null
     clientAddress: string | null
     placeOfSupply: string | null
+    currency: string | null
+    fxRate: number | null
+    fxSubtotal: number | null
+    fxTax: number | null
+    fxTotal: number | null
     onHold: boolean | null
     holdOn: string | null
     holdBy: string | null
@@ -19215,6 +19228,11 @@ export namespace Prisma {
     clientState: string | null
     clientAddress: string | null
     placeOfSupply: string | null
+    currency: string | null
+    fxRate: number | null
+    fxSubtotal: number | null
+    fxTax: number | null
+    fxTotal: number | null
     onHold: boolean | null
     holdOn: string | null
     holdBy: string | null
@@ -19259,6 +19277,11 @@ export namespace Prisma {
     clientState: number
     clientAddress: number
     placeOfSupply: number
+    currency: number
+    fxRate: number
+    fxSubtotal: number
+    fxTax: number
+    fxTotal: number
     onHold: number
     holdOn: number
     holdBy: number
@@ -19279,6 +19302,10 @@ export namespace Prisma {
     taxAmount?: true
     total?: true
     received?: true
+    fxRate?: true
+    fxSubtotal?: true
+    fxTax?: true
+    fxTotal?: true
   }
 
   export type SalesInvoiceSumAggregateInputType = {
@@ -19287,6 +19314,10 @@ export namespace Prisma {
     taxAmount?: true
     total?: true
     received?: true
+    fxRate?: true
+    fxSubtotal?: true
+    fxTax?: true
+    fxTotal?: true
   }
 
   export type SalesInvoiceMinAggregateInputType = {
@@ -19321,6 +19352,11 @@ export namespace Prisma {
     clientState?: true
     clientAddress?: true
     placeOfSupply?: true
+    currency?: true
+    fxRate?: true
+    fxSubtotal?: true
+    fxTax?: true
+    fxTotal?: true
     onHold?: true
     holdOn?: true
     holdBy?: true
@@ -19365,6 +19401,11 @@ export namespace Prisma {
     clientState?: true
     clientAddress?: true
     placeOfSupply?: true
+    currency?: true
+    fxRate?: true
+    fxSubtotal?: true
+    fxTax?: true
+    fxTotal?: true
     onHold?: true
     holdOn?: true
     holdBy?: true
@@ -19409,6 +19450,11 @@ export namespace Prisma {
     clientState?: true
     clientAddress?: true
     placeOfSupply?: true
+    currency?: true
+    fxRate?: true
+    fxSubtotal?: true
+    fxTax?: true
+    fxTotal?: true
     onHold?: true
     holdOn?: true
     holdBy?: true
@@ -19540,6 +19586,11 @@ export namespace Prisma {
     clientState: string | null
     clientAddress: string | null
     placeOfSupply: string | null
+    currency: string
+    fxRate: number
+    fxSubtotal: number
+    fxTax: number
+    fxTotal: number
     onHold: boolean
     holdOn: string
     holdBy: string
@@ -19603,6 +19654,11 @@ export namespace Prisma {
     clientState?: boolean
     clientAddress?: boolean
     placeOfSupply?: boolean
+    currency?: boolean
+    fxRate?: boolean
+    fxSubtotal?: boolean
+    fxTax?: boolean
+    fxTotal?: boolean
     onHold?: boolean
     holdOn?: boolean
     holdBy?: boolean
@@ -19650,6 +19706,11 @@ export namespace Prisma {
     clientState?: boolean
     clientAddress?: boolean
     placeOfSupply?: boolean
+    currency?: boolean
+    fxRate?: boolean
+    fxSubtotal?: boolean
+    fxTax?: boolean
+    fxTotal?: boolean
     onHold?: boolean
     holdOn?: boolean
     holdBy?: boolean
@@ -19695,6 +19756,11 @@ export namespace Prisma {
     clientState?: boolean
     clientAddress?: boolean
     placeOfSupply?: boolean
+    currency?: boolean
+    fxRate?: boolean
+    fxSubtotal?: boolean
+    fxTax?: boolean
+    fxTotal?: boolean
     onHold?: boolean
     holdOn?: boolean
     holdBy?: boolean
@@ -19740,6 +19806,11 @@ export namespace Prisma {
     clientState?: boolean
     clientAddress?: boolean
     placeOfSupply?: boolean
+    currency?: boolean
+    fxRate?: boolean
+    fxSubtotal?: boolean
+    fxTax?: boolean
+    fxTotal?: boolean
     onHold?: boolean
     holdOn?: boolean
     holdBy?: boolean
@@ -19752,7 +19823,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type SalesInvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "number" | "leadId" | "clientId" | "pipeline" | "company" | "billTo" | "contact" | "phone" | "email" | "items" | "openReceiptNo" | "openReceiptSentAt" | "openReceiptSentBy" | "subtotal" | "taxPct" | "taxAmount" | "total" | "received" | "paymentStatus" | "paymentProof" | "invoiceDoc" | "projectDate" | "paymentTerm" | "notes" | "issueDate" | "dueDate" | "clientGstin" | "clientState" | "clientAddress" | "placeOfSupply" | "onHold" | "holdOn" | "holdBy" | "approved" | "approvedBy" | "approvedAt" | "notesLog" | "nextFollowup" | "emailedAt" | "createdAt", ExtArgs["result"]["salesInvoice"]>
+  export type SalesInvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "number" | "leadId" | "clientId" | "pipeline" | "company" | "billTo" | "contact" | "phone" | "email" | "items" | "openReceiptNo" | "openReceiptSentAt" | "openReceiptSentBy" | "subtotal" | "taxPct" | "taxAmount" | "total" | "received" | "paymentStatus" | "paymentProof" | "invoiceDoc" | "projectDate" | "paymentTerm" | "notes" | "issueDate" | "dueDate" | "clientGstin" | "clientState" | "clientAddress" | "placeOfSupply" | "currency" | "fxRate" | "fxSubtotal" | "fxTax" | "fxTotal" | "onHold" | "holdOn" | "holdBy" | "approved" | "approvedBy" | "approvedAt" | "notesLog" | "nextFollowup" | "emailedAt" | "createdAt", ExtArgs["result"]["salesInvoice"]>
   export type SalesInvoiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     payments?: boolean | SalesInvoice$paymentsArgs<ExtArgs>
     client?: boolean | SalesInvoice$clientArgs<ExtArgs>
@@ -19803,6 +19874,11 @@ export namespace Prisma {
       clientState: string | null
       clientAddress: string | null
       placeOfSupply: string | null
+      currency: string
+      fxRate: number
+      fxSubtotal: number
+      fxTax: number
+      fxTotal: number
       onHold: boolean
       holdOn: string
       holdBy: string
@@ -20269,6 +20345,11 @@ export namespace Prisma {
     readonly clientState: FieldRef<"SalesInvoice", 'String'>
     readonly clientAddress: FieldRef<"SalesInvoice", 'String'>
     readonly placeOfSupply: FieldRef<"SalesInvoice", 'String'>
+    readonly currency: FieldRef<"SalesInvoice", 'String'>
+    readonly fxRate: FieldRef<"SalesInvoice", 'Float'>
+    readonly fxSubtotal: FieldRef<"SalesInvoice", 'Float'>
+    readonly fxTax: FieldRef<"SalesInvoice", 'Float'>
+    readonly fxTotal: FieldRef<"SalesInvoice", 'Float'>
     readonly onHold: FieldRef<"SalesInvoice", 'Boolean'>
     readonly holdOn: FieldRef<"SalesInvoice", 'String'>
     readonly holdBy: FieldRef<"SalesInvoice", 'String'>
@@ -55793,6 +55874,11 @@ export namespace Prisma {
     clientState: 'clientState',
     clientAddress: 'clientAddress',
     placeOfSupply: 'placeOfSupply',
+    currency: 'currency',
+    fxRate: 'fxRate',
+    fxSubtotal: 'fxSubtotal',
+    fxTax: 'fxTax',
+    fxTotal: 'fxTotal',
     onHold: 'onHold',
     holdOn: 'holdOn',
     holdBy: 'holdBy',
@@ -57562,6 +57648,11 @@ export namespace Prisma {
     clientState?: StringNullableFilter<"SalesInvoice"> | string | null
     clientAddress?: StringNullableFilter<"SalesInvoice"> | string | null
     placeOfSupply?: StringNullableFilter<"SalesInvoice"> | string | null
+    currency?: StringFilter<"SalesInvoice"> | string
+    fxRate?: FloatFilter<"SalesInvoice"> | number
+    fxSubtotal?: FloatFilter<"SalesInvoice"> | number
+    fxTax?: FloatFilter<"SalesInvoice"> | number
+    fxTotal?: FloatFilter<"SalesInvoice"> | number
     onHold?: BoolFilter<"SalesInvoice"> | boolean
     holdOn?: StringFilter<"SalesInvoice"> | string
     holdBy?: StringFilter<"SalesInvoice"> | string
@@ -57608,6 +57699,11 @@ export namespace Prisma {
     clientState?: SortOrderInput | SortOrder
     clientAddress?: SortOrderInput | SortOrder
     placeOfSupply?: SortOrderInput | SortOrder
+    currency?: SortOrder
+    fxRate?: SortOrder
+    fxSubtotal?: SortOrder
+    fxTax?: SortOrder
+    fxTotal?: SortOrder
     onHold?: SortOrder
     holdOn?: SortOrder
     holdBy?: SortOrder
@@ -57657,6 +57753,11 @@ export namespace Prisma {
     clientState?: StringNullableFilter<"SalesInvoice"> | string | null
     clientAddress?: StringNullableFilter<"SalesInvoice"> | string | null
     placeOfSupply?: StringNullableFilter<"SalesInvoice"> | string | null
+    currency?: StringFilter<"SalesInvoice"> | string
+    fxRate?: FloatFilter<"SalesInvoice"> | number
+    fxSubtotal?: FloatFilter<"SalesInvoice"> | number
+    fxTax?: FloatFilter<"SalesInvoice"> | number
+    fxTotal?: FloatFilter<"SalesInvoice"> | number
     onHold?: BoolFilter<"SalesInvoice"> | boolean
     holdOn?: StringFilter<"SalesInvoice"> | string
     holdBy?: StringFilter<"SalesInvoice"> | string
@@ -57703,6 +57804,11 @@ export namespace Prisma {
     clientState?: SortOrderInput | SortOrder
     clientAddress?: SortOrderInput | SortOrder
     placeOfSupply?: SortOrderInput | SortOrder
+    currency?: SortOrder
+    fxRate?: SortOrder
+    fxSubtotal?: SortOrder
+    fxTax?: SortOrder
+    fxTotal?: SortOrder
     onHold?: SortOrder
     holdOn?: SortOrder
     holdBy?: SortOrder
@@ -57755,6 +57861,11 @@ export namespace Prisma {
     clientState?: StringNullableWithAggregatesFilter<"SalesInvoice"> | string | null
     clientAddress?: StringNullableWithAggregatesFilter<"SalesInvoice"> | string | null
     placeOfSupply?: StringNullableWithAggregatesFilter<"SalesInvoice"> | string | null
+    currency?: StringWithAggregatesFilter<"SalesInvoice"> | string
+    fxRate?: FloatWithAggregatesFilter<"SalesInvoice"> | number
+    fxSubtotal?: FloatWithAggregatesFilter<"SalesInvoice"> | number
+    fxTax?: FloatWithAggregatesFilter<"SalesInvoice"> | number
+    fxTotal?: FloatWithAggregatesFilter<"SalesInvoice"> | number
     onHold?: BoolWithAggregatesFilter<"SalesInvoice"> | boolean
     holdOn?: StringWithAggregatesFilter<"SalesInvoice"> | string
     holdBy?: StringWithAggregatesFilter<"SalesInvoice"> | string
@@ -61857,6 +61968,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -61903,6 +62019,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -61947,6 +62068,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -61993,6 +62119,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -62038,6 +62169,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -62081,6 +62217,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -62125,6 +62266,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -66384,6 +66530,17 @@ export namespace Prisma {
     amount?: SortOrder
   }
 
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type PaymentListRelationFilter = {
     every?: PaymentWhereInput
     some?: PaymentWhereInput
@@ -66426,6 +66583,11 @@ export namespace Prisma {
     clientState?: SortOrder
     clientAddress?: SortOrder
     placeOfSupply?: SortOrder
+    currency?: SortOrder
+    fxRate?: SortOrder
+    fxSubtotal?: SortOrder
+    fxTax?: SortOrder
+    fxTotal?: SortOrder
     onHold?: SortOrder
     holdOn?: SortOrder
     holdBy?: SortOrder
@@ -66444,6 +66606,10 @@ export namespace Prisma {
     taxAmount?: SortOrder
     total?: SortOrder
     received?: SortOrder
+    fxRate?: SortOrder
+    fxSubtotal?: SortOrder
+    fxTax?: SortOrder
+    fxTotal?: SortOrder
   }
 
   export type SalesInvoiceMaxOrderByAggregateInput = {
@@ -66478,6 +66644,11 @@ export namespace Prisma {
     clientState?: SortOrder
     clientAddress?: SortOrder
     placeOfSupply?: SortOrder
+    currency?: SortOrder
+    fxRate?: SortOrder
+    fxSubtotal?: SortOrder
+    fxTax?: SortOrder
+    fxTotal?: SortOrder
     onHold?: SortOrder
     holdOn?: SortOrder
     holdBy?: SortOrder
@@ -66522,6 +66693,11 @@ export namespace Prisma {
     clientState?: SortOrder
     clientAddress?: SortOrder
     placeOfSupply?: SortOrder
+    currency?: SortOrder
+    fxRate?: SortOrder
+    fxSubtotal?: SortOrder
+    fxTax?: SortOrder
+    fxTotal?: SortOrder
     onHold?: SortOrder
     holdOn?: SortOrder
     holdBy?: SortOrder
@@ -66540,6 +66716,26 @@ export namespace Prisma {
     taxAmount?: SortOrder
     total?: SortOrder
     received?: SortOrder
+    fxRate?: SortOrder
+    fxSubtotal?: SortOrder
+    fxTax?: SortOrder
+    fxTotal?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type SalesInvoiceScalarRelationFilter = {
@@ -66990,17 +67186,6 @@ export namespace Prisma {
     slot?: SortOrder
   }
 
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type SeoAnalyticsClientIdMonthCompoundUniqueInput = {
     clientId: string
     month: string
@@ -67086,22 +67271,6 @@ export namespace Prisma {
     gaSessions?: SortOrder
     gaBounce?: SortOrder
     gaConversions?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type SeoBlogSlotClientIdMonthSlotCompoundUniqueInput = {
@@ -70145,6 +70314,14 @@ export namespace Prisma {
     connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type PaymentUpdateManyWithoutInvoiceNestedInput = {
     create?: XOR<PaymentCreateWithoutInvoiceInput, PaymentUncheckedCreateWithoutInvoiceInput> | PaymentCreateWithoutInvoiceInput[] | PaymentUncheckedCreateWithoutInvoiceInput[]
     connectOrCreate?: PaymentCreateOrConnectWithoutInvoiceInput | PaymentCreateOrConnectWithoutInvoiceInput[]
@@ -70389,14 +70566,6 @@ export namespace Prisma {
     create?: XOR<ClientCreateWithoutSeoAnalyticsInput, ClientUncheckedCreateWithoutSeoAnalyticsInput>
     connectOrCreate?: ClientCreateOrConnectWithoutSeoAnalyticsInput
     connect?: ClientWhereUniqueInput
-  }
-
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type ClientUpdateOneRequiredWithoutSeoAnalyticsNestedInput = {
@@ -73520,6 +73689,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -73564,6 +73738,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -74529,6 +74708,11 @@ export namespace Prisma {
     clientState?: StringNullableFilter<"SalesInvoice"> | string | null
     clientAddress?: StringNullableFilter<"SalesInvoice"> | string | null
     placeOfSupply?: StringNullableFilter<"SalesInvoice"> | string | null
+    currency?: StringFilter<"SalesInvoice"> | string
+    fxRate?: FloatFilter<"SalesInvoice"> | number
+    fxSubtotal?: FloatFilter<"SalesInvoice"> | number
+    fxTax?: FloatFilter<"SalesInvoice"> | number
+    fxTotal?: FloatFilter<"SalesInvoice"> | number
     onHold?: BoolFilter<"SalesInvoice"> | boolean
     holdOn?: StringFilter<"SalesInvoice"> | string
     holdBy?: StringFilter<"SalesInvoice"> | string
@@ -77525,6 +77709,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -77570,6 +77759,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -77629,6 +77823,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -77674,6 +77873,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -86444,6 +86648,11 @@ export namespace Prisma {
     clientState?: string | null
     clientAddress?: string | null
     placeOfSupply?: string | null
+    currency?: string
+    fxRate?: number
+    fxSubtotal?: number
+    fxTax?: number
+    fxTotal?: number
     onHold?: boolean
     holdOn?: string
     holdBy?: string
@@ -86932,6 +87141,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -86976,6 +87190,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string
@@ -87020,6 +87239,11 @@ export namespace Prisma {
     clientState?: NullableStringFieldUpdateOperationsInput | string | null
     clientAddress?: NullableStringFieldUpdateOperationsInput | string | null
     placeOfSupply?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    fxRate?: FloatFieldUpdateOperationsInput | number
+    fxSubtotal?: FloatFieldUpdateOperationsInput | number
+    fxTax?: FloatFieldUpdateOperationsInput | number
+    fxTotal?: FloatFieldUpdateOperationsInput | number
     onHold?: BoolFieldUpdateOperationsInput | boolean
     holdOn?: StringFieldUpdateOperationsInput | string
     holdBy?: StringFieldUpdateOperationsInput | string

@@ -322,6 +322,13 @@ model SalesInvoice {
   clientState   String?   @default("36-Telangana")
   clientAddress String?
   placeOfSupply String?   @default("36-Telangana")
+  // Billed in another currency (e.g. CAD): subtotal / taxAmount / total / received stay in ₹ (the
+  // books, reports, GST report); the invoice itself shows these amounts in that currency.
+  currency      String    @default("INR")
+  fxRate        Float     @default(1) // ₹ for 1 unit of the currency (the rate used on the invoice)
+  fxSubtotal    Float     @default(0)
+  fxTax         Float     @default(0)
+  fxTotal       Float     @default(0)
   // Accounts "Hold" pipeline: an invoice put on hold (payment on hold) — out of Payment Reminders
   onHold        Boolean   @default(false)
   holdOn        String    @default("") // YYYY-MM-DD it was put on hold

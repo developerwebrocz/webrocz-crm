@@ -111,10 +111,27 @@ export async function addWebRoczPvtInvoice(_prev: PvtInvoiceResult, fd: FormData
   const taxPct = client.gstRate > 0 ? client.gstRate : GST_PCT;
   // The total on the invoice is exactly the "Total with GST" typed on the form; the taxable
   // amount and GST are worked back from it (no rupee gained or lost to rounding).
-  const total = typedTotal > 0 ? typedTotal : typedBase + Math.round((typedBase * taxPct) / 100);
-  const base = typedTotal > 0 ? Math.round((typedTotal * 100) / (100 + taxPct)) : typedBase;
+  // Billed in another currency (CAD): the amounts typed are in that currency (with cents) and are
+  // kept on the invoice as they are; the ₹ values (× the exchange rate) go to the books / reports.
+  const currency = s(fd, "currency") === "CAD" ? "CAD" : "INR";
+  const fxRate = currency === "INR" ? 1 : parseFloat(s(fd, "fxRate").replace(/[^\d.]/g, ""));
+  if (currency !== "INR" && !(fxRate > 0)) return { error: "Enter the exchange rate (₹ for 1 CAD)." };
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  const f2 = (k: string) => { const v = parseFloat(s(fd, k).replace(/[^\d.-]/g, "")); return Number.isFinite(v) ? Math.max(0, r2(v)) : 0; };
+  let total: number, base: number, fxSubtotal = 0, fxTax = 0, fxTotal = 0;
+  if (currency === "INR") {
+    total = typedTotal > 0 ? typedTotal : typedBase + Math.round((typedBase * taxPct) / 100);
+    base = typedTotal > 0 ? Math.round((typedTotal * 100) / (100 + taxPct)) : typedBase;
+  } else {
+    const fb = f2("amount"), ft = f2("grandTotal");
+    fxTotal = ft > 0 ? ft : r2(fb + (fb * taxPct) / 100);
+    fxSubtotal = ft > 0 ? r2((ft * 100) / (100 + taxPct)) : fb;
+    fxTax = r2(fxTotal - fxSubtotal);
+    total = Math.round(fxTotal * fxRate);
+    base = Math.round(fxSubtotal * fxRate);
+  }
   const taxAmount = total - base;
-  const received = Math.min(Math.max(0, n(fd, "received")), total);
+  const received = Math.min(Math.max(0, currency === "INR" ? n(fd, "received") : Math.round(f2("received") * fxRate)), total);
   const due = /^\d{4}-\d{2}-\d{2}$/.test(s(fd, "dueDate")) ? s(fd, "dueDate") : (() => { const d = new Date(issueDate + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 15); return d.toISOString().slice(0, 10); })();
   const state = stateFromGstin(gstin);
   const description = s(fd, "desc");
@@ -128,6 +145,7 @@ export async function addWebRoczPvtInvoice(_prev: PvtInvoiceResult, fd: FormData
       // or one "Digital Marketing Services" line when none was chosen
       items: JSON.stringify(buildDmInvoiceItems(fd.getAll("services").map((v) => String(v)), base)),
       subtotal: base, taxPct, taxAmount, total, received, paymentProof: proofUrl, invoiceDoc: invoiceDocUrl,
+      ...(currency !== "INR" ? { currency, fxRate, fxSubtotal, fxTax, fxTotal } : {}),
       paymentStatus: received >= total ? "Fully Received" : received > 0 ? "Partially Received" : "Pending",
       issueDate, dueDate: due, projectDate, paymentTerm,
       ...(description ? { notes: description } : {}),

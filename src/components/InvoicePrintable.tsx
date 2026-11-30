@@ -2,11 +2,35 @@ import { SELLER, amountInWords, companySeller } from "@/lib/domain";
 import { dmInvoiceLines } from "@/lib/webrocz-services";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const inr = (v: number) => "₨ " + (v || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// (money is formatted inside the component — ₨ by default, the invoice currency when billed in another one)
 
 // The printable GST/Non-GST tax invoice — shared by the in-app invoice page and the
 // public share link so both render identically. Pure markup (no hooks), server-safe.
-export default function InvoicePrintable({ invoice }: { invoice: any }) {
+export default function InvoicePrintable({ invoice: raw }: { invoice: any }) {
+  // An invoice billed in another currency (e.g. CAD): the CRM keeps its ₹ value for the books,
+  // the invoice shows the amounts in that currency (exact, with cents) and the rate used.
+  const fx = !!raw.currency && raw.currency !== "INR" && raw.fxRate > 0;
+  const r2 = (v: number) => Math.round((v || 0) * 100) / 100;
+  const R = fx ? r2 : Math.round;
+  const invoice: any = fx ? {
+    ...raw,
+    subtotal: raw.fxSubtotal, taxAmount: raw.fxTax, total: raw.fxTotal, received: r2((raw.received || 0) / raw.fxRate),
+    itemsArr: (() => {
+      const lines = (raw.itemsArr ?? []).map((x: any) => ({ ...x, rate: r2((x.rate || 0) / raw.fxRate), amount: r2((x.amount || 0) / raw.fxRate) }));
+      const priced = lines.filter((x: any) => x.amount > 0);
+      if (priced.length === 1) { priced[0].amount = raw.fxSubtotal; priced[0].rate = raw.fxSubtotal; } // one price: exactly the saved amount
+      return lines;
+    })(),
+  } : raw;
+  const sym = fx ? (raw.currency === "CAD" ? "CA$ " : `${raw.currency} `) : "₨ ";
+  const inr = (v: number) => sym + (v || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const words = (v: number) => {
+    if (!fx) return amountInWords(v);
+    const whole = Math.floor(r2(v)), cents = Math.round((r2(v) - whole) * 100);
+    const w = (x: number) => amountInWords(x).replace(/ Rupees only$/, "");
+    const unit = raw.currency === "CAD" ? "Canadian Dollars" : raw.currency;
+    return `${w(whole)} ${unit}${cents ? ` and ${w(cents)} Cents` : ""} only`;
+  };
   // Web Rocz and Web Rocz Pvt Ltd (digital marketing): the invoice lists the services that
   // were ticked / added for it, or one "Digital Marketing Services" line when none was chosen
   // (rule in lib/webrocz-services). Web Solutions prints its saved lines as they are.
@@ -26,7 +50,7 @@ export default function InvoicePrintable({ invoice }: { invoice: any }) {
   const intraState = (invoice.clientState || seller.state) === seller.state;
   const hasGst = invoice.taxPct > 0 && invoice.company !== "WEB_SOLUTIONS"; // Web Solutions is non-GST → hide the GST column, tax split, and "Tax" in the title
   const halfPct = invoice.taxPct / 2;
-  const halfTax = Math.round(invoice.taxAmount / 2);
+  const halfTax = R(invoice.taxAmount / 2);
   const V = "var(--violet)";
 
   return (
@@ -83,7 +107,7 @@ export default function InvoicePrintable({ invoice }: { invoice: any }) {
             // GST of each line; the last priced line takes what is left of the invoice's saved
             // GST, so the lines always add up to the Total row (no stray rupee from rounding).
             const pricedIdx = items.map((x: any, k: number) => (x.amount > 0 ? k : -1)).filter((k: number) => k >= 0);
-            const lineGst = (x: any) => Math.round((x.amount * invoice.taxPct) / 100);
+            const lineGst = (x: any) => R((x.amount * invoice.taxPct) / 100);
             const before = pricedIdx.filter((k: number) => k < i).reduce((t: number, k: number) => t + lineGst(items[k]), 0);
             const linesMatch = items.reduce((t: number, x: any) => t + (x.amount || 0), 0) === invoice.subtotal;
             const gst = linesMatch && i === pricedIdx[pricedIdx.length - 1] ? invoice.taxAmount - before : lineGst(it);
@@ -122,7 +146,7 @@ export default function InvoicePrintable({ invoice }: { invoice: any }) {
       <div className="grid grid-cols-2 border-t border-[var(--line)]">
         <div className="border-r border-[var(--line)]">
           <Bar>Invoice Amount In Words</Bar>
-          <div className="px-4 py-3 text-[12px] font-medium italic">{amountInWords(invoice.total)}</div>
+          <div className="px-4 py-3 text-[12px] font-medium italic">{words(invoice.total)}</div>
         </div>
         <div>
           <Bar>Amounts</Bar>
@@ -131,6 +155,8 @@ export default function InvoicePrintable({ invoice }: { invoice: any }) {
             <Row k="Total" v={inr(invoice.total)} bold />
             <Row k="Received" v={inr(invoice.received || 0)} />
             <Row k="Balance" v={inr(balance)} />
+            {/* billed in another currency: the rate used and the value in rupees (for GST) */}
+            {fx && <div className="mt-1 border-t border-[var(--line)] pt-1 text-[11px] text-[var(--muted)]">Exchange rate: 1 {raw.currency} = ₹{raw.fxRate.toLocaleString("en-IN", { maximumFractionDigits: 4 })} · Total in INR: ₹{(raw.total || 0).toLocaleString("en-IN")}</div>}
           </div>
         </div>
       </div>
