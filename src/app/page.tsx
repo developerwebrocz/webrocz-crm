@@ -53,6 +53,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
   }
   if (ADMIN_ROLES.includes(user.role)) {
     const period = (typeof sp.period === "string" ? sp.period : "month") as PeriodKey;
+    // Sub Admin: accounts are hidden — agency overview only, no finance blocks.
+    if (user.role !== "SUPER_ADMIN") return <AgencyDashboard period={period} hideFinance />;
     // Super Admin sees the agency overview AND the full Accountant / Finance dashboard below it
     // (same view the Accountant gets) — one place for the whole business + finance.
     const [fin, reminders] = await Promise.all([getAccountantDashboard(), getPaymentReminders(user.role)]);

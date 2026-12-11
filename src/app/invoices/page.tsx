@@ -8,7 +8,7 @@ import { getClientDomains } from "@/lib/webrocz-queries";
 
 export const dynamic = "force-dynamic";
 
-const DASH_ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"];
+const DASH_ROLES = ["SUPER_ADMIN", "ACCOUNTANT"];
 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ [k: string]: string | string[] | undefined }> }) {
   const user = await getCurrentUser();

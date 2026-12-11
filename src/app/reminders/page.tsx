@@ -7,7 +7,7 @@ import PaymentReminders from "@/components/PaymentReminders";
 export const dynamic = "force-dynamic";
 
 // Payment Reminders — the accounts team's reminder pipeline: Overdue → Today → This week → Later.
-const ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"];
+const ROLES = ["SUPER_ADMIN", "ACCOUNTANT"];
 
 export default async function RemindersPage() {
   const user = await getCurrentUser();

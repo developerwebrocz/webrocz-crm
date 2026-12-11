@@ -164,9 +164,9 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
       { href: "/reports", label: "Reports", icon: FileBarChart },
       { href: "/team", label: "Team", icon: UsersRound },
       { href: "/hiring", label: "Hiring", icon: UserPlus },
-      { href: "/billing", label: "Billing", icon: Wallet },
+      ...(user.role === "SUPER_ADMIN" ? [{ href: "/billing", label: "Billing", icon: Wallet }] : []), // accounts hidden from the Sub Admin
     ] });
-    groups.push(...financeGroups); // Super/Sub Admin also oversee the accountant finance suite
+    if (user.role === "SUPER_ADMIN") groups.push(...financeGroups); // Super Admin also oversees the accountant finance suite (hidden from the Sub Admin)
   } else if (isSales) {
     // Sales team → clean, pipeline-only sidebar (Sales group already added above).
   } else if (isAccountant) {

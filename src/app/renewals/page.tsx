@@ -6,7 +6,7 @@ import CompanyNav from "@/components/CompanyNav";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 // Website renewals belong to the website companies. In a company hub the list is pre-scoped:
 // Web Solutions → non-GST websites, Web Rocz Pvt Ltd → GST websites.

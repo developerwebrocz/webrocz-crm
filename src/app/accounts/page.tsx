@@ -5,7 +5,7 @@ import FinanceClients from "@/components/FinanceClients";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 export default async function FinanceClientsPage() {
   const user = await getCurrentUser();

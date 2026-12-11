@@ -9,7 +9,7 @@ import { BackButton } from "@/components/NavTrail";
 export const dynamic = "force-dynamic";
 
 // One payment receipt: send it to the client (WhatsApp / PDF / link) and see it as the client will.
-const ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"];
+const ROLES = ["SUPER_ADMIN", "ACCOUNTANT"];
 
 export default async function ReceiptPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ [k: string]: string | string[] | undefined }> }) {
   const user = await getCurrentUser();

@@ -6,7 +6,7 @@ import InvoiceView from "@/components/InvoiceView";
 export const dynamic = "force-dynamic";
 
 // /invoices is the accountant + Super Admin area. Sales see their own invoice at /sales/[id]/invoice.
-const VIEW_ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"];
+const VIEW_ROLES = ["SUPER_ADMIN", "ACCOUNTANT"];
 
 export default async function InvoiceByIdPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ [k: string]: string | string[] | undefined }> }) {
   const user = await getCurrentUser();

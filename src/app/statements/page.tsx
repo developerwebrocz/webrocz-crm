@@ -5,7 +5,7 @@ import FinanceReports from "@/components/FinanceReports";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 // Resolve a named period (Indian FY = Apr–Mar) into a [from, to] date range.
 function bounds(period: string, spFrom: string, spTo: string): [string, string] {

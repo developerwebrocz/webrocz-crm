@@ -1,4 +1,6 @@
 import { getBillingMatrix, currentMonthKey } from "@/lib/queries";
+import { getCurrentUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { toggleMonthPayment } from "@/app/actions";
 import { inr, inrShort } from "@/lib/domain";
 import { Avatar, Card, Eyebrow, PageHeader, ServiceChips } from "@/components/ui";
@@ -8,6 +10,9 @@ import { Check, IndianRupee, CircleCheck, Clock } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function BillingPage({ searchParams }: PageProps<"/billing">) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (user.role !== "SUPER_ADMIN") redirect("/"); // accounts are hidden from the Sub Admin
   const sp = await searchParams;
   const selMonth = typeof sp.month === "string" ? sp.month : currentMonthKey();
   const selYear = parseInt(selMonth.slice(0, 4), 10);

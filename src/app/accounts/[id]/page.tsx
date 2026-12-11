@@ -6,7 +6,7 @@ import { getWebRoczClientServices } from "@/lib/webrocz-queries";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 export default async function FinanceClientDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ [k: string]: string | string[] | undefined }> }) {
   const user = await getCurrentUser();

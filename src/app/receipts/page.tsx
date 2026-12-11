@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 // Receipts — one for every amount received; "To send" is what still has to go to the client.
 // ?company=WEB_ROCZ shows one billing company (opened from that company's menu).
-const ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"];
+const ROLES = ["SUPER_ADMIN", "ACCOUNTANT"];
 
 export default async function ReceiptsPage({ searchParams }: { searchParams: Promise<{ [k: string]: string | string[] | undefined }> }) {
   const user = await getCurrentUser();

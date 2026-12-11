@@ -6,7 +6,7 @@ import CompanyNav from "@/components/CompanyNav";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 // URL slug → company key. One pipeline page per billing entity.
 const SLUG_TO_COMPANY: Record<string, string> = {

@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 // Hold — under each company (Web Solutions / Web Rocz / Web Rocz Pvt Ltd → Hold): the invoices
 // moved to hold (Invoices → open the client → Move to Hold). They are out of Payment Reminders
 // until taken off hold here or on the invoice.
-const ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"];
+const ROLES = ["SUPER_ADMIN", "ACCOUNTANT"];
 const inr = (v: number) => "₹" + (v || 0).toLocaleString("en-IN");
 const fmt = (iso: string) => { if (!iso) return "—"; const [y, m, d] = iso.split("-"); return `${d}-${m}-${y}`; };
 

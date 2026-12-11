@@ -5,7 +5,7 @@ import FinanceClients from "@/components/FinanceClients";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 // Finance → DM Clients: every Digital Marketing client (across GST + non-GST), with follow-ups.
 export default async function DmClientsPage() {

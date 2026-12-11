@@ -6,7 +6,7 @@ import ExpensesBoard from "@/components/ExpensesBoard";
 export const dynamic = "force-dynamic";
 
 // Accountants record expenses here; the profit view (/profit-loss) is Super Admin only.
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 export default async function ExpensesPage() {
   const user = await getCurrentUser();

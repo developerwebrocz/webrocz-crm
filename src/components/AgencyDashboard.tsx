@@ -11,7 +11,7 @@ import { Megaphone, TrendingUp, TrendingDown, Trophy } from "lucide-react";
 const DEPT_BAR: Record<string, string> = { SEO: "var(--emerald)", DESIGN: "var(--violet)", VIDEO: "#f97316", ACCOUNT: "var(--ink)" };
 const DEPT_LABEL: Record<string, string> = { SEO: "SEO", DESIGN: "Design · SMO", VIDEO: "Video", ACCOUNT: "Account management" };
 
-export default async function AgencyDashboard({ period }: { period: PeriodKey }) {
+export default async function AgencyDashboard({ period, hideFinance = false }: { period: PeriodKey; hideFinance?: boolean }) {
   const d = await getDashboard(period);
   const gone = monthGonePct();
   const today = now();
@@ -128,7 +128,7 @@ export default async function AgencyDashboard({ period }: { period: PeriodKey })
       </div>
 
       {/* Sales & Finance — Super Admin summary (pipeline + invoices at a glance) */}
-      <SalesFinanceOverview />
+      {!hideFinance && <SalesFinanceOverview />}
 
       {/* Row 2 — four department cards */}
       <div className="grid gap-4 xl:grid-cols-4 md:grid-cols-2">

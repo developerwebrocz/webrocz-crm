@@ -5,7 +5,7 @@ import PaymentsPipeline from "@/components/PaymentsPipeline";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ALLOWED = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 // Payments pipeline: clients with payment pending / fully received, and the daily collection
 // by accountant. (The older plain ledger lives on in components/FinancePayments.tsx.)
