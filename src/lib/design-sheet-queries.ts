@@ -26,7 +26,7 @@ export type SheetRow = { key: string; date: string; designerId: string; designer
 
 // `kind`: the designers (default) or the video editors — the same sheet for both teams.
 // Video: "assigned by" comes from the video task, else the client videos (shoots) the lead gave.
-export async function getDesignSheet(f: { period?: string; client?: string; designer?: string }, kind: "DESIGN" | "VIDEO" = "DESIGN") {
+export async function getDesignSheet(f: { period?: string; client?: string; designer?: string }, kind: "DESIGN" | "VIDEO" | "SEO" = "DESIGN") {
   const today = todayIST();
   const period = SHEET_PERIODS.some((p) => p.key === f.period) ? f.period! : "today";
   const dow = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7; // Monday = 0
@@ -35,7 +35,7 @@ export async function getDesignSheet(f: { period?: string; client?: string; desi
     : period === "month" ? { from: `${today.slice(0, 7)}-01`, to: today }
     : { from: today, to: today };
 
-  const designers = await prisma.user.findMany({ where: { role: kind === "VIDEO" ? "EDITOR" : "DESIGNER", active: true }, select: { id: true, name: true, teamLead: true }, orderBy: { name: "asc" } });
+  const designers = await prisma.user.findMany({ where: { role: kind === "SEO" ? { in: ["SEO", "SEO_HEAD"] } : kind === "VIDEO" ? "EDITOR" : "DESIGNER", active: true }, select: { id: true, name: true, teamLead: true }, orderBy: { name: "asc" } });
   const ids = designers.map((d) => d.id);
   const nameOf = new Map(designers.map((d) => [d.id, d.name]));
 
@@ -91,7 +91,7 @@ export async function getDesignSheet(f: { period?: string; client?: string; desi
     orderBy: { date: "desc" },
   });
   for (const u of reported) {
-    const kindLabel = WORK_TYPES.find((w) => w.v === u.workType)?.l.replace(/ \((SMO|Video)\)$/, "") ?? u.workType;
+    const kindLabel = WORK_TYPES.find((w) => w.v === u.workType)?.l.replace(/ \((SMO|Video|SEO)\)$/, "") ?? u.workType;
     const client = u.client?.name ?? u.clientLabel ?? "";
     const t = taskFor(u.userId, client);
     if (t) usedTasks.add(t.id);
@@ -137,6 +137,8 @@ export async function getDesignSheet(f: { period?: string; client?: string; desi
     .sort((a, b) => b.date.localeCompare(a.date) || a.designer.localeCompare(b.designer) || a.client.localeCompare(b.client));
 
   const entered = new Set(counts.filter((c) => c.date === today).map((c) => c.userId));
+  // SEO team log only in Update Work — an entry today counts as updated
+  if (kind === "SEO") for (const u of reported) if (todayIST(u.date) === today) entered.add(u.userId);
   const people = designers.map((d) => ({
     id: d.id, name: d.name, lead: !!d.teamLead,
     total: inClient.filter((r) => r.designerId === d.id).reduce((s, r) => s + (r.count ?? 0), 0),

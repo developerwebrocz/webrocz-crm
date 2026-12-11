@@ -128,6 +128,7 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
     groups.push(...salesGroups);
     groups.push({ label: "Marketing", items: [
       { href: "/seo", label: "SEO Performance", icon: Search },
+      { href: "/seo-report", label: "SEO Work Report", icon: FileBarChart },
       { href: "/ads", label: "Meta Ads", icon: Megaphone },
       { href: "/google-ads", label: "Google Ads", icon: Target },
       { href: "/smo", label: "SM Posts", icon: Images },
@@ -226,9 +227,9 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
     if (isShooter || (isEditor && myShoots)) work.push({ href: "/shoots", label: "My Shoots", icon: Camera });
     if (isDev) work.push({ href: "/projects", label: "Developer Team", icon: Code2 });
     work.push({ href: "/tasks", label: "My Tasks", icon: ListChecks, badge: taskCount || undefined });
-    // SEO team log their work inside SEO Performance, so no separate "Update Work"/"Approvals" clutter.
-    // (the Studio X head works from the shoots board, so no "Update Work" there either)
-    if (!isSeo && !isStudioHead) work.push({ href: "/updates", label: "Update Work", icon: ClipboardList });
+    // SEO team: Update Work (daily work log, shown in the SEO Work Report); no "Approvals" for them.
+    // (the Studio X head works from the shoots board, so no "Update Work" there)
+    if (!isStudioHead) work.push({ href: "/updates", label: "Update Work", icon: ClipboardList });
     if (isHead && !isSeo) work.push({ href: "/approvals", label: "Approvals", icon: ClipboardCheck, badge: approvalsCount || undefined });
     work.push({ href: "/reports", label: "Reports", icon: FileBarChart });
     groups.push({ label: "My Work", items: work });

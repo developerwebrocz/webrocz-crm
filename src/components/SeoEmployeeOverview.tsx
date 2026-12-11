@@ -7,8 +7,21 @@ type Row = { id: string; name: string; industry: string; am: string; priority: s
 type Data = {
   name: string; isHead: boolean; month: string; months: { key: string; label: string }[]; monthLabel: string;
   activeClients: number; overallPct: number;
-  rows: { id: string; name: string; industry: string; am: string; priority: string; pct: number; written: number; target: number; status: string }[];
+  rows: { id: string; name: string; industry: string; am: string; priority: string; pct: number; written: number; target: number; status: string;
+    backlinksDone?: number; backlinkTarget?: number; keywordsTarget?: number; keywords?: { keyword: string; currPos: number }[] }[];
 };
+
+// this month's target vs done for one client: blogs, backlinks, keyword rankings updated, and what is left
+function targets(r: Data["rows"][number]) {
+  const blDone = r.backlinksDone ?? 0, blTarget = r.backlinkTarget ?? 0;
+  const kwTarget = r.keywordsTarget ?? 0;
+  const kwDone = (r.keywords ?? []).filter((k) => k.keyword.trim() && k.currPos > 0).length;
+  const left = Math.max(0, r.target - r.written) + Math.max(0, blTarget - blDone) + Math.max(0, kwTarget - kwDone);
+  return { blDone, blTarget, kwDone, kwTarget, left };
+}
+const frac = (done: number, target: number) => (
+  <span className={`font-bold tnum ${target > 0 && done >= target ? "text-[var(--emerald)]" : ""}`}>{done}{target > 0 && <span className="font-medium text-[var(--muted)]">/{target}</span>}</span>
+);
 
 const STATUS_TONE: Record<string, string> = { Completed: "emerald", "In Review": "violet", "In Progress": "amber", Pending: "rose" };
 const PRIORITY_TONE: Record<string, string> = { A: "rose", B: "amber", C: "sky" };
@@ -96,7 +109,7 @@ export default function SeoEmployeeOverview({ data }: { data: Data }) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4">
           <div>
             <h2 className="text-[15px] font-bold">My clients <span className="ml-1 font-medium text-[var(--muted)]">· {rows.length}</span></h2>
-            <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">Click a client to open its editor in SEO Performance.</p>
+            <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">This month&apos;s target vs done for each client — blogs, backlinks and keyword rankings. Click a client to open its editor in SEO Performance.</p>
           </div>
           <div className="relative">
             <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--faint)]" />
@@ -104,24 +117,28 @@ export default function SeoEmployeeOverview({ data }: { data: Data }) {
           </div>
         </div>
         <div className="overflow-x-auto scroll-thin">
-          <table className="w-full min-w-[720px] text-left">
-            <thead><tr className="border-b border-[var(--line)]">{["Client", "Pr.", "Account Mgr", "Status", "Blogs", "Progress", ""].map((h) => <th key={h} className="th px-5 py-2.5">{h}</th>)}</tr></thead>
+          <table className="w-full min-w-[960px] text-left">
+            <thead><tr className="border-b border-[var(--line)]">{["Client", "Pr.", "Account Mgr", "Status", "Blogs", "Backlinks", "Keywords", "Pending", "Progress", ""].map((h) => <th key={h} className="th px-5 py-2.5">{h}</th>)}</tr></thead>
             <tbody>
               {rows.map((r) => {
                 const tone = STATUS_TONE[r.status] ?? "amber";
+                const t = targets(r);
                 return (
                   <tr key={r.id} className="border-b border-[var(--line)] last:border-0 hover:bg-[var(--surface-2)]">
                     <td className="px-5 py-3"><a href={`/seo?client=${r.id}`} className="text-[13.5px] font-semibold hover:text-[var(--violet)]">{r.name}</a></td>
                     <td className="px-5 py-3">{r.priority ? <span className="grid h-6 w-6 place-items-center rounded-md text-[11px] font-extrabold" style={{ background: `color-mix(in srgb, var(--${PRIORITY_TONE[r.priority] ?? "muted"}) 14%, white)`, color: `var(--${PRIORITY_TONE[r.priority] ?? "muted"})` }}>{r.priority}</span> : <span className="text-[var(--faint)]">—</span>}</td>
                     <td className="px-5 py-3 text-[12.5px] text-[var(--muted)]">{r.am}</td>
                     <td className="px-5 py-3"><span className="badge" style={{ background: `color-mix(in srgb, var(--${tone}) 12%, white)`, color: `var(--${tone})` }}>{r.status}</span></td>
-                    <td className="px-5 py-3 text-[13px] font-bold tnum">{r.written}<span className="font-medium text-[var(--muted)]">/{r.target}</span></td>
+                    <td className="px-5 py-3 text-[13px]">{frac(r.written, r.target)}</td>
+                    <td className="px-5 py-3 text-[13px]">{frac(t.blDone, t.blTarget)}</td>
+                    <td className="px-5 py-3 text-[13px]" title="Keywords with this month's ranking entered">{frac(t.kwDone, t.kwTarget)}</td>
+                    <td className="px-5 py-3 text-[13px]">{t.left > 0 ? <span className="font-bold tnum text-[var(--rose)]">{t.left}</span> : <span className="font-bold text-[var(--emerald)]">Done</span>}</td>
                     <td className="px-5 py-3" style={{ minWidth: 150 }}><div className="flex items-center gap-2.5"><div className="h-1.5 flex-1 rounded-full bg-[var(--surface-3)]"><div className="h-full rounded-full" style={{ width: `${Math.max(3, r.pct)}%`, background: r.pct >= 100 ? "var(--emerald)" : "var(--violet)" }} /></div><span className="text-[12px] font-bold text-[var(--muted)] tnum">{r.pct}%</span></div></td>
                     <td className="px-5 py-3 text-right"><a href={`/seo?client=${r.id}`} className="inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--violet)]">Open <ArrowRight size={13} /></a></td>
                   </tr>
                 );
               })}
-              {rows.length === 0 && <tr><td colSpan={7} className="px-5 py-12 text-center text-sm text-[var(--muted)]">No clients match your search.</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={10}className="px-5 py-12 text-center text-sm text-[var(--muted)]">No clients match your search.</td></tr>}
             </tbody>
           </table>
         </div>
