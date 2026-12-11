@@ -6,7 +6,10 @@ import { managesClient } from "@/lib/am-access";
 import { inr, inrShort, CLIENT_STATUS, SERVICES, WORK_STATUS, CAMPAIGN_TYPES } from "@/lib/domain";
 import { Avatar, Badge, Card, Eyebrow, Progress, IconChip } from "@/components/ui";
 import { deleteClient, setClientStatus, addClientContact, deleteClientContact, setRenewalDate } from "@/app/actions";
-import { Pencil, Plus, Trash2, TrendingUp, TrendingDown, Minus, Search, Megaphone, Users2, Phone, Mail, CalendarClock, X } from "lucide-react";
+import { createChangeRequest } from "@/app/dev-actions";
+import { getClientChangeRequests } from "@/lib/dev-queries";
+import { CHANGE_STATUS } from "@/lib/dev-work";
+import { Pencil, Plus, Trash2, TrendingUp, TrendingDown, Minus, Search, Megaphone, Users2, Phone, Mail, CalendarClock, X, Wrench } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +27,7 @@ export default async function ClientDetailPage({ params }: PageProps<"/clients/[
   // an account manager can open only the clients they manage (not another manager's by its link)
   if (ownClientsOf(me) && !(await managesClient(me!.id, c.id))) redirect("/clients");
   const ads = await getClientAds(id);
+  const changeReqs = await getClientChangeRequests(id);
   const isSuper = me?.role === "SUPER_ADMIN" || me?.role === "SUB_ADMIN";
   const renewalDays = c.renewalDate ? Math.ceil((new Date(c.renewalDate + "T23:59:59").getTime() - Date.now()) / 86400000) : null;
 
@@ -208,6 +212,40 @@ export default async function ClientDetailPage({ params }: PageProps<"/clients/[
           <label className="block"><span className="eyebrow">Phone</span><input name="phone" className="input mt-1 !h-9 !text-[13px]" placeholder="+91 …" /></label>
           <label className="block"><span className="eyebrow">Email</span><input name="email" type="email" className="input mt-1 !h-9 !text-[13px]" placeholder="name@…" /></label>
           <button className="btn btn-violet btn-sm"><Plus size={14} /> Add contact</button>
+        </form>
+      </Card>
+
+      {/* Website change requests → Dev Head */}
+      <Card>
+        <div className="flex items-center gap-2">
+          <IconChip icon={Wrench} tone="violet" size={30} />
+          <h2 className="text-[15px] font-bold">Website change requests</h2>
+          <span className="tag tnum">{changeReqs.filter((r) => r.status !== "DONE").length} open</span>
+        </div>
+        <p className="mt-1 text-[12.5px] text-[var(--muted)]">Ask the dev team for a website change (e.g. change the phone number, add a banner). It goes to the Dev Head, who assigns a developer; you are told when it is done.</p>
+        {changeReqs.length > 0 && (
+          <div className="mt-3 divide-y divide-[var(--line)] rounded-[var(--r-md)] border border-[var(--line)]">
+            {changeReqs.map((r) => {
+              const st = CHANGE_STATUS[r.status] ?? CHANGE_STATUS.NEW;
+              return (
+                <div key={r.id} className="flex flex-wrap items-start justify-between gap-2 px-3.5 py-2.5">
+                  <div className="min-w-0">
+                    <div className="text-[13.5px] font-semibold">{r.title}</div>
+                    {r.details && <div className="mt-0.5 whitespace-pre-wrap text-[12.5px] text-[var(--ink-2)]">{r.details}</div>}
+                    <div className="mt-0.5 text-[11.5px] text-[var(--muted)]">Raised by {r.requestedBy} on {r.raised}{r.assignedTo ? ` · ${r.assignedTo}` : " · not assigned yet"}{r.dueDate ? ` · due ${r.dueDate}` : ""}{r.doneAt ? ` · done ${r.doneAt}` : ""}</div>
+                  </div>
+                  <span className="badge" style={{ background: `color-mix(in srgb, var(--${st.tone}) 12%, white)`, color: `var(--${st.tone})` }}>{st.label}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+        <form action={createChangeRequest} className="mt-4 grid gap-2 border-t border-[var(--line)] pt-4 sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
+          <input type="hidden" name="clientId" value={c.id} />
+          <label className="block lg:col-span-2"><span className="eyebrow">What to change *</span><input name="title" required maxLength={140} className="input mt-1 !h-9 !text-[13px]" placeholder="e.g. Change phone number on the website" /></label>
+          <label className="block lg:col-span-2"><span className="eyebrow">Details</span><input name="details" className="input mt-1 !h-9 !text-[13px]" placeholder="New number, page, link…" /></label>
+          <label className="block"><span className="eyebrow">Needed by</span><input name="dueDate" type="date" className="input mt-1 !h-9 !text-[13px]" /></label>
+          <button className="btn btn-violet btn-sm"><Plus size={14} /> Send to dev team</button>
         </form>
       </Card>
 

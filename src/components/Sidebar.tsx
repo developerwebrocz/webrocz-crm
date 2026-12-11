@@ -9,7 +9,7 @@ import {
   FileBarChart, Search, UsersRound, Wallet, Images, Code2,
   CalendarDays, ClipboardCheck, ListChecks, Target, Palette, Clapperboard,
   Contact, CalendarClock, ReceiptText, FileText, CheckCircle2, XCircle, UserPlus, Repeat, Landmark, Building2, Globe, FileSignature, ChevronDown, PieChart,
-  Loader, Eye, AlertTriangle, LayoutGrid, Camera, ListOrdered, Film,
+  Loader, Eye, AlertTriangle, LayoutGrid, Camera, ListOrdered, Film, Wrench,
 } from "lucide-react";
 
 type Item = { href: string; label: string; icon: React.ElementType; badge?: number; badgeTone?: "red"; forceActive?: boolean; subItems?: Item[]; iconColor?: string; badgeBg?: string; badgeFg?: string; showZero?: boolean };
@@ -137,6 +137,7 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
     ] });
     const onVideo = ["/videos", "/client-videos", "/video-team", "/video-report"].some((p) => path === p || path.startsWith(p + "/"));
     const onDesign = ["/designs", "/design-postings", "/design-team", "/design-report"].some((p) => path === p || path.startsWith(p + "/"));
+    const onDev = ["/projects", "/dev-requests", "/websites", "/dev-report"].some((p) => path === p || path.startsWith(p + "/"));
     groups.push({ label: "Delivery", items: [
       // "Designer" (Design Studio) opens its pages underneath: Assigned Postings, Design Count, Work Report
       { href: "/designs", label: "Designer", icon: Palette, forceActive: onDesign, subItems: onDesign ? [
@@ -152,7 +153,11 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
       ] : [] },
       { href: "/shoots", label: "Studiox Shoot", icon: Camera },
       { href: "/reports/creative", label: "Creative Report", icon: FileBarChart },
-      { href: "/projects", label: "Developer Team", icon: Code2 },
+      { href: "/projects", label: "Developer Team", icon: Code2, forceActive: onDev, subItems: onDev ? [
+        { href: "/dev-requests", label: "Change Requests", icon: Wrench },
+        { href: "/websites", label: "Client Websites", icon: Globe },
+        { href: "/dev-report", label: "Dev Report", icon: FileBarChart },
+      ] : [] },
     ] });
     groups.push({ label: "Clients", items: [
       { href: "/clients", label: "Clients", icon: Users, badge: clientCount },
@@ -226,6 +231,9 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
     // only the video editors on the shoot team (they are assigned as the shooter) get the same link
     if (isShooter || (isEditor && myShoots)) work.push({ href: "/shoots", label: "My Shoots", icon: Camera });
     if (isDev) work.push({ href: "/projects", label: "Developer Team", icon: Code2 });
+    if (isDev) work.push({ href: "/dev-requests", label: "Change Requests", icon: Wrench });
+    if (isDev) work.push({ href: "/websites", label: "Client Websites", icon: Globe });
+    if (user.role === "DEV_HEAD") work.push({ href: "/dev-report", label: "Dev Report", icon: FileBarChart });
     work.push({ href: "/tasks", label: "My Tasks", icon: ListChecks, badge: taskCount || undefined });
     // SEO team: Update Work (daily work log, shown in the SEO Work Report); no "Approvals" for them.
     // (the Studio X head works from the shoots board, so no "Update Work" there)

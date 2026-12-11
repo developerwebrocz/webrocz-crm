@@ -218,6 +218,16 @@ export type VideoJob = $Result.DefaultSelection<Prisma.$VideoJobPayload>
  * 
  */
 export type DesignPosting = $Result.DefaultSelection<Prisma.$DesignPostingPayload>
+/**
+ * Model WebChangeRequest
+ * 
+ */
+export type WebChangeRequest = $Result.DefaultSelection<Prisma.$WebChangeRequestPayload>
+/**
+ * Model AmcCheck
+ * 
+ */
+export type AmcCheck = $Result.DefaultSelection<Prisma.$AmcCheckPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -749,6 +759,26 @@ export class PrismaClient<
     * ```
     */
   get designPosting(): Prisma.DesignPostingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.webChangeRequest`: Exposes CRUD operations for the **WebChangeRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WebChangeRequests
+    * const webChangeRequests = await prisma.webChangeRequest.findMany()
+    * ```
+    */
+  get webChangeRequest(): Prisma.WebChangeRequestDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.amcCheck`: Exposes CRUD operations for the **AmcCheck** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AmcChecks
+    * const amcChecks = await prisma.amcCheck.findMany()
+    * ```
+    */
+  get amcCheck(): Prisma.AmcCheckDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1236,7 +1266,9 @@ export namespace Prisma {
     Meeting: 'Meeting',
     Expense: 'Expense',
     VideoJob: 'VideoJob',
-    DesignPosting: 'DesignPosting'
+    DesignPosting: 'DesignPosting',
+    WebChangeRequest: 'WebChangeRequest',
+    AmcCheck: 'AmcCheck'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1252,7 +1284,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "editCount" | "task" | "timeSession" | "client" | "clientContact" | "clientService" | "deliverable" | "assignment" | "workUpdate" | "invoice" | "salesInvoice" | "payment" | "sla" | "candidate" | "campaignEntry" | "devProject" | "devTask" | "devActivity" | "socialPost" | "seoAnalytics" | "seoBlogSlot" | "seoKeyword" | "seoBacklink" | "gmbClient" | "seoReport" | "creativeTask" | "shoot" | "googleAdsCampaign" | "adsPerformance" | "notification" | "lead" | "leadActivity" | "followup" | "quotation" | "proposal" | "reminder" | "meeting" | "expense" | "videoJob" | "designPosting"
+      modelProps: "user" | "editCount" | "task" | "timeSession" | "client" | "clientContact" | "clientService" | "deliverable" | "assignment" | "workUpdate" | "invoice" | "salesInvoice" | "payment" | "sla" | "candidate" | "campaignEntry" | "devProject" | "devTask" | "devActivity" | "socialPost" | "seoAnalytics" | "seoBlogSlot" | "seoKeyword" | "seoBacklink" | "gmbClient" | "seoReport" | "creativeTask" | "shoot" | "googleAdsCampaign" | "adsPerformance" | "notification" | "lead" | "leadActivity" | "followup" | "quotation" | "proposal" | "reminder" | "meeting" | "expense" | "videoJob" | "designPosting" | "webChangeRequest" | "amcCheck"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4290,6 +4322,154 @@ export namespace Prisma {
           }
         }
       }
+      WebChangeRequest: {
+        payload: Prisma.$WebChangeRequestPayload<ExtArgs>
+        fields: Prisma.WebChangeRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WebChangeRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WebChangeRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.WebChangeRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WebChangeRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>
+          }
+          findMany: {
+            args: Prisma.WebChangeRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>[]
+          }
+          create: {
+            args: Prisma.WebChangeRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>
+          }
+          createMany: {
+            args: Prisma.WebChangeRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WebChangeRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.WebChangeRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>
+          }
+          update: {
+            args: Prisma.WebChangeRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.WebChangeRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WebChangeRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WebChangeRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.WebChangeRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebChangeRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.WebChangeRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWebChangeRequest>
+          }
+          groupBy: {
+            args: Prisma.WebChangeRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WebChangeRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WebChangeRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<WebChangeRequestCountAggregateOutputType> | number
+          }
+        }
+      }
+      AmcCheck: {
+        payload: Prisma.$AmcCheckPayload<ExtArgs>
+        fields: Prisma.AmcCheckFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AmcCheckFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AmcCheckFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>
+          }
+          findFirst: {
+            args: Prisma.AmcCheckFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AmcCheckFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>
+          }
+          findMany: {
+            args: Prisma.AmcCheckFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>[]
+          }
+          create: {
+            args: Prisma.AmcCheckCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>
+          }
+          createMany: {
+            args: Prisma.AmcCheckCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AmcCheckCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>[]
+          }
+          delete: {
+            args: Prisma.AmcCheckDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>
+          }
+          update: {
+            args: Prisma.AmcCheckUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>
+          }
+          deleteMany: {
+            args: Prisma.AmcCheckDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AmcCheckUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AmcCheckUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>[]
+          }
+          upsert: {
+            args: Prisma.AmcCheckUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AmcCheckPayload>
+          }
+          aggregate: {
+            args: Prisma.AmcCheckAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAmcCheck>
+          }
+          groupBy: {
+            args: Prisma.AmcCheckGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AmcCheckGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AmcCheckCountArgs<ExtArgs>
+            result: $Utils.Optional<AmcCheckCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4454,6 +4634,8 @@ export namespace Prisma {
     expense?: ExpenseOmit
     videoJob?: VideoJobOmit
     designPosting?: DesignPostingOmit
+    webChangeRequest?: WebChangeRequestOmit
+    amcCheck?: AmcCheckOmit
   }
 
   /* Types for Logging */
@@ -4538,6 +4720,8 @@ export namespace Prisma {
     assignments: number
     updates: number
     devProjects: number
+    changeRequestsRaised: number
+    changeRequestsAssigned: number
     timeSessions: number
     tasksAssigned: number
     tasksReceived: number
@@ -4555,6 +4739,8 @@ export namespace Prisma {
     assignments?: boolean | UserCountOutputTypeCountAssignmentsArgs
     updates?: boolean | UserCountOutputTypeCountUpdatesArgs
     devProjects?: boolean | UserCountOutputTypeCountDevProjectsArgs
+    changeRequestsRaised?: boolean | UserCountOutputTypeCountChangeRequestsRaisedArgs
+    changeRequestsAssigned?: boolean | UserCountOutputTypeCountChangeRequestsAssignedArgs
     timeSessions?: boolean | UserCountOutputTypeCountTimeSessionsArgs
     tasksAssigned?: boolean | UserCountOutputTypeCountTasksAssignedArgs
     tasksReceived?: boolean | UserCountOutputTypeCountTasksReceivedArgs
@@ -4604,6 +4790,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountDevProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DevProjectWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChangeRequestsRaisedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WebChangeRequestWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChangeRequestsAssignedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WebChangeRequestWhereInput
   }
 
   /**
@@ -4693,6 +4893,8 @@ export namespace Prisma {
     campaigns: number
     socialPosts: number
     devProjects: number
+    changeRequests: number
+    amcChecks: number
     contacts: number
     tasks: number
     googleCampaigns: number
@@ -4720,6 +4922,8 @@ export namespace Prisma {
     campaigns?: boolean | ClientCountOutputTypeCountCampaignsArgs
     socialPosts?: boolean | ClientCountOutputTypeCountSocialPostsArgs
     devProjects?: boolean | ClientCountOutputTypeCountDevProjectsArgs
+    changeRequests?: boolean | ClientCountOutputTypeCountChangeRequestsArgs
+    amcChecks?: boolean | ClientCountOutputTypeCountAmcChecksArgs
     contacts?: boolean | ClientCountOutputTypeCountContactsArgs
     tasks?: boolean | ClientCountOutputTypeCountTasksArgs
     googleCampaigns?: boolean | ClientCountOutputTypeCountGoogleCampaignsArgs
@@ -4821,6 +5025,20 @@ export namespace Prisma {
    */
   export type ClientCountOutputTypeCountDevProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DevProjectWhereInput
+  }
+
+  /**
+   * ClientCountOutputType without action
+   */
+  export type ClientCountOutputTypeCountChangeRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WebChangeRequestWhereInput
+  }
+
+  /**
+   * ClientCountOutputType without action
+   */
+  export type ClientCountOutputTypeCountAmcChecksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AmcCheckWhereInput
   }
 
   /**
@@ -5274,6 +5492,8 @@ export namespace Prisma {
     assignments?: boolean | User$assignmentsArgs<ExtArgs>
     updates?: boolean | User$updatesArgs<ExtArgs>
     devProjects?: boolean | User$devProjectsArgs<ExtArgs>
+    changeRequestsRaised?: boolean | User$changeRequestsRaisedArgs<ExtArgs>
+    changeRequestsAssigned?: boolean | User$changeRequestsAssignedArgs<ExtArgs>
     timeSessions?: boolean | User$timeSessionsArgs<ExtArgs>
     tasksAssigned?: boolean | User$tasksAssignedArgs<ExtArgs>
     tasksReceived?: boolean | User$tasksReceivedArgs<ExtArgs>
@@ -5332,6 +5552,8 @@ export namespace Prisma {
     assignments?: boolean | User$assignmentsArgs<ExtArgs>
     updates?: boolean | User$updatesArgs<ExtArgs>
     devProjects?: boolean | User$devProjectsArgs<ExtArgs>
+    changeRequestsRaised?: boolean | User$changeRequestsRaisedArgs<ExtArgs>
+    changeRequestsAssigned?: boolean | User$changeRequestsAssignedArgs<ExtArgs>
     timeSessions?: boolean | User$timeSessionsArgs<ExtArgs>
     tasksAssigned?: boolean | User$tasksAssignedArgs<ExtArgs>
     tasksReceived?: boolean | User$tasksReceivedArgs<ExtArgs>
@@ -5354,6 +5576,8 @@ export namespace Prisma {
       assignments: Prisma.$AssignmentPayload<ExtArgs>[]
       updates: Prisma.$WorkUpdatePayload<ExtArgs>[]
       devProjects: Prisma.$DevProjectPayload<ExtArgs>[]
+      changeRequestsRaised: Prisma.$WebChangeRequestPayload<ExtArgs>[]
+      changeRequestsAssigned: Prisma.$WebChangeRequestPayload<ExtArgs>[]
       timeSessions: Prisma.$TimeSessionPayload<ExtArgs>[]
       tasksAssigned: Prisma.$TaskPayload<ExtArgs>[]
       tasksReceived: Prisma.$TaskPayload<ExtArgs>[]
@@ -5774,6 +5998,8 @@ export namespace Prisma {
     assignments<T extends User$assignmentsArgs<ExtArgs> = {}>(args?: Subset<T, User$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     updates<T extends User$updatesArgs<ExtArgs> = {}>(args?: Subset<T, User$updatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkUpdatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     devProjects<T extends User$devProjectsArgs<ExtArgs> = {}>(args?: Subset<T, User$devProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DevProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    changeRequestsRaised<T extends User$changeRequestsRaisedArgs<ExtArgs> = {}>(args?: Subset<T, User$changeRequestsRaisedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    changeRequestsAssigned<T extends User$changeRequestsAssignedArgs<ExtArgs> = {}>(args?: Subset<T, User$changeRequestsAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     timeSessions<T extends User$timeSessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$timeSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tasksAssigned<T extends User$tasksAssignedArgs<ExtArgs> = {}>(args?: Subset<T, User$tasksAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tasksReceived<T extends User$tasksReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$tasksReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6307,6 +6533,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DevProjectScalarFieldEnum | DevProjectScalarFieldEnum[]
+  }
+
+  /**
+   * User.changeRequestsRaised
+   */
+  export type User$changeRequestsRaisedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    where?: WebChangeRequestWhereInput
+    orderBy?: WebChangeRequestOrderByWithRelationInput | WebChangeRequestOrderByWithRelationInput[]
+    cursor?: WebChangeRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WebChangeRequestScalarFieldEnum | WebChangeRequestScalarFieldEnum[]
+  }
+
+  /**
+   * User.changeRequestsAssigned
+   */
+  export type User$changeRequestsAssignedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    where?: WebChangeRequestWhereInput
+    orderBy?: WebChangeRequestOrderByWithRelationInput | WebChangeRequestOrderByWithRelationInput[]
+    cursor?: WebChangeRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WebChangeRequestScalarFieldEnum | WebChangeRequestScalarFieldEnum[]
   }
 
   /**
@@ -10134,6 +10408,9 @@ export namespace Prisma {
     websiteTakenDate: string | null
     websiteExpiryDate: string | null
     websiteRenewAmount: number | null
+    websitePlatform: string | null
+    websiteHosting: string | null
+    amc: boolean | null
     followupLog: string | null
     nextFollowup: string | null
     paymentFollowupBy: string | null
@@ -10184,6 +10461,9 @@ export namespace Prisma {
     websiteTakenDate: string | null
     websiteExpiryDate: string | null
     websiteRenewAmount: number | null
+    websitePlatform: string | null
+    websiteHosting: string | null
+    amc: boolean | null
     followupLog: string | null
     nextFollowup: string | null
     paymentFollowupBy: string | null
@@ -10234,6 +10514,9 @@ export namespace Prisma {
     websiteTakenDate: number
     websiteExpiryDate: number
     websiteRenewAmount: number
+    websitePlatform: number
+    websiteHosting: number
+    amc: number
     followupLog: number
     nextFollowup: number
     paymentFollowupBy: number
@@ -10318,6 +10601,9 @@ export namespace Prisma {
     websiteTakenDate?: true
     websiteExpiryDate?: true
     websiteRenewAmount?: true
+    websitePlatform?: true
+    websiteHosting?: true
+    amc?: true
     followupLog?: true
     nextFollowup?: true
     paymentFollowupBy?: true
@@ -10368,6 +10654,9 @@ export namespace Prisma {
     websiteTakenDate?: true
     websiteExpiryDate?: true
     websiteRenewAmount?: true
+    websitePlatform?: true
+    websiteHosting?: true
+    amc?: true
     followupLog?: true
     nextFollowup?: true
     paymentFollowupBy?: true
@@ -10418,6 +10707,9 @@ export namespace Prisma {
     websiteTakenDate?: true
     websiteExpiryDate?: true
     websiteRenewAmount?: true
+    websitePlatform?: true
+    websiteHosting?: true
+    amc?: true
     followupLog?: true
     nextFollowup?: true
     paymentFollowupBy?: true
@@ -10555,6 +10847,9 @@ export namespace Prisma {
     websiteTakenDate: string
     websiteExpiryDate: string
     websiteRenewAmount: number
+    websitePlatform: string
+    websiteHosting: string
+    amc: boolean
     followupLog: string
     nextFollowup: string
     paymentFollowupBy: string
@@ -10624,6 +10919,9 @@ export namespace Prisma {
     websiteTakenDate?: boolean
     websiteExpiryDate?: boolean
     websiteRenewAmount?: boolean
+    websitePlatform?: boolean
+    websiteHosting?: boolean
+    amc?: boolean
     followupLog?: boolean
     nextFollowup?: boolean
     paymentFollowupBy?: boolean
@@ -10643,6 +10941,8 @@ export namespace Prisma {
     campaigns?: boolean | Client$campaignsArgs<ExtArgs>
     socialPosts?: boolean | Client$socialPostsArgs<ExtArgs>
     devProjects?: boolean | Client$devProjectsArgs<ExtArgs>
+    changeRequests?: boolean | Client$changeRequestsArgs<ExtArgs>
+    amcChecks?: boolean | Client$amcChecksArgs<ExtArgs>
     contacts?: boolean | Client$contactsArgs<ExtArgs>
     tasks?: boolean | Client$tasksArgs<ExtArgs>
     googleCampaigns?: boolean | Client$googleCampaignsArgs<ExtArgs>
@@ -10700,6 +11000,9 @@ export namespace Prisma {
     websiteTakenDate?: boolean
     websiteExpiryDate?: boolean
     websiteRenewAmount?: boolean
+    websitePlatform?: boolean
+    websiteHosting?: boolean
+    amc?: boolean
     followupLog?: boolean
     nextFollowup?: boolean
     paymentFollowupBy?: boolean
@@ -10751,6 +11054,9 @@ export namespace Prisma {
     websiteTakenDate?: boolean
     websiteExpiryDate?: boolean
     websiteRenewAmount?: boolean
+    websitePlatform?: boolean
+    websiteHosting?: boolean
+    amc?: boolean
     followupLog?: boolean
     nextFollowup?: boolean
     paymentFollowupBy?: boolean
@@ -10802,6 +11108,9 @@ export namespace Prisma {
     websiteTakenDate?: boolean
     websiteExpiryDate?: boolean
     websiteRenewAmount?: boolean
+    websitePlatform?: boolean
+    websiteHosting?: boolean
+    amc?: boolean
     followupLog?: boolean
     nextFollowup?: boolean
     paymentFollowupBy?: boolean
@@ -10811,7 +11120,7 @@ export namespace Prisma {
     accountManagerId?: boolean
   }
 
-  export type ClientOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "website" | "industry" | "monthlyRetainer" | "monthlyGross" | "googleBudget" | "seoPriority" | "seoScheduleDays" | "blogTarget" | "backlinkTarget" | "keywordTarget" | "gscLink" | "gaLink" | "domainAuthority" | "pocName" | "pocMobile" | "pocEmail" | "onboardDate" | "renewalDate" | "status" | "gstApplicable" | "gstRate" | "gstin" | "billingCompany" | "billingDay" | "paymentTerm" | "importantNotes" | "websiteName" | "websiteDomain" | "websiteServices" | "domainTaken" | "domainAmount" | "hostingTaken" | "hostingAmount" | "designAmount" | "websiteTakenDate" | "websiteExpiryDate" | "websiteRenewAmount" | "followupLog" | "nextFollowup" | "paymentFollowupBy" | "notes" | "createdAt" | "updatedAt" | "accountManagerId", ExtArgs["result"]["client"]>
+  export type ClientOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "website" | "industry" | "monthlyRetainer" | "monthlyGross" | "googleBudget" | "seoPriority" | "seoScheduleDays" | "blogTarget" | "backlinkTarget" | "keywordTarget" | "gscLink" | "gaLink" | "domainAuthority" | "pocName" | "pocMobile" | "pocEmail" | "onboardDate" | "renewalDate" | "status" | "gstApplicable" | "gstRate" | "gstin" | "billingCompany" | "billingDay" | "paymentTerm" | "importantNotes" | "websiteName" | "websiteDomain" | "websiteServices" | "domainTaken" | "domainAmount" | "hostingTaken" | "hostingAmount" | "designAmount" | "websiteTakenDate" | "websiteExpiryDate" | "websiteRenewAmount" | "websitePlatform" | "websiteHosting" | "amc" | "followupLog" | "nextFollowup" | "paymentFollowupBy" | "notes" | "createdAt" | "updatedAt" | "accountManagerId", ExtArgs["result"]["client"]>
   export type ClientInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accountManager?: boolean | Client$accountManagerArgs<ExtArgs>
     services?: boolean | Client$servicesArgs<ExtArgs>
@@ -10825,6 +11134,8 @@ export namespace Prisma {
     campaigns?: boolean | Client$campaignsArgs<ExtArgs>
     socialPosts?: boolean | Client$socialPostsArgs<ExtArgs>
     devProjects?: boolean | Client$devProjectsArgs<ExtArgs>
+    changeRequests?: boolean | Client$changeRequestsArgs<ExtArgs>
+    amcChecks?: boolean | Client$amcChecksArgs<ExtArgs>
     contacts?: boolean | Client$contactsArgs<ExtArgs>
     tasks?: boolean | Client$tasksArgs<ExtArgs>
     googleCampaigns?: boolean | Client$googleCampaignsArgs<ExtArgs>
@@ -10862,6 +11173,8 @@ export namespace Prisma {
       campaigns: Prisma.$CampaignEntryPayload<ExtArgs>[]
       socialPosts: Prisma.$SocialPostPayload<ExtArgs>[]
       devProjects: Prisma.$DevProjectPayload<ExtArgs>[]
+      changeRequests: Prisma.$WebChangeRequestPayload<ExtArgs>[]
+      amcChecks: Prisma.$AmcCheckPayload<ExtArgs>[]
       contacts: Prisma.$ClientContactPayload<ExtArgs>[]
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       googleCampaigns: Prisma.$GoogleAdsCampaignPayload<ExtArgs>[]
@@ -10917,6 +11230,9 @@ export namespace Prisma {
       websiteTakenDate: string
       websiteExpiryDate: string
       websiteRenewAmount: number
+      websitePlatform: string
+      websiteHosting: string
+      amc: boolean
       followupLog: string
       nextFollowup: string
       paymentFollowupBy: string
@@ -11330,6 +11646,8 @@ export namespace Prisma {
     campaigns<T extends Client$campaignsArgs<ExtArgs> = {}>(args?: Subset<T, Client$campaignsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CampaignEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     socialPosts<T extends Client$socialPostsArgs<ExtArgs> = {}>(args?: Subset<T, Client$socialPostsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     devProjects<T extends Client$devProjectsArgs<ExtArgs> = {}>(args?: Subset<T, Client$devProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DevProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    changeRequests<T extends Client$changeRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Client$changeRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    amcChecks<T extends Client$amcChecksArgs<ExtArgs> = {}>(args?: Subset<T, Client$amcChecksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contacts<T extends Client$contactsArgs<ExtArgs> = {}>(args?: Subset<T, Client$contactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tasks<T extends Client$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Client$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     googleCampaigns<T extends Client$googleCampaignsArgs<ExtArgs> = {}>(args?: Subset<T, Client$googleCampaignsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GoogleAdsCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11412,6 +11730,9 @@ export namespace Prisma {
     readonly websiteTakenDate: FieldRef<"Client", 'String'>
     readonly websiteExpiryDate: FieldRef<"Client", 'String'>
     readonly websiteRenewAmount: FieldRef<"Client", 'Int'>
+    readonly websitePlatform: FieldRef<"Client", 'String'>
+    readonly websiteHosting: FieldRef<"Client", 'String'>
+    readonly amc: FieldRef<"Client", 'Boolean'>
     readonly followupLog: FieldRef<"Client", 'String'>
     readonly nextFollowup: FieldRef<"Client", 'String'>
     readonly paymentFollowupBy: FieldRef<"Client", 'String'>
@@ -12098,6 +12419,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DevProjectScalarFieldEnum | DevProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Client.changeRequests
+   */
+  export type Client$changeRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    where?: WebChangeRequestWhereInput
+    orderBy?: WebChangeRequestOrderByWithRelationInput | WebChangeRequestOrderByWithRelationInput[]
+    cursor?: WebChangeRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WebChangeRequestScalarFieldEnum | WebChangeRequestScalarFieldEnum[]
+  }
+
+  /**
+   * Client.amcChecks
+   */
+  export type Client$amcChecksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    where?: AmcCheckWhereInput
+    orderBy?: AmcCheckOrderByWithRelationInput | AmcCheckOrderByWithRelationInput[]
+    cursor?: AmcCheckWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AmcCheckScalarFieldEnum | AmcCheckScalarFieldEnum[]
   }
 
   /**
@@ -25701,6 +26070,8 @@ export namespace Prisma {
     repoUrl: string | null
     notes: string | null
     shareId: string | null
+    liveAt: string | null
+    waitingOn: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -25720,6 +26091,8 @@ export namespace Prisma {
     repoUrl: string | null
     notes: string | null
     shareId: string | null
+    liveAt: string | null
+    waitingOn: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -25739,6 +26112,8 @@ export namespace Prisma {
     repoUrl: number
     notes: number
     shareId: number
+    liveAt: number
+    waitingOn: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -25768,6 +26143,8 @@ export namespace Prisma {
     repoUrl?: true
     notes?: true
     shareId?: true
+    liveAt?: true
+    waitingOn?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -25787,6 +26164,8 @@ export namespace Prisma {
     repoUrl?: true
     notes?: true
     shareId?: true
+    liveAt?: true
+    waitingOn?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -25806,6 +26185,8 @@ export namespace Prisma {
     repoUrl?: true
     notes?: true
     shareId?: true
+    liveAt?: true
+    waitingOn?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -25912,6 +26293,8 @@ export namespace Prisma {
     repoUrl: string
     notes: string
     shareId: string
+    liveAt: string
+    waitingOn: string
     createdAt: Date
     updatedAt: Date
     _count: DevProjectCountAggregateOutputType | null
@@ -25950,6 +26333,8 @@ export namespace Prisma {
     repoUrl?: boolean
     notes?: boolean
     shareId?: boolean
+    liveAt?: boolean
+    waitingOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | DevProject$clientArgs<ExtArgs>
@@ -25974,6 +26359,8 @@ export namespace Prisma {
     repoUrl?: boolean
     notes?: boolean
     shareId?: boolean
+    liveAt?: boolean
+    waitingOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | DevProject$clientArgs<ExtArgs>
@@ -25995,6 +26382,8 @@ export namespace Prisma {
     repoUrl?: boolean
     notes?: boolean
     shareId?: boolean
+    liveAt?: boolean
+    waitingOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | DevProject$clientArgs<ExtArgs>
@@ -26016,11 +26405,13 @@ export namespace Prisma {
     repoUrl?: boolean
     notes?: boolean
     shareId?: boolean
+    liveAt?: boolean
+    waitingOn?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type DevProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "clientId" | "assignedToId" | "projectType" | "platform" | "status" | "priority" | "progress" | "dueDate" | "liveUrl" | "repoUrl" | "notes" | "shareId" | "createdAt" | "updatedAt", ExtArgs["result"]["devProject"]>
+  export type DevProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "clientId" | "assignedToId" | "projectType" | "platform" | "status" | "priority" | "progress" | "dueDate" | "liveUrl" | "repoUrl" | "notes" | "shareId" | "liveAt" | "waitingOn" | "createdAt" | "updatedAt", ExtArgs["result"]["devProject"]>
   export type DevProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | DevProject$clientArgs<ExtArgs>
     assignedTo?: boolean | DevProject$assignedToArgs<ExtArgs>
@@ -26060,6 +26451,8 @@ export namespace Prisma {
       repoUrl: string
       notes: string
       shareId: string
+      liveAt: string
+      waitingOn: string
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["devProject"]>
@@ -26503,6 +26896,8 @@ export namespace Prisma {
     readonly repoUrl: FieldRef<"DevProject", 'String'>
     readonly notes: FieldRef<"DevProject", 'String'>
     readonly shareId: FieldRef<"DevProject", 'String'>
+    readonly liveAt: FieldRef<"DevProject", 'String'>
+    readonly waitingOn: FieldRef<"DevProject", 'String'>
     readonly createdAt: FieldRef<"DevProject", 'DateTime'>
     readonly updatedAt: FieldRef<"DevProject", 'DateTime'>
   }
@@ -27034,6 +27429,7 @@ export namespace Prisma {
     title: string | null
     done: boolean | null
     slot: number | null
+    golive: boolean | null
     createdAt: Date | null
   }
 
@@ -27043,6 +27439,7 @@ export namespace Prisma {
     title: string | null
     done: boolean | null
     slot: number | null
+    golive: boolean | null
     createdAt: Date | null
   }
 
@@ -27052,6 +27449,7 @@ export namespace Prisma {
     title: number
     done: number
     slot: number
+    golive: number
     createdAt: number
     _all: number
   }
@@ -27071,6 +27469,7 @@ export namespace Prisma {
     title?: true
     done?: true
     slot?: true
+    golive?: true
     createdAt?: true
   }
 
@@ -27080,6 +27479,7 @@ export namespace Prisma {
     title?: true
     done?: true
     slot?: true
+    golive?: true
     createdAt?: true
   }
 
@@ -27089,6 +27489,7 @@ export namespace Prisma {
     title?: true
     done?: true
     slot?: true
+    golive?: true
     createdAt?: true
     _all?: true
   }
@@ -27185,6 +27586,7 @@ export namespace Prisma {
     title: string
     done: boolean
     slot: number
+    golive: boolean
     createdAt: Date
     _count: DevTaskCountAggregateOutputType | null
     _avg: DevTaskAvgAggregateOutputType | null
@@ -27213,6 +27615,7 @@ export namespace Prisma {
     title?: boolean
     done?: boolean
     slot?: boolean
+    golive?: boolean
     createdAt?: boolean
     project?: boolean | DevProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["devTask"]>
@@ -27223,6 +27626,7 @@ export namespace Prisma {
     title?: boolean
     done?: boolean
     slot?: boolean
+    golive?: boolean
     createdAt?: boolean
     project?: boolean | DevProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["devTask"]>
@@ -27233,6 +27637,7 @@ export namespace Prisma {
     title?: boolean
     done?: boolean
     slot?: boolean
+    golive?: boolean
     createdAt?: boolean
     project?: boolean | DevProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["devTask"]>
@@ -27243,10 +27648,11 @@ export namespace Prisma {
     title?: boolean
     done?: boolean
     slot?: boolean
+    golive?: boolean
     createdAt?: boolean
   }
 
-  export type DevTaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "title" | "done" | "slot" | "createdAt", ExtArgs["result"]["devTask"]>
+  export type DevTaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "title" | "done" | "slot" | "golive" | "createdAt", ExtArgs["result"]["devTask"]>
   export type DevTaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | DevProjectDefaultArgs<ExtArgs>
   }
@@ -27268,6 +27674,7 @@ export namespace Prisma {
       title: string
       done: boolean
       slot: number
+      golive: boolean
       createdAt: Date
     }, ExtArgs["result"]["devTask"]>
     composites: {}
@@ -27698,6 +28105,7 @@ export namespace Prisma {
     readonly title: FieldRef<"DevTask", 'String'>
     readonly done: FieldRef<"DevTask", 'Boolean'>
     readonly slot: FieldRef<"DevTask", 'Int'>
+    readonly golive: FieldRef<"DevTask", 'Boolean'>
     readonly createdAt: FieldRef<"DevTask", 'DateTime'>
   }
     
@@ -55662,6 +56070,2299 @@ export namespace Prisma {
 
 
   /**
+   * Model WebChangeRequest
+   */
+
+  export type AggregateWebChangeRequest = {
+    _count: WebChangeRequestCountAggregateOutputType | null
+    _min: WebChangeRequestMinAggregateOutputType | null
+    _max: WebChangeRequestMaxAggregateOutputType | null
+  }
+
+  export type WebChangeRequestMinAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    title: string | null
+    details: string | null
+    requestedById: string | null
+    assignedToId: string | null
+    status: string | null
+    dueDate: string | null
+    doneAt: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WebChangeRequestMaxAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    title: string | null
+    details: string | null
+    requestedById: string | null
+    assignedToId: string | null
+    status: string | null
+    dueDate: string | null
+    doneAt: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WebChangeRequestCountAggregateOutputType = {
+    id: number
+    clientId: number
+    title: number
+    details: number
+    requestedById: number
+    assignedToId: number
+    status: number
+    dueDate: number
+    doneAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type WebChangeRequestMinAggregateInputType = {
+    id?: true
+    clientId?: true
+    title?: true
+    details?: true
+    requestedById?: true
+    assignedToId?: true
+    status?: true
+    dueDate?: true
+    doneAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WebChangeRequestMaxAggregateInputType = {
+    id?: true
+    clientId?: true
+    title?: true
+    details?: true
+    requestedById?: true
+    assignedToId?: true
+    status?: true
+    dueDate?: true
+    doneAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WebChangeRequestCountAggregateInputType = {
+    id?: true
+    clientId?: true
+    title?: true
+    details?: true
+    requestedById?: true
+    assignedToId?: true
+    status?: true
+    dueDate?: true
+    doneAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type WebChangeRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WebChangeRequest to aggregate.
+     */
+    where?: WebChangeRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebChangeRequests to fetch.
+     */
+    orderBy?: WebChangeRequestOrderByWithRelationInput | WebChangeRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WebChangeRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebChangeRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebChangeRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WebChangeRequests
+    **/
+    _count?: true | WebChangeRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WebChangeRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WebChangeRequestMaxAggregateInputType
+  }
+
+  export type GetWebChangeRequestAggregateType<T extends WebChangeRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateWebChangeRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWebChangeRequest[P]>
+      : GetScalarType<T[P], AggregateWebChangeRequest[P]>
+  }
+
+
+
+
+  export type WebChangeRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WebChangeRequestWhereInput
+    orderBy?: WebChangeRequestOrderByWithAggregationInput | WebChangeRequestOrderByWithAggregationInput[]
+    by: WebChangeRequestScalarFieldEnum[] | WebChangeRequestScalarFieldEnum
+    having?: WebChangeRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WebChangeRequestCountAggregateInputType | true
+    _min?: WebChangeRequestMinAggregateInputType
+    _max?: WebChangeRequestMaxAggregateInputType
+  }
+
+  export type WebChangeRequestGroupByOutputType = {
+    id: string
+    clientId: string
+    title: string
+    details: string
+    requestedById: string | null
+    assignedToId: string | null
+    status: string
+    dueDate: string
+    doneAt: string
+    createdAt: Date
+    updatedAt: Date
+    _count: WebChangeRequestCountAggregateOutputType | null
+    _min: WebChangeRequestMinAggregateOutputType | null
+    _max: WebChangeRequestMaxAggregateOutputType | null
+  }
+
+  type GetWebChangeRequestGroupByPayload<T extends WebChangeRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WebChangeRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WebChangeRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WebChangeRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], WebChangeRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WebChangeRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    title?: boolean
+    details?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    dueDate?: boolean
+    doneAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    requestedBy?: boolean | WebChangeRequest$requestedByArgs<ExtArgs>
+    assignedTo?: boolean | WebChangeRequest$assignedToArgs<ExtArgs>
+  }, ExtArgs["result"]["webChangeRequest"]>
+
+  export type WebChangeRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    title?: boolean
+    details?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    dueDate?: boolean
+    doneAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    requestedBy?: boolean | WebChangeRequest$requestedByArgs<ExtArgs>
+    assignedTo?: boolean | WebChangeRequest$assignedToArgs<ExtArgs>
+  }, ExtArgs["result"]["webChangeRequest"]>
+
+  export type WebChangeRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    title?: boolean
+    details?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    dueDate?: boolean
+    doneAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    requestedBy?: boolean | WebChangeRequest$requestedByArgs<ExtArgs>
+    assignedTo?: boolean | WebChangeRequest$assignedToArgs<ExtArgs>
+  }, ExtArgs["result"]["webChangeRequest"]>
+
+  export type WebChangeRequestSelectScalar = {
+    id?: boolean
+    clientId?: boolean
+    title?: boolean
+    details?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    dueDate?: boolean
+    doneAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type WebChangeRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clientId" | "title" | "details" | "requestedById" | "assignedToId" | "status" | "dueDate" | "doneAt" | "createdAt" | "updatedAt", ExtArgs["result"]["webChangeRequest"]>
+  export type WebChangeRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    requestedBy?: boolean | WebChangeRequest$requestedByArgs<ExtArgs>
+    assignedTo?: boolean | WebChangeRequest$assignedToArgs<ExtArgs>
+  }
+  export type WebChangeRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    requestedBy?: boolean | WebChangeRequest$requestedByArgs<ExtArgs>
+    assignedTo?: boolean | WebChangeRequest$assignedToArgs<ExtArgs>
+  }
+  export type WebChangeRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    requestedBy?: boolean | WebChangeRequest$requestedByArgs<ExtArgs>
+    assignedTo?: boolean | WebChangeRequest$assignedToArgs<ExtArgs>
+  }
+
+  export type $WebChangeRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WebChangeRequest"
+    objects: {
+      client: Prisma.$ClientPayload<ExtArgs>
+      requestedBy: Prisma.$UserPayload<ExtArgs> | null
+      assignedTo: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clientId: string
+      title: string
+      details: string
+      requestedById: string | null
+      assignedToId: string | null
+      status: string
+      dueDate: string
+      doneAt: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["webChangeRequest"]>
+    composites: {}
+  }
+
+  type WebChangeRequestGetPayload<S extends boolean | null | undefined | WebChangeRequestDefaultArgs> = $Result.GetResult<Prisma.$WebChangeRequestPayload, S>
+
+  type WebChangeRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WebChangeRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WebChangeRequestCountAggregateInputType | true
+    }
+
+  export interface WebChangeRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WebChangeRequest'], meta: { name: 'WebChangeRequest' } }
+    /**
+     * Find zero or one WebChangeRequest that matches the filter.
+     * @param {WebChangeRequestFindUniqueArgs} args - Arguments to find a WebChangeRequest
+     * @example
+     * // Get one WebChangeRequest
+     * const webChangeRequest = await prisma.webChangeRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WebChangeRequestFindUniqueArgs>(args: SelectSubset<T, WebChangeRequestFindUniqueArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WebChangeRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WebChangeRequestFindUniqueOrThrowArgs} args - Arguments to find a WebChangeRequest
+     * @example
+     * // Get one WebChangeRequest
+     * const webChangeRequest = await prisma.webChangeRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WebChangeRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, WebChangeRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WebChangeRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebChangeRequestFindFirstArgs} args - Arguments to find a WebChangeRequest
+     * @example
+     * // Get one WebChangeRequest
+     * const webChangeRequest = await prisma.webChangeRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WebChangeRequestFindFirstArgs>(args?: SelectSubset<T, WebChangeRequestFindFirstArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WebChangeRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebChangeRequestFindFirstOrThrowArgs} args - Arguments to find a WebChangeRequest
+     * @example
+     * // Get one WebChangeRequest
+     * const webChangeRequest = await prisma.webChangeRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WebChangeRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, WebChangeRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WebChangeRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebChangeRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WebChangeRequests
+     * const webChangeRequests = await prisma.webChangeRequest.findMany()
+     * 
+     * // Get first 10 WebChangeRequests
+     * const webChangeRequests = await prisma.webChangeRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const webChangeRequestWithIdOnly = await prisma.webChangeRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WebChangeRequestFindManyArgs>(args?: SelectSubset<T, WebChangeRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WebChangeRequest.
+     * @param {WebChangeRequestCreateArgs} args - Arguments to create a WebChangeRequest.
+     * @example
+     * // Create one WebChangeRequest
+     * const WebChangeRequest = await prisma.webChangeRequest.create({
+     *   data: {
+     *     // ... data to create a WebChangeRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends WebChangeRequestCreateArgs>(args: SelectSubset<T, WebChangeRequestCreateArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WebChangeRequests.
+     * @param {WebChangeRequestCreateManyArgs} args - Arguments to create many WebChangeRequests.
+     * @example
+     * // Create many WebChangeRequests
+     * const webChangeRequest = await prisma.webChangeRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WebChangeRequestCreateManyArgs>(args?: SelectSubset<T, WebChangeRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WebChangeRequests and returns the data saved in the database.
+     * @param {WebChangeRequestCreateManyAndReturnArgs} args - Arguments to create many WebChangeRequests.
+     * @example
+     * // Create many WebChangeRequests
+     * const webChangeRequest = await prisma.webChangeRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WebChangeRequests and only return the `id`
+     * const webChangeRequestWithIdOnly = await prisma.webChangeRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WebChangeRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, WebChangeRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WebChangeRequest.
+     * @param {WebChangeRequestDeleteArgs} args - Arguments to delete one WebChangeRequest.
+     * @example
+     * // Delete one WebChangeRequest
+     * const WebChangeRequest = await prisma.webChangeRequest.delete({
+     *   where: {
+     *     // ... filter to delete one WebChangeRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WebChangeRequestDeleteArgs>(args: SelectSubset<T, WebChangeRequestDeleteArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WebChangeRequest.
+     * @param {WebChangeRequestUpdateArgs} args - Arguments to update one WebChangeRequest.
+     * @example
+     * // Update one WebChangeRequest
+     * const webChangeRequest = await prisma.webChangeRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WebChangeRequestUpdateArgs>(args: SelectSubset<T, WebChangeRequestUpdateArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WebChangeRequests.
+     * @param {WebChangeRequestDeleteManyArgs} args - Arguments to filter WebChangeRequests to delete.
+     * @example
+     * // Delete a few WebChangeRequests
+     * const { count } = await prisma.webChangeRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WebChangeRequestDeleteManyArgs>(args?: SelectSubset<T, WebChangeRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WebChangeRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebChangeRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WebChangeRequests
+     * const webChangeRequest = await prisma.webChangeRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WebChangeRequestUpdateManyArgs>(args: SelectSubset<T, WebChangeRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WebChangeRequests and returns the data updated in the database.
+     * @param {WebChangeRequestUpdateManyAndReturnArgs} args - Arguments to update many WebChangeRequests.
+     * @example
+     * // Update many WebChangeRequests
+     * const webChangeRequest = await prisma.webChangeRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WebChangeRequests and only return the `id`
+     * const webChangeRequestWithIdOnly = await prisma.webChangeRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WebChangeRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, WebChangeRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WebChangeRequest.
+     * @param {WebChangeRequestUpsertArgs} args - Arguments to update or create a WebChangeRequest.
+     * @example
+     * // Update or create a WebChangeRequest
+     * const webChangeRequest = await prisma.webChangeRequest.upsert({
+     *   create: {
+     *     // ... data to create a WebChangeRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WebChangeRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WebChangeRequestUpsertArgs>(args: SelectSubset<T, WebChangeRequestUpsertArgs<ExtArgs>>): Prisma__WebChangeRequestClient<$Result.GetResult<Prisma.$WebChangeRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WebChangeRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebChangeRequestCountArgs} args - Arguments to filter WebChangeRequests to count.
+     * @example
+     * // Count the number of WebChangeRequests
+     * const count = await prisma.webChangeRequest.count({
+     *   where: {
+     *     // ... the filter for the WebChangeRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends WebChangeRequestCountArgs>(
+      args?: Subset<T, WebChangeRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WebChangeRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WebChangeRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebChangeRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WebChangeRequestAggregateArgs>(args: Subset<T, WebChangeRequestAggregateArgs>): Prisma.PrismaPromise<GetWebChangeRequestAggregateType<T>>
+
+    /**
+     * Group by WebChangeRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebChangeRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WebChangeRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WebChangeRequestGroupByArgs['orderBy'] }
+        : { orderBy?: WebChangeRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WebChangeRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWebChangeRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WebChangeRequest model
+   */
+  readonly fields: WebChangeRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WebChangeRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WebChangeRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    client<T extends ClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientDefaultArgs<ExtArgs>>): Prisma__ClientClient<$Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    requestedBy<T extends WebChangeRequest$requestedByArgs<ExtArgs> = {}>(args?: Subset<T, WebChangeRequest$requestedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    assignedTo<T extends WebChangeRequest$assignedToArgs<ExtArgs> = {}>(args?: Subset<T, WebChangeRequest$assignedToArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WebChangeRequest model
+   */
+  interface WebChangeRequestFieldRefs {
+    readonly id: FieldRef<"WebChangeRequest", 'String'>
+    readonly clientId: FieldRef<"WebChangeRequest", 'String'>
+    readonly title: FieldRef<"WebChangeRequest", 'String'>
+    readonly details: FieldRef<"WebChangeRequest", 'String'>
+    readonly requestedById: FieldRef<"WebChangeRequest", 'String'>
+    readonly assignedToId: FieldRef<"WebChangeRequest", 'String'>
+    readonly status: FieldRef<"WebChangeRequest", 'String'>
+    readonly dueDate: FieldRef<"WebChangeRequest", 'String'>
+    readonly doneAt: FieldRef<"WebChangeRequest", 'String'>
+    readonly createdAt: FieldRef<"WebChangeRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"WebChangeRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WebChangeRequest findUnique
+   */
+  export type WebChangeRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WebChangeRequest to fetch.
+     */
+    where: WebChangeRequestWhereUniqueInput
+  }
+
+  /**
+   * WebChangeRequest findUniqueOrThrow
+   */
+  export type WebChangeRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WebChangeRequest to fetch.
+     */
+    where: WebChangeRequestWhereUniqueInput
+  }
+
+  /**
+   * WebChangeRequest findFirst
+   */
+  export type WebChangeRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WebChangeRequest to fetch.
+     */
+    where?: WebChangeRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebChangeRequests to fetch.
+     */
+    orderBy?: WebChangeRequestOrderByWithRelationInput | WebChangeRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WebChangeRequests.
+     */
+    cursor?: WebChangeRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebChangeRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebChangeRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WebChangeRequests.
+     */
+    distinct?: WebChangeRequestScalarFieldEnum | WebChangeRequestScalarFieldEnum[]
+  }
+
+  /**
+   * WebChangeRequest findFirstOrThrow
+   */
+  export type WebChangeRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WebChangeRequest to fetch.
+     */
+    where?: WebChangeRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebChangeRequests to fetch.
+     */
+    orderBy?: WebChangeRequestOrderByWithRelationInput | WebChangeRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WebChangeRequests.
+     */
+    cursor?: WebChangeRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebChangeRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebChangeRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WebChangeRequests.
+     */
+    distinct?: WebChangeRequestScalarFieldEnum | WebChangeRequestScalarFieldEnum[]
+  }
+
+  /**
+   * WebChangeRequest findMany
+   */
+  export type WebChangeRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which WebChangeRequests to fetch.
+     */
+    where?: WebChangeRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebChangeRequests to fetch.
+     */
+    orderBy?: WebChangeRequestOrderByWithRelationInput | WebChangeRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WebChangeRequests.
+     */
+    cursor?: WebChangeRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebChangeRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebChangeRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WebChangeRequests.
+     */
+    distinct?: WebChangeRequestScalarFieldEnum | WebChangeRequestScalarFieldEnum[]
+  }
+
+  /**
+   * WebChangeRequest create
+   */
+  export type WebChangeRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WebChangeRequest.
+     */
+    data: XOR<WebChangeRequestCreateInput, WebChangeRequestUncheckedCreateInput>
+  }
+
+  /**
+   * WebChangeRequest createMany
+   */
+  export type WebChangeRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WebChangeRequests.
+     */
+    data: WebChangeRequestCreateManyInput | WebChangeRequestCreateManyInput[]
+  }
+
+  /**
+   * WebChangeRequest createManyAndReturn
+   */
+  export type WebChangeRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many WebChangeRequests.
+     */
+    data: WebChangeRequestCreateManyInput | WebChangeRequestCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WebChangeRequest update
+   */
+  export type WebChangeRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WebChangeRequest.
+     */
+    data: XOR<WebChangeRequestUpdateInput, WebChangeRequestUncheckedUpdateInput>
+    /**
+     * Choose, which WebChangeRequest to update.
+     */
+    where: WebChangeRequestWhereUniqueInput
+  }
+
+  /**
+   * WebChangeRequest updateMany
+   */
+  export type WebChangeRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WebChangeRequests.
+     */
+    data: XOR<WebChangeRequestUpdateManyMutationInput, WebChangeRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which WebChangeRequests to update
+     */
+    where?: WebChangeRequestWhereInput
+    /**
+     * Limit how many WebChangeRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WebChangeRequest updateManyAndReturn
+   */
+  export type WebChangeRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update WebChangeRequests.
+     */
+    data: XOR<WebChangeRequestUpdateManyMutationInput, WebChangeRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which WebChangeRequests to update
+     */
+    where?: WebChangeRequestWhereInput
+    /**
+     * Limit how many WebChangeRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WebChangeRequest upsert
+   */
+  export type WebChangeRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WebChangeRequest to update in case it exists.
+     */
+    where: WebChangeRequestWhereUniqueInput
+    /**
+     * In case the WebChangeRequest found by the `where` argument doesn't exist, create a new WebChangeRequest with this data.
+     */
+    create: XOR<WebChangeRequestCreateInput, WebChangeRequestUncheckedCreateInput>
+    /**
+     * In case the WebChangeRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WebChangeRequestUpdateInput, WebChangeRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * WebChangeRequest delete
+   */
+  export type WebChangeRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+    /**
+     * Filter which WebChangeRequest to delete.
+     */
+    where: WebChangeRequestWhereUniqueInput
+  }
+
+  /**
+   * WebChangeRequest deleteMany
+   */
+  export type WebChangeRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WebChangeRequests to delete
+     */
+    where?: WebChangeRequestWhereInput
+    /**
+     * Limit how many WebChangeRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WebChangeRequest.requestedBy
+   */
+  export type WebChangeRequest$requestedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * WebChangeRequest.assignedTo
+   */
+  export type WebChangeRequest$assignedToArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * WebChangeRequest without action
+   */
+  export type WebChangeRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebChangeRequest
+     */
+    select?: WebChangeRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebChangeRequest
+     */
+    omit?: WebChangeRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebChangeRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AmcCheck
+   */
+
+  export type AggregateAmcCheck = {
+    _count: AmcCheckCountAggregateOutputType | null
+    _min: AmcCheckMinAggregateOutputType | null
+    _max: AmcCheckMaxAggregateOutputType | null
+  }
+
+  export type AmcCheckMinAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    month: string | null
+    updates: boolean | null
+    backup: boolean | null
+    security: boolean | null
+    by: string | null
+    updatedAt: Date | null
+  }
+
+  export type AmcCheckMaxAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    month: string | null
+    updates: boolean | null
+    backup: boolean | null
+    security: boolean | null
+    by: string | null
+    updatedAt: Date | null
+  }
+
+  export type AmcCheckCountAggregateOutputType = {
+    id: number
+    clientId: number
+    month: number
+    updates: number
+    backup: number
+    security: number
+    by: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AmcCheckMinAggregateInputType = {
+    id?: true
+    clientId?: true
+    month?: true
+    updates?: true
+    backup?: true
+    security?: true
+    by?: true
+    updatedAt?: true
+  }
+
+  export type AmcCheckMaxAggregateInputType = {
+    id?: true
+    clientId?: true
+    month?: true
+    updates?: true
+    backup?: true
+    security?: true
+    by?: true
+    updatedAt?: true
+  }
+
+  export type AmcCheckCountAggregateInputType = {
+    id?: true
+    clientId?: true
+    month?: true
+    updates?: true
+    backup?: true
+    security?: true
+    by?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AmcCheckAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AmcCheck to aggregate.
+     */
+    where?: AmcCheckWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AmcChecks to fetch.
+     */
+    orderBy?: AmcCheckOrderByWithRelationInput | AmcCheckOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AmcCheckWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AmcChecks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AmcChecks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AmcChecks
+    **/
+    _count?: true | AmcCheckCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AmcCheckMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AmcCheckMaxAggregateInputType
+  }
+
+  export type GetAmcCheckAggregateType<T extends AmcCheckAggregateArgs> = {
+        [P in keyof T & keyof AggregateAmcCheck]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAmcCheck[P]>
+      : GetScalarType<T[P], AggregateAmcCheck[P]>
+  }
+
+
+
+
+  export type AmcCheckGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AmcCheckWhereInput
+    orderBy?: AmcCheckOrderByWithAggregationInput | AmcCheckOrderByWithAggregationInput[]
+    by: AmcCheckScalarFieldEnum[] | AmcCheckScalarFieldEnum
+    having?: AmcCheckScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AmcCheckCountAggregateInputType | true
+    _min?: AmcCheckMinAggregateInputType
+    _max?: AmcCheckMaxAggregateInputType
+  }
+
+  export type AmcCheckGroupByOutputType = {
+    id: string
+    clientId: string
+    month: string
+    updates: boolean
+    backup: boolean
+    security: boolean
+    by: string
+    updatedAt: Date
+    _count: AmcCheckCountAggregateOutputType | null
+    _min: AmcCheckMinAggregateOutputType | null
+    _max: AmcCheckMaxAggregateOutputType | null
+  }
+
+  type GetAmcCheckGroupByPayload<T extends AmcCheckGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AmcCheckGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AmcCheckGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AmcCheckGroupByOutputType[P]>
+            : GetScalarType<T[P], AmcCheckGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AmcCheckSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    month?: boolean
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["amcCheck"]>
+
+  export type AmcCheckSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    month?: boolean
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["amcCheck"]>
+
+  export type AmcCheckSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    month?: boolean
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["amcCheck"]>
+
+  export type AmcCheckSelectScalar = {
+    id?: boolean
+    clientId?: boolean
+    month?: boolean
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AmcCheckOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clientId" | "month" | "updates" | "backup" | "security" | "by" | "updatedAt", ExtArgs["result"]["amcCheck"]>
+  export type AmcCheckInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+  }
+  export type AmcCheckIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+  }
+  export type AmcCheckIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+  }
+
+  export type $AmcCheckPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AmcCheck"
+    objects: {
+      client: Prisma.$ClientPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clientId: string
+      month: string
+      updates: boolean
+      backup: boolean
+      security: boolean
+      by: string
+      updatedAt: Date
+    }, ExtArgs["result"]["amcCheck"]>
+    composites: {}
+  }
+
+  type AmcCheckGetPayload<S extends boolean | null | undefined | AmcCheckDefaultArgs> = $Result.GetResult<Prisma.$AmcCheckPayload, S>
+
+  type AmcCheckCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AmcCheckFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AmcCheckCountAggregateInputType | true
+    }
+
+  export interface AmcCheckDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AmcCheck'], meta: { name: 'AmcCheck' } }
+    /**
+     * Find zero or one AmcCheck that matches the filter.
+     * @param {AmcCheckFindUniqueArgs} args - Arguments to find a AmcCheck
+     * @example
+     * // Get one AmcCheck
+     * const amcCheck = await prisma.amcCheck.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AmcCheckFindUniqueArgs>(args: SelectSubset<T, AmcCheckFindUniqueArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AmcCheck that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AmcCheckFindUniqueOrThrowArgs} args - Arguments to find a AmcCheck
+     * @example
+     * // Get one AmcCheck
+     * const amcCheck = await prisma.amcCheck.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AmcCheckFindUniqueOrThrowArgs>(args: SelectSubset<T, AmcCheckFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AmcCheck that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AmcCheckFindFirstArgs} args - Arguments to find a AmcCheck
+     * @example
+     * // Get one AmcCheck
+     * const amcCheck = await prisma.amcCheck.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AmcCheckFindFirstArgs>(args?: SelectSubset<T, AmcCheckFindFirstArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AmcCheck that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AmcCheckFindFirstOrThrowArgs} args - Arguments to find a AmcCheck
+     * @example
+     * // Get one AmcCheck
+     * const amcCheck = await prisma.amcCheck.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AmcCheckFindFirstOrThrowArgs>(args?: SelectSubset<T, AmcCheckFindFirstOrThrowArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AmcChecks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AmcCheckFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AmcChecks
+     * const amcChecks = await prisma.amcCheck.findMany()
+     * 
+     * // Get first 10 AmcChecks
+     * const amcChecks = await prisma.amcCheck.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const amcCheckWithIdOnly = await prisma.amcCheck.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AmcCheckFindManyArgs>(args?: SelectSubset<T, AmcCheckFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AmcCheck.
+     * @param {AmcCheckCreateArgs} args - Arguments to create a AmcCheck.
+     * @example
+     * // Create one AmcCheck
+     * const AmcCheck = await prisma.amcCheck.create({
+     *   data: {
+     *     // ... data to create a AmcCheck
+     *   }
+     * })
+     * 
+     */
+    create<T extends AmcCheckCreateArgs>(args: SelectSubset<T, AmcCheckCreateArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AmcChecks.
+     * @param {AmcCheckCreateManyArgs} args - Arguments to create many AmcChecks.
+     * @example
+     * // Create many AmcChecks
+     * const amcCheck = await prisma.amcCheck.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AmcCheckCreateManyArgs>(args?: SelectSubset<T, AmcCheckCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AmcChecks and returns the data saved in the database.
+     * @param {AmcCheckCreateManyAndReturnArgs} args - Arguments to create many AmcChecks.
+     * @example
+     * // Create many AmcChecks
+     * const amcCheck = await prisma.amcCheck.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AmcChecks and only return the `id`
+     * const amcCheckWithIdOnly = await prisma.amcCheck.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AmcCheckCreateManyAndReturnArgs>(args?: SelectSubset<T, AmcCheckCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AmcCheck.
+     * @param {AmcCheckDeleteArgs} args - Arguments to delete one AmcCheck.
+     * @example
+     * // Delete one AmcCheck
+     * const AmcCheck = await prisma.amcCheck.delete({
+     *   where: {
+     *     // ... filter to delete one AmcCheck
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AmcCheckDeleteArgs>(args: SelectSubset<T, AmcCheckDeleteArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AmcCheck.
+     * @param {AmcCheckUpdateArgs} args - Arguments to update one AmcCheck.
+     * @example
+     * // Update one AmcCheck
+     * const amcCheck = await prisma.amcCheck.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AmcCheckUpdateArgs>(args: SelectSubset<T, AmcCheckUpdateArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AmcChecks.
+     * @param {AmcCheckDeleteManyArgs} args - Arguments to filter AmcChecks to delete.
+     * @example
+     * // Delete a few AmcChecks
+     * const { count } = await prisma.amcCheck.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AmcCheckDeleteManyArgs>(args?: SelectSubset<T, AmcCheckDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AmcChecks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AmcCheckUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AmcChecks
+     * const amcCheck = await prisma.amcCheck.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AmcCheckUpdateManyArgs>(args: SelectSubset<T, AmcCheckUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AmcChecks and returns the data updated in the database.
+     * @param {AmcCheckUpdateManyAndReturnArgs} args - Arguments to update many AmcChecks.
+     * @example
+     * // Update many AmcChecks
+     * const amcCheck = await prisma.amcCheck.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AmcChecks and only return the `id`
+     * const amcCheckWithIdOnly = await prisma.amcCheck.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AmcCheckUpdateManyAndReturnArgs>(args: SelectSubset<T, AmcCheckUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AmcCheck.
+     * @param {AmcCheckUpsertArgs} args - Arguments to update or create a AmcCheck.
+     * @example
+     * // Update or create a AmcCheck
+     * const amcCheck = await prisma.amcCheck.upsert({
+     *   create: {
+     *     // ... data to create a AmcCheck
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AmcCheck we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AmcCheckUpsertArgs>(args: SelectSubset<T, AmcCheckUpsertArgs<ExtArgs>>): Prisma__AmcCheckClient<$Result.GetResult<Prisma.$AmcCheckPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AmcChecks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AmcCheckCountArgs} args - Arguments to filter AmcChecks to count.
+     * @example
+     * // Count the number of AmcChecks
+     * const count = await prisma.amcCheck.count({
+     *   where: {
+     *     // ... the filter for the AmcChecks we want to count
+     *   }
+     * })
+    **/
+    count<T extends AmcCheckCountArgs>(
+      args?: Subset<T, AmcCheckCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AmcCheckCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AmcCheck.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AmcCheckAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AmcCheckAggregateArgs>(args: Subset<T, AmcCheckAggregateArgs>): Prisma.PrismaPromise<GetAmcCheckAggregateType<T>>
+
+    /**
+     * Group by AmcCheck.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AmcCheckGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AmcCheckGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AmcCheckGroupByArgs['orderBy'] }
+        : { orderBy?: AmcCheckGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AmcCheckGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAmcCheckGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AmcCheck model
+   */
+  readonly fields: AmcCheckFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AmcCheck.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AmcCheckClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    client<T extends ClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientDefaultArgs<ExtArgs>>): Prisma__ClientClient<$Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AmcCheck model
+   */
+  interface AmcCheckFieldRefs {
+    readonly id: FieldRef<"AmcCheck", 'String'>
+    readonly clientId: FieldRef<"AmcCheck", 'String'>
+    readonly month: FieldRef<"AmcCheck", 'String'>
+    readonly updates: FieldRef<"AmcCheck", 'Boolean'>
+    readonly backup: FieldRef<"AmcCheck", 'Boolean'>
+    readonly security: FieldRef<"AmcCheck", 'Boolean'>
+    readonly by: FieldRef<"AmcCheck", 'String'>
+    readonly updatedAt: FieldRef<"AmcCheck", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AmcCheck findUnique
+   */
+  export type AmcCheckFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * Filter, which AmcCheck to fetch.
+     */
+    where: AmcCheckWhereUniqueInput
+  }
+
+  /**
+   * AmcCheck findUniqueOrThrow
+   */
+  export type AmcCheckFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * Filter, which AmcCheck to fetch.
+     */
+    where: AmcCheckWhereUniqueInput
+  }
+
+  /**
+   * AmcCheck findFirst
+   */
+  export type AmcCheckFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * Filter, which AmcCheck to fetch.
+     */
+    where?: AmcCheckWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AmcChecks to fetch.
+     */
+    orderBy?: AmcCheckOrderByWithRelationInput | AmcCheckOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AmcChecks.
+     */
+    cursor?: AmcCheckWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AmcChecks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AmcChecks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AmcChecks.
+     */
+    distinct?: AmcCheckScalarFieldEnum | AmcCheckScalarFieldEnum[]
+  }
+
+  /**
+   * AmcCheck findFirstOrThrow
+   */
+  export type AmcCheckFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * Filter, which AmcCheck to fetch.
+     */
+    where?: AmcCheckWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AmcChecks to fetch.
+     */
+    orderBy?: AmcCheckOrderByWithRelationInput | AmcCheckOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AmcChecks.
+     */
+    cursor?: AmcCheckWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AmcChecks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AmcChecks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AmcChecks.
+     */
+    distinct?: AmcCheckScalarFieldEnum | AmcCheckScalarFieldEnum[]
+  }
+
+  /**
+   * AmcCheck findMany
+   */
+  export type AmcCheckFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * Filter, which AmcChecks to fetch.
+     */
+    where?: AmcCheckWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AmcChecks to fetch.
+     */
+    orderBy?: AmcCheckOrderByWithRelationInput | AmcCheckOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AmcChecks.
+     */
+    cursor?: AmcCheckWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AmcChecks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AmcChecks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AmcChecks.
+     */
+    distinct?: AmcCheckScalarFieldEnum | AmcCheckScalarFieldEnum[]
+  }
+
+  /**
+   * AmcCheck create
+   */
+  export type AmcCheckCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AmcCheck.
+     */
+    data: XOR<AmcCheckCreateInput, AmcCheckUncheckedCreateInput>
+  }
+
+  /**
+   * AmcCheck createMany
+   */
+  export type AmcCheckCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AmcChecks.
+     */
+    data: AmcCheckCreateManyInput | AmcCheckCreateManyInput[]
+  }
+
+  /**
+   * AmcCheck createManyAndReturn
+   */
+  export type AmcCheckCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * The data used to create many AmcChecks.
+     */
+    data: AmcCheckCreateManyInput | AmcCheckCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AmcCheck update
+   */
+  export type AmcCheckUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AmcCheck.
+     */
+    data: XOR<AmcCheckUpdateInput, AmcCheckUncheckedUpdateInput>
+    /**
+     * Choose, which AmcCheck to update.
+     */
+    where: AmcCheckWhereUniqueInput
+  }
+
+  /**
+   * AmcCheck updateMany
+   */
+  export type AmcCheckUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AmcChecks.
+     */
+    data: XOR<AmcCheckUpdateManyMutationInput, AmcCheckUncheckedUpdateManyInput>
+    /**
+     * Filter which AmcChecks to update
+     */
+    where?: AmcCheckWhereInput
+    /**
+     * Limit how many AmcChecks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AmcCheck updateManyAndReturn
+   */
+  export type AmcCheckUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * The data used to update AmcChecks.
+     */
+    data: XOR<AmcCheckUpdateManyMutationInput, AmcCheckUncheckedUpdateManyInput>
+    /**
+     * Filter which AmcChecks to update
+     */
+    where?: AmcCheckWhereInput
+    /**
+     * Limit how many AmcChecks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AmcCheck upsert
+   */
+  export type AmcCheckUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AmcCheck to update in case it exists.
+     */
+    where: AmcCheckWhereUniqueInput
+    /**
+     * In case the AmcCheck found by the `where` argument doesn't exist, create a new AmcCheck with this data.
+     */
+    create: XOR<AmcCheckCreateInput, AmcCheckUncheckedCreateInput>
+    /**
+     * In case the AmcCheck was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AmcCheckUpdateInput, AmcCheckUncheckedUpdateInput>
+  }
+
+  /**
+   * AmcCheck delete
+   */
+  export type AmcCheckDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+    /**
+     * Filter which AmcCheck to delete.
+     */
+    where: AmcCheckWhereUniqueInput
+  }
+
+  /**
+   * AmcCheck deleteMany
+   */
+  export type AmcCheckDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AmcChecks to delete
+     */
+    where?: AmcCheckWhereInput
+    /**
+     * Limit how many AmcChecks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AmcCheck without action
+   */
+  export type AmcCheckDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AmcCheck
+     */
+    select?: AmcCheckSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AmcCheck
+     */
+    omit?: AmcCheckOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AmcCheckInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -55777,6 +58478,9 @@ export namespace Prisma {
     websiteTakenDate: 'websiteTakenDate',
     websiteExpiryDate: 'websiteExpiryDate',
     websiteRenewAmount: 'websiteRenewAmount',
+    websitePlatform: 'websitePlatform',
+    websiteHosting: 'websiteHosting',
+    amc: 'amc',
     followupLog: 'followupLog',
     nextFollowup: 'nextFollowup',
     paymentFollowupBy: 'paymentFollowupBy',
@@ -56017,6 +58721,8 @@ export namespace Prisma {
     repoUrl: 'repoUrl',
     notes: 'notes',
     shareId: 'shareId',
+    liveAt: 'liveAt',
+    waitingOn: 'waitingOn',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -56030,6 +58736,7 @@ export namespace Prisma {
     title: 'title',
     done: 'done',
     slot: 'slot',
+    golive: 'golive',
     createdAt: 'createdAt'
   };
 
@@ -56462,6 +59169,37 @@ export namespace Prisma {
   export type DesignPostingScalarFieldEnum = (typeof DesignPostingScalarFieldEnum)[keyof typeof DesignPostingScalarFieldEnum]
 
 
+  export const WebChangeRequestScalarFieldEnum: {
+    id: 'id',
+    clientId: 'clientId',
+    title: 'title',
+    details: 'details',
+    requestedById: 'requestedById',
+    assignedToId: 'assignedToId',
+    status: 'status',
+    dueDate: 'dueDate',
+    doneAt: 'doneAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type WebChangeRequestScalarFieldEnum = (typeof WebChangeRequestScalarFieldEnum)[keyof typeof WebChangeRequestScalarFieldEnum]
+
+
+  export const AmcCheckScalarFieldEnum: {
+    id: 'id',
+    clientId: 'clientId',
+    month: 'month',
+    updates: 'updates',
+    backup: 'backup',
+    security: 'security',
+    by: 'by',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AmcCheckScalarFieldEnum = (typeof AmcCheckScalarFieldEnum)[keyof typeof AmcCheckScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -56539,6 +59277,8 @@ export namespace Prisma {
     assignments?: AssignmentListRelationFilter
     updates?: WorkUpdateListRelationFilter
     devProjects?: DevProjectListRelationFilter
+    changeRequestsRaised?: WebChangeRequestListRelationFilter
+    changeRequestsAssigned?: WebChangeRequestListRelationFilter
     timeSessions?: TimeSessionListRelationFilter
     tasksAssigned?: TaskListRelationFilter
     tasksReceived?: TaskListRelationFilter
@@ -56566,6 +59306,8 @@ export namespace Prisma {
     assignments?: AssignmentOrderByRelationAggregateInput
     updates?: WorkUpdateOrderByRelationAggregateInput
     devProjects?: DevProjectOrderByRelationAggregateInput
+    changeRequestsRaised?: WebChangeRequestOrderByRelationAggregateInput
+    changeRequestsAssigned?: WebChangeRequestOrderByRelationAggregateInput
     timeSessions?: TimeSessionOrderByRelationAggregateInput
     tasksAssigned?: TaskOrderByRelationAggregateInput
     tasksReceived?: TaskOrderByRelationAggregateInput
@@ -56596,6 +59338,8 @@ export namespace Prisma {
     assignments?: AssignmentListRelationFilter
     updates?: WorkUpdateListRelationFilter
     devProjects?: DevProjectListRelationFilter
+    changeRequestsRaised?: WebChangeRequestListRelationFilter
+    changeRequestsAssigned?: WebChangeRequestListRelationFilter
     timeSessions?: TimeSessionListRelationFilter
     tasksAssigned?: TaskListRelationFilter
     tasksReceived?: TaskListRelationFilter
@@ -56935,6 +59679,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFilter<"Client"> | string
     websiteExpiryDate?: StringFilter<"Client"> | string
     websiteRenewAmount?: IntFilter<"Client"> | number
+    websitePlatform?: StringFilter<"Client"> | string
+    websiteHosting?: StringFilter<"Client"> | string
+    amc?: BoolFilter<"Client"> | boolean
     followupLog?: StringFilter<"Client"> | string
     nextFollowup?: StringFilter<"Client"> | string
     paymentFollowupBy?: StringFilter<"Client"> | string
@@ -56954,6 +59701,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryListRelationFilter
     socialPosts?: SocialPostListRelationFilter
     devProjects?: DevProjectListRelationFilter
+    changeRequests?: WebChangeRequestListRelationFilter
+    amcChecks?: AmcCheckListRelationFilter
     contacts?: ClientContactListRelationFilter
     tasks?: TaskListRelationFilter
     googleCampaigns?: GoogleAdsCampaignListRelationFilter
@@ -57010,6 +59759,9 @@ export namespace Prisma {
     websiteTakenDate?: SortOrder
     websiteExpiryDate?: SortOrder
     websiteRenewAmount?: SortOrder
+    websitePlatform?: SortOrder
+    websiteHosting?: SortOrder
+    amc?: SortOrder
     followupLog?: SortOrder
     nextFollowup?: SortOrder
     paymentFollowupBy?: SortOrder
@@ -57029,6 +59781,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryOrderByRelationAggregateInput
     socialPosts?: SocialPostOrderByRelationAggregateInput
     devProjects?: DevProjectOrderByRelationAggregateInput
+    changeRequests?: WebChangeRequestOrderByRelationAggregateInput
+    amcChecks?: AmcCheckOrderByRelationAggregateInput
     contacts?: ClientContactOrderByRelationAggregateInput
     tasks?: TaskOrderByRelationAggregateInput
     googleCampaigns?: GoogleAdsCampaignOrderByRelationAggregateInput
@@ -57088,6 +59842,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFilter<"Client"> | string
     websiteExpiryDate?: StringFilter<"Client"> | string
     websiteRenewAmount?: IntFilter<"Client"> | number
+    websitePlatform?: StringFilter<"Client"> | string
+    websiteHosting?: StringFilter<"Client"> | string
+    amc?: BoolFilter<"Client"> | boolean
     followupLog?: StringFilter<"Client"> | string
     nextFollowup?: StringFilter<"Client"> | string
     paymentFollowupBy?: StringFilter<"Client"> | string
@@ -57107,6 +59864,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryListRelationFilter
     socialPosts?: SocialPostListRelationFilter
     devProjects?: DevProjectListRelationFilter
+    changeRequests?: WebChangeRequestListRelationFilter
+    amcChecks?: AmcCheckListRelationFilter
     contacts?: ClientContactListRelationFilter
     tasks?: TaskListRelationFilter
     googleCampaigns?: GoogleAdsCampaignListRelationFilter
@@ -57163,6 +59922,9 @@ export namespace Prisma {
     websiteTakenDate?: SortOrder
     websiteExpiryDate?: SortOrder
     websiteRenewAmount?: SortOrder
+    websitePlatform?: SortOrder
+    websiteHosting?: SortOrder
+    amc?: SortOrder
     followupLog?: SortOrder
     nextFollowup?: SortOrder
     paymentFollowupBy?: SortOrder
@@ -57221,6 +59983,9 @@ export namespace Prisma {
     websiteTakenDate?: StringWithAggregatesFilter<"Client"> | string
     websiteExpiryDate?: StringWithAggregatesFilter<"Client"> | string
     websiteRenewAmount?: IntWithAggregatesFilter<"Client"> | number
+    websitePlatform?: StringWithAggregatesFilter<"Client"> | string
+    websiteHosting?: StringWithAggregatesFilter<"Client"> | string
+    amc?: BoolWithAggregatesFilter<"Client"> | boolean
     followupLog?: StringWithAggregatesFilter<"Client"> | string
     nextFollowup?: StringWithAggregatesFilter<"Client"> | string
     paymentFollowupBy?: StringWithAggregatesFilter<"Client"> | string
@@ -58340,6 +61105,8 @@ export namespace Prisma {
     repoUrl?: StringFilter<"DevProject"> | string
     notes?: StringFilter<"DevProject"> | string
     shareId?: StringFilter<"DevProject"> | string
+    liveAt?: StringFilter<"DevProject"> | string
+    waitingOn?: StringFilter<"DevProject"> | string
     createdAt?: DateTimeFilter<"DevProject"> | Date | string
     updatedAt?: DateTimeFilter<"DevProject"> | Date | string
     client?: XOR<ClientNullableScalarRelationFilter, ClientWhereInput> | null
@@ -58363,6 +61130,8 @@ export namespace Prisma {
     repoUrl?: SortOrder
     notes?: SortOrder
     shareId?: SortOrder
+    liveAt?: SortOrder
+    waitingOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     client?: ClientOrderByWithRelationInput
@@ -58389,6 +61158,8 @@ export namespace Prisma {
     repoUrl?: StringFilter<"DevProject"> | string
     notes?: StringFilter<"DevProject"> | string
     shareId?: StringFilter<"DevProject"> | string
+    liveAt?: StringFilter<"DevProject"> | string
+    waitingOn?: StringFilter<"DevProject"> | string
     createdAt?: DateTimeFilter<"DevProject"> | Date | string
     updatedAt?: DateTimeFilter<"DevProject"> | Date | string
     client?: XOR<ClientNullableScalarRelationFilter, ClientWhereInput> | null
@@ -58412,6 +61183,8 @@ export namespace Prisma {
     repoUrl?: SortOrder
     notes?: SortOrder
     shareId?: SortOrder
+    liveAt?: SortOrder
+    waitingOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: DevProjectCountOrderByAggregateInput
@@ -58439,6 +61212,8 @@ export namespace Prisma {
     repoUrl?: StringWithAggregatesFilter<"DevProject"> | string
     notes?: StringWithAggregatesFilter<"DevProject"> | string
     shareId?: StringWithAggregatesFilter<"DevProject"> | string
+    liveAt?: StringWithAggregatesFilter<"DevProject"> | string
+    waitingOn?: StringWithAggregatesFilter<"DevProject"> | string
     createdAt?: DateTimeWithAggregatesFilter<"DevProject"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"DevProject"> | Date | string
   }
@@ -58452,6 +61227,7 @@ export namespace Prisma {
     title?: StringFilter<"DevTask"> | string
     done?: BoolFilter<"DevTask"> | boolean
     slot?: IntFilter<"DevTask"> | number
+    golive?: BoolFilter<"DevTask"> | boolean
     createdAt?: DateTimeFilter<"DevTask"> | Date | string
     project?: XOR<DevProjectScalarRelationFilter, DevProjectWhereInput>
   }
@@ -58462,6 +61238,7 @@ export namespace Prisma {
     title?: SortOrder
     done?: SortOrder
     slot?: SortOrder
+    golive?: SortOrder
     createdAt?: SortOrder
     project?: DevProjectOrderByWithRelationInput
   }
@@ -58475,6 +61252,7 @@ export namespace Prisma {
     title?: StringFilter<"DevTask"> | string
     done?: BoolFilter<"DevTask"> | boolean
     slot?: IntFilter<"DevTask"> | number
+    golive?: BoolFilter<"DevTask"> | boolean
     createdAt?: DateTimeFilter<"DevTask"> | Date | string
     project?: XOR<DevProjectScalarRelationFilter, DevProjectWhereInput>
   }, "id">
@@ -58485,6 +61263,7 @@ export namespace Prisma {
     title?: SortOrder
     done?: SortOrder
     slot?: SortOrder
+    golive?: SortOrder
     createdAt?: SortOrder
     _count?: DevTaskCountOrderByAggregateInput
     _avg?: DevTaskAvgOrderByAggregateInput
@@ -58502,6 +61281,7 @@ export namespace Prisma {
     title?: StringWithAggregatesFilter<"DevTask"> | string
     done?: BoolWithAggregatesFilter<"DevTask"> | boolean
     slot?: IntWithAggregatesFilter<"DevTask"> | number
+    golive?: BoolWithAggregatesFilter<"DevTask"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"DevTask"> | Date | string
   }
 
@@ -60696,6 +63476,168 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"DesignPosting"> | Date | string
   }
 
+  export type WebChangeRequestWhereInput = {
+    AND?: WebChangeRequestWhereInput | WebChangeRequestWhereInput[]
+    OR?: WebChangeRequestWhereInput[]
+    NOT?: WebChangeRequestWhereInput | WebChangeRequestWhereInput[]
+    id?: StringFilter<"WebChangeRequest"> | string
+    clientId?: StringFilter<"WebChangeRequest"> | string
+    title?: StringFilter<"WebChangeRequest"> | string
+    details?: StringFilter<"WebChangeRequest"> | string
+    requestedById?: StringNullableFilter<"WebChangeRequest"> | string | null
+    assignedToId?: StringNullableFilter<"WebChangeRequest"> | string | null
+    status?: StringFilter<"WebChangeRequest"> | string
+    dueDate?: StringFilter<"WebChangeRequest"> | string
+    doneAt?: StringFilter<"WebChangeRequest"> | string
+    createdAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
+    client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+    requestedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    assignedTo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type WebChangeRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    title?: SortOrder
+    details?: SortOrder
+    requestedById?: SortOrderInput | SortOrder
+    assignedToId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    doneAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    client?: ClientOrderByWithRelationInput
+    requestedBy?: UserOrderByWithRelationInput
+    assignedTo?: UserOrderByWithRelationInput
+  }
+
+  export type WebChangeRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: WebChangeRequestWhereInput | WebChangeRequestWhereInput[]
+    OR?: WebChangeRequestWhereInput[]
+    NOT?: WebChangeRequestWhereInput | WebChangeRequestWhereInput[]
+    clientId?: StringFilter<"WebChangeRequest"> | string
+    title?: StringFilter<"WebChangeRequest"> | string
+    details?: StringFilter<"WebChangeRequest"> | string
+    requestedById?: StringNullableFilter<"WebChangeRequest"> | string | null
+    assignedToId?: StringNullableFilter<"WebChangeRequest"> | string | null
+    status?: StringFilter<"WebChangeRequest"> | string
+    dueDate?: StringFilter<"WebChangeRequest"> | string
+    doneAt?: StringFilter<"WebChangeRequest"> | string
+    createdAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
+    client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+    requestedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    assignedTo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type WebChangeRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    title?: SortOrder
+    details?: SortOrder
+    requestedById?: SortOrderInput | SortOrder
+    assignedToId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    doneAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: WebChangeRequestCountOrderByAggregateInput
+    _max?: WebChangeRequestMaxOrderByAggregateInput
+    _min?: WebChangeRequestMinOrderByAggregateInput
+  }
+
+  export type WebChangeRequestScalarWhereWithAggregatesInput = {
+    AND?: WebChangeRequestScalarWhereWithAggregatesInput | WebChangeRequestScalarWhereWithAggregatesInput[]
+    OR?: WebChangeRequestScalarWhereWithAggregatesInput[]
+    NOT?: WebChangeRequestScalarWhereWithAggregatesInput | WebChangeRequestScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    clientId?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    title?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    details?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    requestedById?: StringNullableWithAggregatesFilter<"WebChangeRequest"> | string | null
+    assignedToId?: StringNullableWithAggregatesFilter<"WebChangeRequest"> | string | null
+    status?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    dueDate?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    doneAt?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"WebChangeRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"WebChangeRequest"> | Date | string
+  }
+
+  export type AmcCheckWhereInput = {
+    AND?: AmcCheckWhereInput | AmcCheckWhereInput[]
+    OR?: AmcCheckWhereInput[]
+    NOT?: AmcCheckWhereInput | AmcCheckWhereInput[]
+    id?: StringFilter<"AmcCheck"> | string
+    clientId?: StringFilter<"AmcCheck"> | string
+    month?: StringFilter<"AmcCheck"> | string
+    updates?: BoolFilter<"AmcCheck"> | boolean
+    backup?: BoolFilter<"AmcCheck"> | boolean
+    security?: BoolFilter<"AmcCheck"> | boolean
+    by?: StringFilter<"AmcCheck"> | string
+    updatedAt?: DateTimeFilter<"AmcCheck"> | Date | string
+    client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+  }
+
+  export type AmcCheckOrderByWithRelationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    month?: SortOrder
+    updates?: SortOrder
+    backup?: SortOrder
+    security?: SortOrder
+    by?: SortOrder
+    updatedAt?: SortOrder
+    client?: ClientOrderByWithRelationInput
+  }
+
+  export type AmcCheckWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    clientId_month?: AmcCheckClientIdMonthCompoundUniqueInput
+    AND?: AmcCheckWhereInput | AmcCheckWhereInput[]
+    OR?: AmcCheckWhereInput[]
+    NOT?: AmcCheckWhereInput | AmcCheckWhereInput[]
+    clientId?: StringFilter<"AmcCheck"> | string
+    month?: StringFilter<"AmcCheck"> | string
+    updates?: BoolFilter<"AmcCheck"> | boolean
+    backup?: BoolFilter<"AmcCheck"> | boolean
+    security?: BoolFilter<"AmcCheck"> | boolean
+    by?: StringFilter<"AmcCheck"> | string
+    updatedAt?: DateTimeFilter<"AmcCheck"> | Date | string
+    client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+  }, "id" | "clientId_month">
+
+  export type AmcCheckOrderByWithAggregationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    month?: SortOrder
+    updates?: SortOrder
+    backup?: SortOrder
+    security?: SortOrder
+    by?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AmcCheckCountOrderByAggregateInput
+    _max?: AmcCheckMaxOrderByAggregateInput
+    _min?: AmcCheckMinOrderByAggregateInput
+  }
+
+  export type AmcCheckScalarWhereWithAggregatesInput = {
+    AND?: AmcCheckScalarWhereWithAggregatesInput | AmcCheckScalarWhereWithAggregatesInput[]
+    OR?: AmcCheckScalarWhereWithAggregatesInput[]
+    NOT?: AmcCheckScalarWhereWithAggregatesInput | AmcCheckScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AmcCheck"> | string
+    clientId?: StringWithAggregatesFilter<"AmcCheck"> | string
+    month?: StringWithAggregatesFilter<"AmcCheck"> | string
+    updates?: BoolWithAggregatesFilter<"AmcCheck"> | boolean
+    backup?: BoolWithAggregatesFilter<"AmcCheck"> | boolean
+    security?: BoolWithAggregatesFilter<"AmcCheck"> | boolean
+    by?: StringWithAggregatesFilter<"AmcCheck"> | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AmcCheck"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name: string
@@ -60711,6 +63653,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -60738,6 +63682,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -60765,6 +63711,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -60792,6 +63740,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -61152,6 +64102,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -61170,6 +64123,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -61226,6 +64181,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -61244,6 +64202,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -61300,6 +64260,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -61318,6 +64281,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -61374,6 +64339,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -61392,6 +64360,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -61448,6 +64418,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -61498,6 +64471,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -61547,6 +64523,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -62821,6 +65800,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     client?: ClientCreateNestedOneWithoutDevProjectsInput
@@ -62844,6 +65825,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: DevTaskUncheckedCreateNestedManyWithoutProjectInput
@@ -62863,6 +65846,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneWithoutDevProjectsNestedInput
@@ -62886,6 +65871,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: DevTaskUncheckedUpdateManyWithoutProjectNestedInput
@@ -62907,6 +65894,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -62924,6 +65913,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -62943,6 +65934,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -62952,6 +65945,7 @@ export namespace Prisma {
     title: string
     done?: boolean
     slot?: number
+    golive?: boolean
     createdAt?: Date | string
     project: DevProjectCreateNestedOneWithoutTasksInput
   }
@@ -62962,6 +65956,7 @@ export namespace Prisma {
     title: string
     done?: boolean
     slot?: number
+    golive?: boolean
     createdAt?: Date | string
   }
 
@@ -62970,6 +65965,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     done?: BoolFieldUpdateOperationsInput | boolean
     slot?: IntFieldUpdateOperationsInput | number
+    golive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: DevProjectUpdateOneRequiredWithoutTasksNestedInput
   }
@@ -62980,6 +65976,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     done?: BoolFieldUpdateOperationsInput | boolean
     slot?: IntFieldUpdateOperationsInput | number
+    golive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -62989,6 +65986,7 @@ export namespace Prisma {
     title: string
     done?: boolean
     slot?: number
+    golive?: boolean
     createdAt?: Date | string
   }
 
@@ -62997,6 +65995,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     done?: BoolFieldUpdateOperationsInput | boolean
     slot?: IntFieldUpdateOperationsInput | number
+    golive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -63006,6 +66005,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     done?: BoolFieldUpdateOperationsInput | boolean
     slot?: IntFieldUpdateOperationsInput | number
+    golive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -65506,6 +68506,177 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WebChangeRequestCreateInput = {
+    id?: string
+    title: string
+    details?: string
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutChangeRequestsInput
+    requestedBy?: UserCreateNestedOneWithoutChangeRequestsRaisedInput
+    assignedTo?: UserCreateNestedOneWithoutChangeRequestsAssignedInput
+  }
+
+  export type WebChangeRequestUncheckedCreateInput = {
+    id?: string
+    clientId: string
+    title: string
+    details?: string
+    requestedById?: string | null
+    assignedToId?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutChangeRequestsNestedInput
+    requestedBy?: UserUpdateOneWithoutChangeRequestsRaisedNestedInput
+    assignedTo?: UserUpdateOneWithoutChangeRequestsAssignedNestedInput
+  }
+
+  export type WebChangeRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestCreateManyInput = {
+    id?: string
+    clientId: string
+    title: string
+    details?: string
+    requestedById?: string | null
+    assignedToId?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AmcCheckCreateInput = {
+    id?: string
+    month: string
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutAmcChecksInput
+  }
+
+  export type AmcCheckUncheckedCreateInput = {
+    id?: string
+    clientId: string
+    month: string
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: string
+    updatedAt?: Date | string
+  }
+
+  export type AmcCheckUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    month?: StringFieldUpdateOperationsInput | string
+    updates?: BoolFieldUpdateOperationsInput | boolean
+    backup?: BoolFieldUpdateOperationsInput | boolean
+    security?: BoolFieldUpdateOperationsInput | boolean
+    by?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutAmcChecksNestedInput
+  }
+
+  export type AmcCheckUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    month?: StringFieldUpdateOperationsInput | string
+    updates?: BoolFieldUpdateOperationsInput | boolean
+    backup?: BoolFieldUpdateOperationsInput | boolean
+    security?: BoolFieldUpdateOperationsInput | boolean
+    by?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AmcCheckCreateManyInput = {
+    id?: string
+    clientId: string
+    month: string
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: string
+    updatedAt?: Date | string
+  }
+
+  export type AmcCheckUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    month?: StringFieldUpdateOperationsInput | string
+    updates?: BoolFieldUpdateOperationsInput | boolean
+    backup?: BoolFieldUpdateOperationsInput | boolean
+    security?: BoolFieldUpdateOperationsInput | boolean
+    by?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AmcCheckUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    month?: StringFieldUpdateOperationsInput | string
+    updates?: BoolFieldUpdateOperationsInput | boolean
+    backup?: BoolFieldUpdateOperationsInput | boolean
+    security?: BoolFieldUpdateOperationsInput | boolean
+    by?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -65574,6 +68745,12 @@ export namespace Prisma {
     none?: DevProjectWhereInput
   }
 
+  export type WebChangeRequestListRelationFilter = {
+    every?: WebChangeRequestWhereInput
+    some?: WebChangeRequestWhereInput
+    none?: WebChangeRequestWhereInput
+  }
+
   export type TimeSessionListRelationFilter = {
     every?: TimeSessionWhereInput
     some?: TimeSessionWhereInput
@@ -65634,6 +68811,10 @@ export namespace Prisma {
   }
 
   export type DevProjectOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type WebChangeRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -66013,6 +69194,12 @@ export namespace Prisma {
     none?: SocialPostWhereInput
   }
 
+  export type AmcCheckListRelationFilter = {
+    every?: AmcCheckWhereInput
+    some?: AmcCheckWhereInput
+    none?: AmcCheckWhereInput
+  }
+
   export type ClientContactListRelationFilter = {
     every?: ClientContactWhereInput
     some?: ClientContactWhereInput
@@ -66099,6 +69286,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type AmcCheckOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ClientContactOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -66176,6 +69367,9 @@ export namespace Prisma {
     websiteTakenDate?: SortOrder
     websiteExpiryDate?: SortOrder
     websiteRenewAmount?: SortOrder
+    websitePlatform?: SortOrder
+    websiteHosting?: SortOrder
+    amc?: SortOrder
     followupLog?: SortOrder
     nextFollowup?: SortOrder
     paymentFollowupBy?: SortOrder
@@ -66242,6 +69436,9 @@ export namespace Prisma {
     websiteTakenDate?: SortOrder
     websiteExpiryDate?: SortOrder
     websiteRenewAmount?: SortOrder
+    websitePlatform?: SortOrder
+    websiteHosting?: SortOrder
+    amc?: SortOrder
     followupLog?: SortOrder
     nextFollowup?: SortOrder
     paymentFollowupBy?: SortOrder
@@ -66292,6 +69489,9 @@ export namespace Prisma {
     websiteTakenDate?: SortOrder
     websiteExpiryDate?: SortOrder
     websiteRenewAmount?: SortOrder
+    websitePlatform?: SortOrder
+    websiteHosting?: SortOrder
+    amc?: SortOrder
     followupLog?: SortOrder
     nextFollowup?: SortOrder
     paymentFollowupBy?: SortOrder
@@ -67086,6 +70286,8 @@ export namespace Prisma {
     repoUrl?: SortOrder
     notes?: SortOrder
     shareId?: SortOrder
+    liveAt?: SortOrder
+    waitingOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -67109,6 +70311,8 @@ export namespace Prisma {
     repoUrl?: SortOrder
     notes?: SortOrder
     shareId?: SortOrder
+    liveAt?: SortOrder
+    waitingOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -67128,6 +70332,8 @@ export namespace Prisma {
     repoUrl?: SortOrder
     notes?: SortOrder
     shareId?: SortOrder
+    liveAt?: SortOrder
+    waitingOn?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -67147,6 +70353,7 @@ export namespace Prisma {
     title?: SortOrder
     done?: SortOrder
     slot?: SortOrder
+    golive?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -67160,6 +70367,7 @@ export namespace Prisma {
     title?: SortOrder
     done?: SortOrder
     slot?: SortOrder
+    golive?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -67169,6 +70377,7 @@ export namespace Prisma {
     title?: SortOrder
     done?: SortOrder
     slot?: SortOrder
+    golive?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -68518,6 +71727,86 @@ export namespace Prisma {
     done?: SortOrder
   }
 
+  export type WebChangeRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    title?: SortOrder
+    details?: SortOrder
+    requestedById?: SortOrder
+    assignedToId?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    doneAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WebChangeRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    title?: SortOrder
+    details?: SortOrder
+    requestedById?: SortOrder
+    assignedToId?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    doneAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WebChangeRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    title?: SortOrder
+    details?: SortOrder
+    requestedById?: SortOrder
+    assignedToId?: SortOrder
+    status?: SortOrder
+    dueDate?: SortOrder
+    doneAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AmcCheckClientIdMonthCompoundUniqueInput = {
+    clientId: string
+    month: string
+  }
+
+  export type AmcCheckCountOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    month?: SortOrder
+    updates?: SortOrder
+    backup?: SortOrder
+    security?: SortOrder
+    by?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AmcCheckMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    month?: SortOrder
+    updates?: SortOrder
+    backup?: SortOrder
+    security?: SortOrder
+    by?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AmcCheckMinOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    month?: SortOrder
+    updates?: SortOrder
+    backup?: SortOrder
+    security?: SortOrder
+    by?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type ClientCreateNestedManyWithoutAccountManagerInput = {
     create?: XOR<ClientCreateWithoutAccountManagerInput, ClientUncheckedCreateWithoutAccountManagerInput> | ClientCreateWithoutAccountManagerInput[] | ClientUncheckedCreateWithoutAccountManagerInput[]
     connectOrCreate?: ClientCreateOrConnectWithoutAccountManagerInput | ClientCreateOrConnectWithoutAccountManagerInput[]
@@ -68544,6 +71833,20 @@ export namespace Prisma {
     connectOrCreate?: DevProjectCreateOrConnectWithoutAssignedToInput | DevProjectCreateOrConnectWithoutAssignedToInput[]
     createMany?: DevProjectCreateManyAssignedToInputEnvelope
     connect?: DevProjectWhereUniqueInput | DevProjectWhereUniqueInput[]
+  }
+
+  export type WebChangeRequestCreateNestedManyWithoutRequestedByInput = {
+    create?: XOR<WebChangeRequestCreateWithoutRequestedByInput, WebChangeRequestUncheckedCreateWithoutRequestedByInput> | WebChangeRequestCreateWithoutRequestedByInput[] | WebChangeRequestUncheckedCreateWithoutRequestedByInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutRequestedByInput | WebChangeRequestCreateOrConnectWithoutRequestedByInput[]
+    createMany?: WebChangeRequestCreateManyRequestedByInputEnvelope
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+  }
+
+  export type WebChangeRequestCreateNestedManyWithoutAssignedToInput = {
+    create?: XOR<WebChangeRequestCreateWithoutAssignedToInput, WebChangeRequestUncheckedCreateWithoutAssignedToInput> | WebChangeRequestCreateWithoutAssignedToInput[] | WebChangeRequestUncheckedCreateWithoutAssignedToInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutAssignedToInput | WebChangeRequestCreateOrConnectWithoutAssignedToInput[]
+    createMany?: WebChangeRequestCreateManyAssignedToInputEnvelope
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
   }
 
   export type TimeSessionCreateNestedManyWithoutUserInput = {
@@ -68642,6 +71945,20 @@ export namespace Prisma {
     connectOrCreate?: DevProjectCreateOrConnectWithoutAssignedToInput | DevProjectCreateOrConnectWithoutAssignedToInput[]
     createMany?: DevProjectCreateManyAssignedToInputEnvelope
     connect?: DevProjectWhereUniqueInput | DevProjectWhereUniqueInput[]
+  }
+
+  export type WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput = {
+    create?: XOR<WebChangeRequestCreateWithoutRequestedByInput, WebChangeRequestUncheckedCreateWithoutRequestedByInput> | WebChangeRequestCreateWithoutRequestedByInput[] | WebChangeRequestUncheckedCreateWithoutRequestedByInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutRequestedByInput | WebChangeRequestCreateOrConnectWithoutRequestedByInput[]
+    createMany?: WebChangeRequestCreateManyRequestedByInputEnvelope
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+  }
+
+  export type WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput = {
+    create?: XOR<WebChangeRequestCreateWithoutAssignedToInput, WebChangeRequestUncheckedCreateWithoutAssignedToInput> | WebChangeRequestCreateWithoutAssignedToInput[] | WebChangeRequestUncheckedCreateWithoutAssignedToInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutAssignedToInput | WebChangeRequestCreateOrConnectWithoutAssignedToInput[]
+    createMany?: WebChangeRequestCreateManyAssignedToInputEnvelope
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
   }
 
   export type TimeSessionUncheckedCreateNestedManyWithoutUserInput = {
@@ -68784,6 +72101,34 @@ export namespace Prisma {
     update?: DevProjectUpdateWithWhereUniqueWithoutAssignedToInput | DevProjectUpdateWithWhereUniqueWithoutAssignedToInput[]
     updateMany?: DevProjectUpdateManyWithWhereWithoutAssignedToInput | DevProjectUpdateManyWithWhereWithoutAssignedToInput[]
     deleteMany?: DevProjectScalarWhereInput | DevProjectScalarWhereInput[]
+  }
+
+  export type WebChangeRequestUpdateManyWithoutRequestedByNestedInput = {
+    create?: XOR<WebChangeRequestCreateWithoutRequestedByInput, WebChangeRequestUncheckedCreateWithoutRequestedByInput> | WebChangeRequestCreateWithoutRequestedByInput[] | WebChangeRequestUncheckedCreateWithoutRequestedByInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutRequestedByInput | WebChangeRequestCreateOrConnectWithoutRequestedByInput[]
+    upsert?: WebChangeRequestUpsertWithWhereUniqueWithoutRequestedByInput | WebChangeRequestUpsertWithWhereUniqueWithoutRequestedByInput[]
+    createMany?: WebChangeRequestCreateManyRequestedByInputEnvelope
+    set?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    disconnect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    delete?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    update?: WebChangeRequestUpdateWithWhereUniqueWithoutRequestedByInput | WebChangeRequestUpdateWithWhereUniqueWithoutRequestedByInput[]
+    updateMany?: WebChangeRequestUpdateManyWithWhereWithoutRequestedByInput | WebChangeRequestUpdateManyWithWhereWithoutRequestedByInput[]
+    deleteMany?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
+  }
+
+  export type WebChangeRequestUpdateManyWithoutAssignedToNestedInput = {
+    create?: XOR<WebChangeRequestCreateWithoutAssignedToInput, WebChangeRequestUncheckedCreateWithoutAssignedToInput> | WebChangeRequestCreateWithoutAssignedToInput[] | WebChangeRequestUncheckedCreateWithoutAssignedToInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutAssignedToInput | WebChangeRequestCreateOrConnectWithoutAssignedToInput[]
+    upsert?: WebChangeRequestUpsertWithWhereUniqueWithoutAssignedToInput | WebChangeRequestUpsertWithWhereUniqueWithoutAssignedToInput[]
+    createMany?: WebChangeRequestCreateManyAssignedToInputEnvelope
+    set?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    disconnect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    delete?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    update?: WebChangeRequestUpdateWithWhereUniqueWithoutAssignedToInput | WebChangeRequestUpdateWithWhereUniqueWithoutAssignedToInput[]
+    updateMany?: WebChangeRequestUpdateManyWithWhereWithoutAssignedToInput | WebChangeRequestUpdateManyWithWhereWithoutAssignedToInput[]
+    deleteMany?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
   }
 
   export type TimeSessionUpdateManyWithoutUserNestedInput = {
@@ -68980,6 +72325,34 @@ export namespace Prisma {
     update?: DevProjectUpdateWithWhereUniqueWithoutAssignedToInput | DevProjectUpdateWithWhereUniqueWithoutAssignedToInput[]
     updateMany?: DevProjectUpdateManyWithWhereWithoutAssignedToInput | DevProjectUpdateManyWithWhereWithoutAssignedToInput[]
     deleteMany?: DevProjectScalarWhereInput | DevProjectScalarWhereInput[]
+  }
+
+  export type WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput = {
+    create?: XOR<WebChangeRequestCreateWithoutRequestedByInput, WebChangeRequestUncheckedCreateWithoutRequestedByInput> | WebChangeRequestCreateWithoutRequestedByInput[] | WebChangeRequestUncheckedCreateWithoutRequestedByInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutRequestedByInput | WebChangeRequestCreateOrConnectWithoutRequestedByInput[]
+    upsert?: WebChangeRequestUpsertWithWhereUniqueWithoutRequestedByInput | WebChangeRequestUpsertWithWhereUniqueWithoutRequestedByInput[]
+    createMany?: WebChangeRequestCreateManyRequestedByInputEnvelope
+    set?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    disconnect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    delete?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    update?: WebChangeRequestUpdateWithWhereUniqueWithoutRequestedByInput | WebChangeRequestUpdateWithWhereUniqueWithoutRequestedByInput[]
+    updateMany?: WebChangeRequestUpdateManyWithWhereWithoutRequestedByInput | WebChangeRequestUpdateManyWithWhereWithoutRequestedByInput[]
+    deleteMany?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
+  }
+
+  export type WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput = {
+    create?: XOR<WebChangeRequestCreateWithoutAssignedToInput, WebChangeRequestUncheckedCreateWithoutAssignedToInput> | WebChangeRequestCreateWithoutAssignedToInput[] | WebChangeRequestUncheckedCreateWithoutAssignedToInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutAssignedToInput | WebChangeRequestCreateOrConnectWithoutAssignedToInput[]
+    upsert?: WebChangeRequestUpsertWithWhereUniqueWithoutAssignedToInput | WebChangeRequestUpsertWithWhereUniqueWithoutAssignedToInput[]
+    createMany?: WebChangeRequestCreateManyAssignedToInputEnvelope
+    set?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    disconnect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    delete?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    update?: WebChangeRequestUpdateWithWhereUniqueWithoutAssignedToInput | WebChangeRequestUpdateWithWhereUniqueWithoutAssignedToInput[]
+    updateMany?: WebChangeRequestUpdateManyWithWhereWithoutAssignedToInput | WebChangeRequestUpdateManyWithWhereWithoutAssignedToInput[]
+    deleteMany?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
   }
 
   export type TimeSessionUncheckedUpdateManyWithoutUserNestedInput = {
@@ -69289,6 +72662,20 @@ export namespace Prisma {
     connect?: DevProjectWhereUniqueInput | DevProjectWhereUniqueInput[]
   }
 
+  export type WebChangeRequestCreateNestedManyWithoutClientInput = {
+    create?: XOR<WebChangeRequestCreateWithoutClientInput, WebChangeRequestUncheckedCreateWithoutClientInput> | WebChangeRequestCreateWithoutClientInput[] | WebChangeRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutClientInput | WebChangeRequestCreateOrConnectWithoutClientInput[]
+    createMany?: WebChangeRequestCreateManyClientInputEnvelope
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+  }
+
+  export type AmcCheckCreateNestedManyWithoutClientInput = {
+    create?: XOR<AmcCheckCreateWithoutClientInput, AmcCheckUncheckedCreateWithoutClientInput> | AmcCheckCreateWithoutClientInput[] | AmcCheckUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: AmcCheckCreateOrConnectWithoutClientInput | AmcCheckCreateOrConnectWithoutClientInput[]
+    createMany?: AmcCheckCreateManyClientInputEnvelope
+    connect?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+  }
+
   export type ClientContactCreateNestedManyWithoutClientInput = {
     create?: XOR<ClientContactCreateWithoutClientInput, ClientContactUncheckedCreateWithoutClientInput> | ClientContactCreateWithoutClientInput[] | ClientContactUncheckedCreateWithoutClientInput[]
     connectOrCreate?: ClientContactCreateOrConnectWithoutClientInput | ClientContactCreateOrConnectWithoutClientInput[]
@@ -69455,6 +72842,20 @@ export namespace Prisma {
     connectOrCreate?: DevProjectCreateOrConnectWithoutClientInput | DevProjectCreateOrConnectWithoutClientInput[]
     createMany?: DevProjectCreateManyClientInputEnvelope
     connect?: DevProjectWhereUniqueInput | DevProjectWhereUniqueInput[]
+  }
+
+  export type WebChangeRequestUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<WebChangeRequestCreateWithoutClientInput, WebChangeRequestUncheckedCreateWithoutClientInput> | WebChangeRequestCreateWithoutClientInput[] | WebChangeRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutClientInput | WebChangeRequestCreateOrConnectWithoutClientInput[]
+    createMany?: WebChangeRequestCreateManyClientInputEnvelope
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+  }
+
+  export type AmcCheckUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<AmcCheckCreateWithoutClientInput, AmcCheckUncheckedCreateWithoutClientInput> | AmcCheckCreateWithoutClientInput[] | AmcCheckUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: AmcCheckCreateOrConnectWithoutClientInput | AmcCheckCreateOrConnectWithoutClientInput[]
+    createMany?: AmcCheckCreateManyClientInputEnvelope
+    connect?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
   }
 
   export type ClientContactUncheckedCreateNestedManyWithoutClientInput = {
@@ -69710,6 +73111,34 @@ export namespace Prisma {
     update?: DevProjectUpdateWithWhereUniqueWithoutClientInput | DevProjectUpdateWithWhereUniqueWithoutClientInput[]
     updateMany?: DevProjectUpdateManyWithWhereWithoutClientInput | DevProjectUpdateManyWithWhereWithoutClientInput[]
     deleteMany?: DevProjectScalarWhereInput | DevProjectScalarWhereInput[]
+  }
+
+  export type WebChangeRequestUpdateManyWithoutClientNestedInput = {
+    create?: XOR<WebChangeRequestCreateWithoutClientInput, WebChangeRequestUncheckedCreateWithoutClientInput> | WebChangeRequestCreateWithoutClientInput[] | WebChangeRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutClientInput | WebChangeRequestCreateOrConnectWithoutClientInput[]
+    upsert?: WebChangeRequestUpsertWithWhereUniqueWithoutClientInput | WebChangeRequestUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: WebChangeRequestCreateManyClientInputEnvelope
+    set?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    disconnect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    delete?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    update?: WebChangeRequestUpdateWithWhereUniqueWithoutClientInput | WebChangeRequestUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: WebChangeRequestUpdateManyWithWhereWithoutClientInput | WebChangeRequestUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
+  }
+
+  export type AmcCheckUpdateManyWithoutClientNestedInput = {
+    create?: XOR<AmcCheckCreateWithoutClientInput, AmcCheckUncheckedCreateWithoutClientInput> | AmcCheckCreateWithoutClientInput[] | AmcCheckUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: AmcCheckCreateOrConnectWithoutClientInput | AmcCheckCreateOrConnectWithoutClientInput[]
+    upsert?: AmcCheckUpsertWithWhereUniqueWithoutClientInput | AmcCheckUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: AmcCheckCreateManyClientInputEnvelope
+    set?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    disconnect?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    delete?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    connect?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    update?: AmcCheckUpdateWithWhereUniqueWithoutClientInput | AmcCheckUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: AmcCheckUpdateManyWithWhereWithoutClientInput | AmcCheckUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: AmcCheckScalarWhereInput | AmcCheckScalarWhereInput[]
   }
 
   export type ClientContactUpdateManyWithoutClientNestedInput = {
@@ -70046,6 +73475,34 @@ export namespace Prisma {
     update?: DevProjectUpdateWithWhereUniqueWithoutClientInput | DevProjectUpdateWithWhereUniqueWithoutClientInput[]
     updateMany?: DevProjectUpdateManyWithWhereWithoutClientInput | DevProjectUpdateManyWithWhereWithoutClientInput[]
     deleteMany?: DevProjectScalarWhereInput | DevProjectScalarWhereInput[]
+  }
+
+  export type WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<WebChangeRequestCreateWithoutClientInput, WebChangeRequestUncheckedCreateWithoutClientInput> | WebChangeRequestCreateWithoutClientInput[] | WebChangeRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: WebChangeRequestCreateOrConnectWithoutClientInput | WebChangeRequestCreateOrConnectWithoutClientInput[]
+    upsert?: WebChangeRequestUpsertWithWhereUniqueWithoutClientInput | WebChangeRequestUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: WebChangeRequestCreateManyClientInputEnvelope
+    set?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    disconnect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    delete?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    connect?: WebChangeRequestWhereUniqueInput | WebChangeRequestWhereUniqueInput[]
+    update?: WebChangeRequestUpdateWithWhereUniqueWithoutClientInput | WebChangeRequestUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: WebChangeRequestUpdateManyWithWhereWithoutClientInput | WebChangeRequestUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
+  }
+
+  export type AmcCheckUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<AmcCheckCreateWithoutClientInput, AmcCheckUncheckedCreateWithoutClientInput> | AmcCheckCreateWithoutClientInput[] | AmcCheckUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: AmcCheckCreateOrConnectWithoutClientInput | AmcCheckCreateOrConnectWithoutClientInput[]
+    upsert?: AmcCheckUpsertWithWhereUniqueWithoutClientInput | AmcCheckUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: AmcCheckCreateManyClientInputEnvelope
+    set?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    disconnect?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    delete?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    connect?: AmcCheckWhereUniqueInput | AmcCheckWhereUniqueInput[]
+    update?: AmcCheckUpdateWithWhereUniqueWithoutClientInput | AmcCheckUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: AmcCheckUpdateManyWithWhereWithoutClientInput | AmcCheckUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: AmcCheckScalarWhereInput | AmcCheckScalarWhereInput[]
   }
 
   export type ClientContactUncheckedUpdateManyWithoutClientNestedInput = {
@@ -71226,6 +74683,66 @@ export namespace Prisma {
     update?: XOR<XOR<ClientUpdateToOneWithWhereWithoutDesignPostingsInput, ClientUpdateWithoutDesignPostingsInput>, ClientUncheckedUpdateWithoutDesignPostingsInput>
   }
 
+  export type ClientCreateNestedOneWithoutChangeRequestsInput = {
+    create?: XOR<ClientCreateWithoutChangeRequestsInput, ClientUncheckedCreateWithoutChangeRequestsInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutChangeRequestsInput
+    connect?: ClientWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutChangeRequestsRaisedInput = {
+    create?: XOR<UserCreateWithoutChangeRequestsRaisedInput, UserUncheckedCreateWithoutChangeRequestsRaisedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChangeRequestsRaisedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutChangeRequestsAssignedInput = {
+    create?: XOR<UserCreateWithoutChangeRequestsAssignedInput, UserUncheckedCreateWithoutChangeRequestsAssignedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChangeRequestsAssignedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ClientUpdateOneRequiredWithoutChangeRequestsNestedInput = {
+    create?: XOR<ClientCreateWithoutChangeRequestsInput, ClientUncheckedCreateWithoutChangeRequestsInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutChangeRequestsInput
+    upsert?: ClientUpsertWithoutChangeRequestsInput
+    connect?: ClientWhereUniqueInput
+    update?: XOR<XOR<ClientUpdateToOneWithWhereWithoutChangeRequestsInput, ClientUpdateWithoutChangeRequestsInput>, ClientUncheckedUpdateWithoutChangeRequestsInput>
+  }
+
+  export type UserUpdateOneWithoutChangeRequestsRaisedNestedInput = {
+    create?: XOR<UserCreateWithoutChangeRequestsRaisedInput, UserUncheckedCreateWithoutChangeRequestsRaisedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChangeRequestsRaisedInput
+    upsert?: UserUpsertWithoutChangeRequestsRaisedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChangeRequestsRaisedInput, UserUpdateWithoutChangeRequestsRaisedInput>, UserUncheckedUpdateWithoutChangeRequestsRaisedInput>
+  }
+
+  export type UserUpdateOneWithoutChangeRequestsAssignedNestedInput = {
+    create?: XOR<UserCreateWithoutChangeRequestsAssignedInput, UserUncheckedCreateWithoutChangeRequestsAssignedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChangeRequestsAssignedInput
+    upsert?: UserUpsertWithoutChangeRequestsAssignedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChangeRequestsAssignedInput, UserUpdateWithoutChangeRequestsAssignedInput>, UserUncheckedUpdateWithoutChangeRequestsAssignedInput>
+  }
+
+  export type ClientCreateNestedOneWithoutAmcChecksInput = {
+    create?: XOR<ClientCreateWithoutAmcChecksInput, ClientUncheckedCreateWithoutAmcChecksInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutAmcChecksInput
+    connect?: ClientWhereUniqueInput
+  }
+
+  export type ClientUpdateOneRequiredWithoutAmcChecksNestedInput = {
+    create?: XOR<ClientCreateWithoutAmcChecksInput, ClientUncheckedCreateWithoutAmcChecksInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutAmcChecksInput
+    upsert?: ClientUpsertWithoutAmcChecksInput
+    connect?: ClientWhereUniqueInput
+    update?: XOR<XOR<ClientUpdateToOneWithWhereWithoutAmcChecksInput, ClientUpdateWithoutAmcChecksInput>, ClientUncheckedUpdateWithoutAmcChecksInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -71484,6 +75001,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -71501,6 +75021,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -71557,6 +75079,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -71574,6 +75099,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -71679,6 +75206,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     client?: ClientCreateNestedOneWithoutDevProjectsInput
@@ -71700,6 +75229,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: DevTaskUncheckedCreateNestedManyWithoutProjectInput
@@ -71713,6 +75244,76 @@ export namespace Prisma {
 
   export type DevProjectCreateManyAssignedToInputEnvelope = {
     data: DevProjectCreateManyAssignedToInput | DevProjectCreateManyAssignedToInput[]
+  }
+
+  export type WebChangeRequestCreateWithoutRequestedByInput = {
+    id?: string
+    title: string
+    details?: string
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutChangeRequestsInput
+    assignedTo?: UserCreateNestedOneWithoutChangeRequestsAssignedInput
+  }
+
+  export type WebChangeRequestUncheckedCreateWithoutRequestedByInput = {
+    id?: string
+    clientId: string
+    title: string
+    details?: string
+    assignedToId?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestCreateOrConnectWithoutRequestedByInput = {
+    where: WebChangeRequestWhereUniqueInput
+    create: XOR<WebChangeRequestCreateWithoutRequestedByInput, WebChangeRequestUncheckedCreateWithoutRequestedByInput>
+  }
+
+  export type WebChangeRequestCreateManyRequestedByInputEnvelope = {
+    data: WebChangeRequestCreateManyRequestedByInput | WebChangeRequestCreateManyRequestedByInput[]
+  }
+
+  export type WebChangeRequestCreateWithoutAssignedToInput = {
+    id?: string
+    title: string
+    details?: string
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutChangeRequestsInput
+    requestedBy?: UserCreateNestedOneWithoutChangeRequestsRaisedInput
+  }
+
+  export type WebChangeRequestUncheckedCreateWithoutAssignedToInput = {
+    id?: string
+    clientId: string
+    title: string
+    details?: string
+    requestedById?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestCreateOrConnectWithoutAssignedToInput = {
+    where: WebChangeRequestWhereUniqueInput
+    create: XOR<WebChangeRequestCreateWithoutAssignedToInput, WebChangeRequestUncheckedCreateWithoutAssignedToInput>
+  }
+
+  export type WebChangeRequestCreateManyAssignedToInputEnvelope = {
+    data: WebChangeRequestCreateManyAssignedToInput | WebChangeRequestCreateManyAssignedToInput[]
   }
 
   export type TimeSessionCreateWithoutUserInput = {
@@ -72273,6 +75874,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFilter<"Client"> | string
     websiteExpiryDate?: StringFilter<"Client"> | string
     websiteRenewAmount?: IntFilter<"Client"> | number
+    websitePlatform?: StringFilter<"Client"> | string
+    websiteHosting?: StringFilter<"Client"> | string
+    amc?: BoolFilter<"Client"> | boolean
     followupLog?: StringFilter<"Client"> | string
     nextFollowup?: StringFilter<"Client"> | string
     paymentFollowupBy?: StringFilter<"Client"> | string
@@ -72381,8 +75985,59 @@ export namespace Prisma {
     repoUrl?: StringFilter<"DevProject"> | string
     notes?: StringFilter<"DevProject"> | string
     shareId?: StringFilter<"DevProject"> | string
+    liveAt?: StringFilter<"DevProject"> | string
+    waitingOn?: StringFilter<"DevProject"> | string
     createdAt?: DateTimeFilter<"DevProject"> | Date | string
     updatedAt?: DateTimeFilter<"DevProject"> | Date | string
+  }
+
+  export type WebChangeRequestUpsertWithWhereUniqueWithoutRequestedByInput = {
+    where: WebChangeRequestWhereUniqueInput
+    update: XOR<WebChangeRequestUpdateWithoutRequestedByInput, WebChangeRequestUncheckedUpdateWithoutRequestedByInput>
+    create: XOR<WebChangeRequestCreateWithoutRequestedByInput, WebChangeRequestUncheckedCreateWithoutRequestedByInput>
+  }
+
+  export type WebChangeRequestUpdateWithWhereUniqueWithoutRequestedByInput = {
+    where: WebChangeRequestWhereUniqueInput
+    data: XOR<WebChangeRequestUpdateWithoutRequestedByInput, WebChangeRequestUncheckedUpdateWithoutRequestedByInput>
+  }
+
+  export type WebChangeRequestUpdateManyWithWhereWithoutRequestedByInput = {
+    where: WebChangeRequestScalarWhereInput
+    data: XOR<WebChangeRequestUpdateManyMutationInput, WebChangeRequestUncheckedUpdateManyWithoutRequestedByInput>
+  }
+
+  export type WebChangeRequestScalarWhereInput = {
+    AND?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
+    OR?: WebChangeRequestScalarWhereInput[]
+    NOT?: WebChangeRequestScalarWhereInput | WebChangeRequestScalarWhereInput[]
+    id?: StringFilter<"WebChangeRequest"> | string
+    clientId?: StringFilter<"WebChangeRequest"> | string
+    title?: StringFilter<"WebChangeRequest"> | string
+    details?: StringFilter<"WebChangeRequest"> | string
+    requestedById?: StringNullableFilter<"WebChangeRequest"> | string | null
+    assignedToId?: StringNullableFilter<"WebChangeRequest"> | string | null
+    status?: StringFilter<"WebChangeRequest"> | string
+    dueDate?: StringFilter<"WebChangeRequest"> | string
+    doneAt?: StringFilter<"WebChangeRequest"> | string
+    createdAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
+  }
+
+  export type WebChangeRequestUpsertWithWhereUniqueWithoutAssignedToInput = {
+    where: WebChangeRequestWhereUniqueInput
+    update: XOR<WebChangeRequestUpdateWithoutAssignedToInput, WebChangeRequestUncheckedUpdateWithoutAssignedToInput>
+    create: XOR<WebChangeRequestCreateWithoutAssignedToInput, WebChangeRequestUncheckedCreateWithoutAssignedToInput>
+  }
+
+  export type WebChangeRequestUpdateWithWhereUniqueWithoutAssignedToInput = {
+    where: WebChangeRequestWhereUniqueInput
+    data: XOR<WebChangeRequestUpdateWithoutAssignedToInput, WebChangeRequestUncheckedUpdateWithoutAssignedToInput>
+  }
+
+  export type WebChangeRequestUpdateManyWithWhereWithoutAssignedToInput = {
+    where: WebChangeRequestScalarWhereInput
+    data: XOR<WebChangeRequestUpdateManyMutationInput, WebChangeRequestUncheckedUpdateManyWithoutAssignedToInput>
   }
 
   export type TimeSessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -72720,6 +76375,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -72746,6 +76403,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -72788,6 +76447,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -72814,6 +76475,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -72840,6 +76503,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
     creativeTasks?: CreativeTaskCreateNestedManyWithoutAssignedToInput
@@ -72866,6 +76531,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
     creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -72897,6 +76564,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     creativeTasks?: CreativeTaskCreateNestedManyWithoutAssignedToInput
@@ -72923,6 +76592,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -72980,6 +76651,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -72998,6 +76672,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
     creativeTasks?: CreativeTaskCreateNestedManyWithoutClientInput
@@ -73053,6 +76729,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -73071,6 +76750,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
     creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutClientInput
@@ -73116,6 +76797,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
     creativeTasks?: CreativeTaskUpdateManyWithoutAssignedToNestedInput
@@ -73142,6 +76825,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
     creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -73179,6 +76864,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     creativeTasks?: CreativeTaskUpdateManyWithoutAssignedToNestedInput
@@ -73205,6 +76892,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -73268,6 +76957,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -73286,6 +76978,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
     creativeTasks?: CreativeTaskUpdateManyWithoutClientNestedInput
@@ -73341,6 +77035,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -73359,6 +77056,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
     creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutClientNestedInput
@@ -73388,6 +77087,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
     creativeTasks?: CreativeTaskCreateNestedManyWithoutAssignedToInput
@@ -73414,6 +77115,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
     creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -73456,6 +77159,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
     creativeTasks?: CreativeTaskUpdateManyWithoutAssignedToNestedInput
@@ -73482,6 +77187,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
     creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -73507,6 +77214,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -73533,6 +77242,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -73957,6 +77668,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     assignedTo?: UserCreateNestedOneWithoutDevProjectsInput
@@ -73978,6 +77691,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: DevTaskUncheckedCreateNestedManyWithoutProjectInput
@@ -73991,6 +77706,70 @@ export namespace Prisma {
 
   export type DevProjectCreateManyClientInputEnvelope = {
     data: DevProjectCreateManyClientInput | DevProjectCreateManyClientInput[]
+  }
+
+  export type WebChangeRequestCreateWithoutClientInput = {
+    id?: string
+    title: string
+    details?: string
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    requestedBy?: UserCreateNestedOneWithoutChangeRequestsRaisedInput
+    assignedTo?: UserCreateNestedOneWithoutChangeRequestsAssignedInput
+  }
+
+  export type WebChangeRequestUncheckedCreateWithoutClientInput = {
+    id?: string
+    title: string
+    details?: string
+    requestedById?: string | null
+    assignedToId?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestCreateOrConnectWithoutClientInput = {
+    where: WebChangeRequestWhereUniqueInput
+    create: XOR<WebChangeRequestCreateWithoutClientInput, WebChangeRequestUncheckedCreateWithoutClientInput>
+  }
+
+  export type WebChangeRequestCreateManyClientInputEnvelope = {
+    data: WebChangeRequestCreateManyClientInput | WebChangeRequestCreateManyClientInput[]
+  }
+
+  export type AmcCheckCreateWithoutClientInput = {
+    id?: string
+    month: string
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: string
+    updatedAt?: Date | string
+  }
+
+  export type AmcCheckUncheckedCreateWithoutClientInput = {
+    id?: string
+    month: string
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: string
+    updatedAt?: Date | string
+  }
+
+  export type AmcCheckCreateOrConnectWithoutClientInput = {
+    where: AmcCheckWhereUniqueInput
+    create: XOR<AmcCheckCreateWithoutClientInput, AmcCheckUncheckedCreateWithoutClientInput>
+  }
+
+  export type AmcCheckCreateManyClientInputEnvelope = {
+    data: AmcCheckCreateManyClientInput | AmcCheckCreateManyClientInput[]
   }
 
   export type ClientContactCreateWithoutClientInput = {
@@ -74543,6 +78322,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -74569,6 +78350,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -74913,6 +78696,52 @@ export namespace Prisma {
   export type DevProjectUpdateManyWithWhereWithoutClientInput = {
     where: DevProjectScalarWhereInput
     data: XOR<DevProjectUpdateManyMutationInput, DevProjectUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type WebChangeRequestUpsertWithWhereUniqueWithoutClientInput = {
+    where: WebChangeRequestWhereUniqueInput
+    update: XOR<WebChangeRequestUpdateWithoutClientInput, WebChangeRequestUncheckedUpdateWithoutClientInput>
+    create: XOR<WebChangeRequestCreateWithoutClientInput, WebChangeRequestUncheckedCreateWithoutClientInput>
+  }
+
+  export type WebChangeRequestUpdateWithWhereUniqueWithoutClientInput = {
+    where: WebChangeRequestWhereUniqueInput
+    data: XOR<WebChangeRequestUpdateWithoutClientInput, WebChangeRequestUncheckedUpdateWithoutClientInput>
+  }
+
+  export type WebChangeRequestUpdateManyWithWhereWithoutClientInput = {
+    where: WebChangeRequestScalarWhereInput
+    data: XOR<WebChangeRequestUpdateManyMutationInput, WebChangeRequestUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type AmcCheckUpsertWithWhereUniqueWithoutClientInput = {
+    where: AmcCheckWhereUniqueInput
+    update: XOR<AmcCheckUpdateWithoutClientInput, AmcCheckUncheckedUpdateWithoutClientInput>
+    create: XOR<AmcCheckCreateWithoutClientInput, AmcCheckUncheckedCreateWithoutClientInput>
+  }
+
+  export type AmcCheckUpdateWithWhereUniqueWithoutClientInput = {
+    where: AmcCheckWhereUniqueInput
+    data: XOR<AmcCheckUpdateWithoutClientInput, AmcCheckUncheckedUpdateWithoutClientInput>
+  }
+
+  export type AmcCheckUpdateManyWithWhereWithoutClientInput = {
+    where: AmcCheckScalarWhereInput
+    data: XOR<AmcCheckUpdateManyMutationInput, AmcCheckUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type AmcCheckScalarWhereInput = {
+    AND?: AmcCheckScalarWhereInput | AmcCheckScalarWhereInput[]
+    OR?: AmcCheckScalarWhereInput[]
+    NOT?: AmcCheckScalarWhereInput | AmcCheckScalarWhereInput[]
+    id?: StringFilter<"AmcCheck"> | string
+    clientId?: StringFilter<"AmcCheck"> | string
+    month?: StringFilter<"AmcCheck"> | string
+    updates?: BoolFilter<"AmcCheck"> | boolean
+    backup?: BoolFilter<"AmcCheck"> | boolean
+    security?: BoolFilter<"AmcCheck"> | boolean
+    by?: StringFilter<"AmcCheck"> | string
+    updatedAt?: DateTimeFilter<"AmcCheck"> | Date | string
   }
 
   export type ClientContactUpsertWithWhereUniqueWithoutClientInput = {
@@ -75324,6 +79153,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -75342,6 +79174,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
     creativeTasks?: CreativeTaskCreateNestedManyWithoutClientInput
@@ -75397,6 +79231,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -75415,6 +79252,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
     creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutClientInput
@@ -75486,6 +79325,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -75504,6 +79346,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
     creativeTasks?: CreativeTaskUpdateManyWithoutClientNestedInput
@@ -75559,6 +79403,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -75577,6 +79424,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
     creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutClientNestedInput
@@ -75632,6 +79481,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -75649,6 +79501,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -75705,6 +79559,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -75722,6 +79579,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -75794,6 +79653,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -75811,6 +79673,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -75867,6 +79731,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -75884,6 +79751,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -75940,6 +79809,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -75957,6 +79829,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -76013,6 +79887,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -76030,6 +79907,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -76102,6 +79981,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -76119,6 +80001,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -76175,6 +80059,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -76192,6 +80079,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -76248,6 +80137,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -76265,6 +80157,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -76321,6 +80215,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -76338,6 +80235,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -76372,6 +80271,8 @@ export namespace Prisma {
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -76398,6 +80299,8 @@ export namespace Prisma {
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -76467,6 +80370,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -76484,6 +80390,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -76540,6 +80448,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -76557,6 +80468,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -76597,6 +80510,8 @@ export namespace Prisma {
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -76623,6 +80538,8 @@ export namespace Prisma {
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -76676,6 +80593,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -76693,6 +80613,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -76749,6 +80671,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -76766,6 +80691,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -76800,6 +80727,8 @@ export namespace Prisma {
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -76826,6 +80755,8 @@ export namespace Prisma {
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -76895,6 +80826,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -76912,6 +80846,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -76968,6 +80904,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -76985,6 +80924,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -77025,6 +80966,8 @@ export namespace Prisma {
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -77051,6 +80994,8 @@ export namespace Prisma {
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -77104,6 +81049,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -77121,6 +81069,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -77177,6 +81127,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -77194,6 +81147,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -77266,6 +81221,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -77283,6 +81241,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -77339,6 +81299,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -77356,6 +81319,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -77449,6 +81414,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -77466,6 +81434,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -77522,6 +81492,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -77539,6 +81512,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -77645,6 +81620,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -77662,6 +81640,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -77718,6 +81698,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -77735,6 +81718,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -78003,6 +81988,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -78020,6 +82008,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -78076,6 +82066,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -78093,6 +82086,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -78165,6 +82160,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -78182,6 +82180,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -78238,6 +82238,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -78255,6 +82258,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -78311,6 +82316,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -78328,6 +82336,8 @@ export namespace Prisma {
     slas?: SlaCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -78384,6 +82394,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -78401,6 +82414,8 @@ export namespace Prisma {
     slas?: SlaUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -78473,6 +82488,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -78490,6 +82508,8 @@ export namespace Prisma {
     slas?: SlaUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -78546,6 +82566,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -78563,6 +82586,8 @@ export namespace Prisma {
     slas?: SlaUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -78619,6 +82644,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -78636,6 +82664,8 @@ export namespace Prisma {
     slas?: SlaCreateNestedManyWithoutClientInput
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -78692,6 +82722,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -78709,6 +82742,8 @@ export namespace Prisma {
     slas?: SlaUncheckedCreateNestedManyWithoutClientInput
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -78743,6 +82778,8 @@ export namespace Prisma {
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -78769,6 +82806,8 @@ export namespace Prisma {
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -78791,6 +82830,7 @@ export namespace Prisma {
     title: string
     done?: boolean
     slot?: number
+    golive?: boolean
     createdAt?: Date | string
   }
 
@@ -78799,6 +82839,7 @@ export namespace Prisma {
     title: string
     done?: boolean
     slot?: number
+    golive?: boolean
     createdAt?: Date | string
   }
 
@@ -78886,6 +82927,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -78903,6 +82947,8 @@ export namespace Prisma {
     slas?: SlaUpdateManyWithoutClientNestedInput
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -78959,6 +83005,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -78976,6 +83025,8 @@ export namespace Prisma {
     slas?: SlaUncheckedUpdateManyWithoutClientNestedInput
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -79016,6 +83067,8 @@ export namespace Prisma {
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -79042,6 +83095,8 @@ export namespace Prisma {
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -79079,6 +83134,7 @@ export namespace Prisma {
     title?: StringFilter<"DevTask"> | string
     done?: BoolFilter<"DevTask"> | boolean
     slot?: IntFilter<"DevTask"> | number
+    golive?: BoolFilter<"DevTask"> | boolean
     createdAt?: DateTimeFilter<"DevTask"> | Date | string
   }
 
@@ -79122,6 +83178,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     client?: ClientCreateNestedOneWithoutDevProjectsInput
@@ -79144,6 +83202,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     activities?: DevActivityUncheckedCreateNestedManyWithoutProjectInput
@@ -79178,6 +83238,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneWithoutDevProjectsNestedInput
@@ -79200,6 +83262,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     activities?: DevActivityUncheckedUpdateManyWithoutProjectNestedInput
@@ -79218,6 +83282,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     client?: ClientCreateNestedOneWithoutDevProjectsInput
@@ -79240,6 +83306,8 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: DevTaskUncheckedCreateNestedManyWithoutProjectInput
@@ -79274,6 +83342,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneWithoutDevProjectsNestedInput
@@ -79296,6 +83366,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: DevTaskUncheckedUpdateManyWithoutProjectNestedInput
@@ -79342,6 +83414,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -79359,6 +83434,8 @@ export namespace Prisma {
     slas?: SlaCreateNestedManyWithoutClientInput
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -79415,6 +83492,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -79432,6 +83512,8 @@ export namespace Prisma {
     slas?: SlaUncheckedCreateNestedManyWithoutClientInput
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -79504,6 +83586,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -79521,6 +83606,8 @@ export namespace Prisma {
     slas?: SlaUpdateManyWithoutClientNestedInput
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -79577,6 +83664,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -79594,6 +83684,8 @@ export namespace Prisma {
     slas?: SlaUncheckedUpdateManyWithoutClientNestedInput
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -79650,6 +83742,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -79668,6 +83763,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -79723,6 +83820,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -79741,6 +83841,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -79812,6 +83914,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -79830,6 +83935,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -79885,6 +83992,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -79903,6 +84013,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -79958,6 +84070,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -79976,6 +84091,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -80031,6 +84148,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -80049,6 +84169,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -80120,6 +84242,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -80138,6 +84263,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -80193,6 +84320,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -80211,6 +84341,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -80266,6 +84398,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -80284,6 +84419,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -80339,6 +84476,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -80357,6 +84497,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -80428,6 +84570,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -80446,6 +84591,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -80501,6 +84648,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -80519,6 +84669,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -80574,6 +84726,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -80592,6 +84747,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -80647,6 +84804,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -80665,6 +84825,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -80736,6 +84898,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -80754,6 +84919,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -80809,6 +84976,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -80827,6 +84997,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -80882,6 +85054,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -80900,6 +85075,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -80955,6 +85132,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -80973,6 +85153,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -81044,6 +85226,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -81062,6 +85247,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -81117,6 +85304,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -81135,6 +85325,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -81190,6 +85382,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -81208,6 +85403,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -81263,6 +85460,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -81281,6 +85481,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -81352,6 +85554,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -81370,6 +85575,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -81425,6 +85632,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -81443,6 +85653,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -81498,6 +85710,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -81516,6 +85731,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -81571,6 +85788,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -81589,6 +85809,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -81623,6 +85845,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -81649,6 +85873,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -81680,6 +85906,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -81706,6 +85934,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -81774,6 +86004,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -81792,6 +86025,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -81847,6 +86082,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -81865,6 +86103,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -81905,6 +86145,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -81931,6 +86173,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -81968,6 +86212,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -81994,6 +86240,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -82046,6 +86294,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -82064,6 +86315,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -82119,6 +86372,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -82137,6 +86393,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -82171,6 +86429,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -82197,6 +86457,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -82228,6 +86490,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -82254,6 +86518,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -82322,6 +86588,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -82340,6 +86609,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -82395,6 +86666,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -82413,6 +86687,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -82453,6 +86729,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -82479,6 +86757,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -82516,6 +86796,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -82542,6 +86824,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -82594,6 +86878,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -82612,6 +86899,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     creativeTasks?: CreativeTaskCreateNestedManyWithoutClientInput
@@ -82667,6 +86956,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -82685,6 +86977,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutClientInput
@@ -82756,6 +87050,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -82774,6 +87071,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     creativeTasks?: CreativeTaskUpdateManyWithoutClientNestedInput
@@ -82829,6 +87128,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -82847,6 +87149,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutClientNestedInput
@@ -82902,6 +87206,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -82919,6 +87226,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -82975,6 +87284,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -82992,6 +87304,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -83064,6 +87378,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -83081,6 +87398,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -83137,6 +87456,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -83154,6 +87476,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -83184,6 +87508,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -83210,6 +87536,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -83448,6 +87776,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -83474,6 +87804,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -84725,6 +89057,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -84743,6 +89078,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -84798,6 +89135,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -84816,6 +89156,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -84887,6 +89229,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -84905,6 +89250,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -84960,6 +89307,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -84978,6 +89328,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -85007,6 +89359,8 @@ export namespace Prisma {
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
     devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
@@ -85033,6 +89387,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
     timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
     tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
     tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -85090,6 +89446,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -85108,6 +89467,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostCreateNestedManyWithoutClientInput
     devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
     contacts?: ClientContactCreateNestedManyWithoutClientInput
     tasks?: TaskCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
@@ -85163,6 +89524,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -85181,6 +89545,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
     socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
     devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
     contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
     tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
     googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
@@ -85226,6 +89592,8 @@ export namespace Prisma {
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
@@ -85252,6 +89620,8 @@ export namespace Prisma {
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
     timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
     tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
     tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -85315,6 +89685,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -85333,6 +89706,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -85388,6 +89763,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -85406,6 +89784,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -85418,6 +89798,918 @@ export namespace Prisma {
     seoReports?: SeoReportUncheckedUpdateManyWithoutClientNestedInput
     shoots?: ShootUncheckedUpdateManyWithoutClientNestedInput
     videoJobs?: VideoJobUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type ClientCreateWithoutChangeRequestsInput = {
+    id?: string
+    code: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    monthlyRetainer?: number
+    monthlyGross?: number
+    googleBudget?: number
+    seoPriority?: string
+    seoScheduleDays?: string
+    blogTarget?: number
+    backlinkTarget?: number
+    keywordTarget?: number
+    gscLink?: string
+    gaLink?: string
+    domainAuthority?: number
+    pocName?: string | null
+    pocMobile?: string | null
+    pocEmail?: string | null
+    onboardDate?: Date | string
+    renewalDate?: string
+    status?: string
+    gstApplicable?: boolean
+    gstRate?: number
+    gstin?: string
+    billingCompany?: string
+    billingDay?: number
+    paymentTerm?: string
+    importantNotes?: string
+    websiteName?: string
+    websiteDomain?: string
+    websiteServices?: string
+    domainTaken?: boolean
+    domainAmount?: number
+    hostingTaken?: boolean
+    hostingAmount?: number
+    designAmount?: number
+    websiteTakenDate?: string
+    websiteExpiryDate?: string
+    websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
+    followupLog?: string
+    nextFollowup?: string
+    paymentFollowupBy?: string
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accountManager?: UserCreateNestedOneWithoutManagedClientsInput
+    services?: ClientServiceCreateNestedManyWithoutClientInput
+    deliverables?: DeliverableCreateNestedManyWithoutClientInput
+    assignments?: AssignmentCreateNestedManyWithoutClientInput
+    updates?: WorkUpdateCreateNestedManyWithoutClientInput
+    adsMetrics?: AdsPerformanceCreateNestedManyWithoutClientInput
+    invoices?: InvoiceCreateNestedManyWithoutClientInput
+    salesInvoices?: SalesInvoiceCreateNestedManyWithoutClientInput
+    slas?: SlaCreateNestedManyWithoutClientInput
+    campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
+    socialPosts?: SocialPostCreateNestedManyWithoutClientInput
+    devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckCreateNestedManyWithoutClientInput
+    contacts?: ClientContactCreateNestedManyWithoutClientInput
+    tasks?: TaskCreateNestedManyWithoutClientInput
+    googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
+    creativeTasks?: CreativeTaskCreateNestedManyWithoutClientInput
+    seoAnalytics?: SeoAnalyticsCreateNestedManyWithoutClientInput
+    seoBlogSlots?: SeoBlogSlotCreateNestedManyWithoutClientInput
+    seoKeywords?: SeoKeywordCreateNestedManyWithoutClientInput
+    seoBacklinks?: SeoBacklinkCreateNestedManyWithoutClientInput
+    gmbLocations?: GmbClientCreateNestedManyWithoutClientInput
+    seoReports?: SeoReportCreateNestedManyWithoutClientInput
+    shoots?: ShootCreateNestedManyWithoutClientInput
+    videoJobs?: VideoJobCreateNestedManyWithoutClientInput
+    designPostings?: DesignPostingCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientUncheckedCreateWithoutChangeRequestsInput = {
+    id?: string
+    code: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    monthlyRetainer?: number
+    monthlyGross?: number
+    googleBudget?: number
+    seoPriority?: string
+    seoScheduleDays?: string
+    blogTarget?: number
+    backlinkTarget?: number
+    keywordTarget?: number
+    gscLink?: string
+    gaLink?: string
+    domainAuthority?: number
+    pocName?: string | null
+    pocMobile?: string | null
+    pocEmail?: string | null
+    onboardDate?: Date | string
+    renewalDate?: string
+    status?: string
+    gstApplicable?: boolean
+    gstRate?: number
+    gstin?: string
+    billingCompany?: string
+    billingDay?: number
+    paymentTerm?: string
+    importantNotes?: string
+    websiteName?: string
+    websiteDomain?: string
+    websiteServices?: string
+    domainTaken?: boolean
+    domainAmount?: number
+    hostingTaken?: boolean
+    hostingAmount?: number
+    designAmount?: number
+    websiteTakenDate?: string
+    websiteExpiryDate?: string
+    websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
+    followupLog?: string
+    nextFollowup?: string
+    paymentFollowupBy?: string
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accountManagerId?: string | null
+    services?: ClientServiceUncheckedCreateNestedManyWithoutClientInput
+    deliverables?: DeliverableUncheckedCreateNestedManyWithoutClientInput
+    assignments?: AssignmentUncheckedCreateNestedManyWithoutClientInput
+    updates?: WorkUpdateUncheckedCreateNestedManyWithoutClientInput
+    adsMetrics?: AdsPerformanceUncheckedCreateNestedManyWithoutClientInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutClientInput
+    salesInvoices?: SalesInvoiceUncheckedCreateNestedManyWithoutClientInput
+    slas?: SlaUncheckedCreateNestedManyWithoutClientInput
+    campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
+    socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
+    devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    amcChecks?: AmcCheckUncheckedCreateNestedManyWithoutClientInput
+    contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
+    googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
+    creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutClientInput
+    seoAnalytics?: SeoAnalyticsUncheckedCreateNestedManyWithoutClientInput
+    seoBlogSlots?: SeoBlogSlotUncheckedCreateNestedManyWithoutClientInput
+    seoKeywords?: SeoKeywordUncheckedCreateNestedManyWithoutClientInput
+    seoBacklinks?: SeoBacklinkUncheckedCreateNestedManyWithoutClientInput
+    gmbLocations?: GmbClientUncheckedCreateNestedManyWithoutClientInput
+    seoReports?: SeoReportUncheckedCreateNestedManyWithoutClientInput
+    shoots?: ShootUncheckedCreateNestedManyWithoutClientInput
+    videoJobs?: VideoJobUncheckedCreateNestedManyWithoutClientInput
+    designPostings?: DesignPostingUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientCreateOrConnectWithoutChangeRequestsInput = {
+    where: ClientWhereUniqueInput
+    create: XOR<ClientCreateWithoutChangeRequestsInput, ClientUncheckedCreateWithoutChangeRequestsInput>
+  }
+
+  export type UserCreateWithoutChangeRequestsRaisedInput = {
+    id?: string
+    name: string
+    role: string
+    email?: string | null
+    phone?: string | null
+    passwordHash?: string | null
+    active?: boolean
+    teamLead?: boolean
+    shootTeam?: boolean
+    createdAt?: Date | string
+    managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
+    assignments?: AssignmentCreateNestedManyWithoutUserInput
+    updates?: WorkUpdateCreateNestedManyWithoutUserInput
+    devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsAssigned?: WebChangeRequestCreateNestedManyWithoutAssignedToInput
+    timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
+    tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
+    tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
+    creativeTasks?: CreativeTaskCreateNestedManyWithoutAssignedToInput
+    creativeAssigned?: CreativeTaskCreateNestedManyWithoutAssignedByUserInput
+    salesLeads?: LeadCreateNestedManyWithoutAssignedToInput
+    shoots?: ShootCreateNestedManyWithoutAssignedToInput
+    shootRequests?: ShootCreateNestedManyWithoutRequestedByInput
+    editCounts?: EditCountCreateNestedManyWithoutUserInput
+    designPostings?: DesignPostingCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutChangeRequestsRaisedInput = {
+    id?: string
+    name: string
+    role: string
+    email?: string | null
+    phone?: string | null
+    passwordHash?: string | null
+    active?: boolean
+    teamLead?: boolean
+    shootTeam?: boolean
+    createdAt?: Date | string
+    managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
+    assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
+    updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
+    devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedCreateNestedManyWithoutAssignedToInput
+    timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
+    tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
+    tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    creativeAssigned?: CreativeTaskUncheckedCreateNestedManyWithoutAssignedByUserInput
+    salesLeads?: LeadUncheckedCreateNestedManyWithoutAssignedToInput
+    shoots?: ShootUncheckedCreateNestedManyWithoutAssignedToInput
+    shootRequests?: ShootUncheckedCreateNestedManyWithoutRequestedByInput
+    editCounts?: EditCountUncheckedCreateNestedManyWithoutUserInput
+    designPostings?: DesignPostingUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutChangeRequestsRaisedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChangeRequestsRaisedInput, UserUncheckedCreateWithoutChangeRequestsRaisedInput>
+  }
+
+  export type UserCreateWithoutChangeRequestsAssignedInput = {
+    id?: string
+    name: string
+    role: string
+    email?: string | null
+    phone?: string | null
+    passwordHash?: string | null
+    active?: boolean
+    teamLead?: boolean
+    shootTeam?: boolean
+    createdAt?: Date | string
+    managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
+    assignments?: AssignmentCreateNestedManyWithoutUserInput
+    updates?: WorkUpdateCreateNestedManyWithoutUserInput
+    devProjects?: DevProjectCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestCreateNestedManyWithoutRequestedByInput
+    timeSessions?: TimeSessionCreateNestedManyWithoutUserInput
+    tasksAssigned?: TaskCreateNestedManyWithoutAssignedByInput
+    tasksReceived?: TaskCreateNestedManyWithoutAssignedToInput
+    creativeTasks?: CreativeTaskCreateNestedManyWithoutAssignedToInput
+    creativeAssigned?: CreativeTaskCreateNestedManyWithoutAssignedByUserInput
+    salesLeads?: LeadCreateNestedManyWithoutAssignedToInput
+    shoots?: ShootCreateNestedManyWithoutAssignedToInput
+    shootRequests?: ShootCreateNestedManyWithoutRequestedByInput
+    editCounts?: EditCountCreateNestedManyWithoutUserInput
+    designPostings?: DesignPostingCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutChangeRequestsAssignedInput = {
+    id?: string
+    name: string
+    role: string
+    email?: string | null
+    phone?: string | null
+    passwordHash?: string | null
+    active?: boolean
+    teamLead?: boolean
+    shootTeam?: boolean
+    createdAt?: Date | string
+    managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
+    assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
+    updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
+    devProjects?: DevProjectUncheckedCreateNestedManyWithoutAssignedToInput
+    changeRequestsRaised?: WebChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    timeSessions?: TimeSessionUncheckedCreateNestedManyWithoutUserInput
+    tasksAssigned?: TaskUncheckedCreateNestedManyWithoutAssignedByInput
+    tasksReceived?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutAssignedToInput
+    creativeAssigned?: CreativeTaskUncheckedCreateNestedManyWithoutAssignedByUserInput
+    salesLeads?: LeadUncheckedCreateNestedManyWithoutAssignedToInput
+    shoots?: ShootUncheckedCreateNestedManyWithoutAssignedToInput
+    shootRequests?: ShootUncheckedCreateNestedManyWithoutRequestedByInput
+    editCounts?: EditCountUncheckedCreateNestedManyWithoutUserInput
+    designPostings?: DesignPostingUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutChangeRequestsAssignedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChangeRequestsAssignedInput, UserUncheckedCreateWithoutChangeRequestsAssignedInput>
+  }
+
+  export type ClientUpsertWithoutChangeRequestsInput = {
+    update: XOR<ClientUpdateWithoutChangeRequestsInput, ClientUncheckedUpdateWithoutChangeRequestsInput>
+    create: XOR<ClientCreateWithoutChangeRequestsInput, ClientUncheckedCreateWithoutChangeRequestsInput>
+    where?: ClientWhereInput
+  }
+
+  export type ClientUpdateToOneWithWhereWithoutChangeRequestsInput = {
+    where?: ClientWhereInput
+    data: XOR<ClientUpdateWithoutChangeRequestsInput, ClientUncheckedUpdateWithoutChangeRequestsInput>
+  }
+
+  export type ClientUpdateWithoutChangeRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    monthlyRetainer?: IntFieldUpdateOperationsInput | number
+    monthlyGross?: IntFieldUpdateOperationsInput | number
+    googleBudget?: IntFieldUpdateOperationsInput | number
+    seoPriority?: StringFieldUpdateOperationsInput | string
+    seoScheduleDays?: StringFieldUpdateOperationsInput | string
+    blogTarget?: IntFieldUpdateOperationsInput | number
+    backlinkTarget?: IntFieldUpdateOperationsInput | number
+    keywordTarget?: IntFieldUpdateOperationsInput | number
+    gscLink?: StringFieldUpdateOperationsInput | string
+    gaLink?: StringFieldUpdateOperationsInput | string
+    domainAuthority?: IntFieldUpdateOperationsInput | number
+    pocName?: NullableStringFieldUpdateOperationsInput | string | null
+    pocMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    pocEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    renewalDate?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    gstApplicable?: BoolFieldUpdateOperationsInput | boolean
+    gstRate?: IntFieldUpdateOperationsInput | number
+    gstin?: StringFieldUpdateOperationsInput | string
+    billingCompany?: StringFieldUpdateOperationsInput | string
+    billingDay?: IntFieldUpdateOperationsInput | number
+    paymentTerm?: StringFieldUpdateOperationsInput | string
+    importantNotes?: StringFieldUpdateOperationsInput | string
+    websiteName?: StringFieldUpdateOperationsInput | string
+    websiteDomain?: StringFieldUpdateOperationsInput | string
+    websiteServices?: StringFieldUpdateOperationsInput | string
+    domainTaken?: BoolFieldUpdateOperationsInput | boolean
+    domainAmount?: IntFieldUpdateOperationsInput | number
+    hostingTaken?: BoolFieldUpdateOperationsInput | boolean
+    hostingAmount?: IntFieldUpdateOperationsInput | number
+    designAmount?: IntFieldUpdateOperationsInput | number
+    websiteTakenDate?: StringFieldUpdateOperationsInput | string
+    websiteExpiryDate?: StringFieldUpdateOperationsInput | string
+    websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
+    followupLog?: StringFieldUpdateOperationsInput | string
+    nextFollowup?: StringFieldUpdateOperationsInput | string
+    paymentFollowupBy?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountManager?: UserUpdateOneWithoutManagedClientsNestedInput
+    services?: ClientServiceUpdateManyWithoutClientNestedInput
+    deliverables?: DeliverableUpdateManyWithoutClientNestedInput
+    assignments?: AssignmentUpdateManyWithoutClientNestedInput
+    updates?: WorkUpdateUpdateManyWithoutClientNestedInput
+    adsMetrics?: AdsPerformanceUpdateManyWithoutClientNestedInput
+    invoices?: InvoiceUpdateManyWithoutClientNestedInput
+    salesInvoices?: SalesInvoiceUpdateManyWithoutClientNestedInput
+    slas?: SlaUpdateManyWithoutClientNestedInput
+    campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
+    socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
+    devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
+    contacts?: ClientContactUpdateManyWithoutClientNestedInput
+    tasks?: TaskUpdateManyWithoutClientNestedInput
+    googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
+    creativeTasks?: CreativeTaskUpdateManyWithoutClientNestedInput
+    seoAnalytics?: SeoAnalyticsUpdateManyWithoutClientNestedInput
+    seoBlogSlots?: SeoBlogSlotUpdateManyWithoutClientNestedInput
+    seoKeywords?: SeoKeywordUpdateManyWithoutClientNestedInput
+    seoBacklinks?: SeoBacklinkUpdateManyWithoutClientNestedInput
+    gmbLocations?: GmbClientUpdateManyWithoutClientNestedInput
+    seoReports?: SeoReportUpdateManyWithoutClientNestedInput
+    shoots?: ShootUpdateManyWithoutClientNestedInput
+    videoJobs?: VideoJobUpdateManyWithoutClientNestedInput
+    designPostings?: DesignPostingUpdateManyWithoutClientNestedInput
+  }
+
+  export type ClientUncheckedUpdateWithoutChangeRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    monthlyRetainer?: IntFieldUpdateOperationsInput | number
+    monthlyGross?: IntFieldUpdateOperationsInput | number
+    googleBudget?: IntFieldUpdateOperationsInput | number
+    seoPriority?: StringFieldUpdateOperationsInput | string
+    seoScheduleDays?: StringFieldUpdateOperationsInput | string
+    blogTarget?: IntFieldUpdateOperationsInput | number
+    backlinkTarget?: IntFieldUpdateOperationsInput | number
+    keywordTarget?: IntFieldUpdateOperationsInput | number
+    gscLink?: StringFieldUpdateOperationsInput | string
+    gaLink?: StringFieldUpdateOperationsInput | string
+    domainAuthority?: IntFieldUpdateOperationsInput | number
+    pocName?: NullableStringFieldUpdateOperationsInput | string | null
+    pocMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    pocEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    renewalDate?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    gstApplicable?: BoolFieldUpdateOperationsInput | boolean
+    gstRate?: IntFieldUpdateOperationsInput | number
+    gstin?: StringFieldUpdateOperationsInput | string
+    billingCompany?: StringFieldUpdateOperationsInput | string
+    billingDay?: IntFieldUpdateOperationsInput | number
+    paymentTerm?: StringFieldUpdateOperationsInput | string
+    importantNotes?: StringFieldUpdateOperationsInput | string
+    websiteName?: StringFieldUpdateOperationsInput | string
+    websiteDomain?: StringFieldUpdateOperationsInput | string
+    websiteServices?: StringFieldUpdateOperationsInput | string
+    domainTaken?: BoolFieldUpdateOperationsInput | boolean
+    domainAmount?: IntFieldUpdateOperationsInput | number
+    hostingTaken?: BoolFieldUpdateOperationsInput | boolean
+    hostingAmount?: IntFieldUpdateOperationsInput | number
+    designAmount?: IntFieldUpdateOperationsInput | number
+    websiteTakenDate?: StringFieldUpdateOperationsInput | string
+    websiteExpiryDate?: StringFieldUpdateOperationsInput | string
+    websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
+    followupLog?: StringFieldUpdateOperationsInput | string
+    nextFollowup?: StringFieldUpdateOperationsInput | string
+    paymentFollowupBy?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountManagerId?: NullableStringFieldUpdateOperationsInput | string | null
+    services?: ClientServiceUncheckedUpdateManyWithoutClientNestedInput
+    deliverables?: DeliverableUncheckedUpdateManyWithoutClientNestedInput
+    assignments?: AssignmentUncheckedUpdateManyWithoutClientNestedInput
+    updates?: WorkUpdateUncheckedUpdateManyWithoutClientNestedInput
+    adsMetrics?: AdsPerformanceUncheckedUpdateManyWithoutClientNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutClientNestedInput
+    salesInvoices?: SalesInvoiceUncheckedUpdateManyWithoutClientNestedInput
+    slas?: SlaUncheckedUpdateManyWithoutClientNestedInput
+    campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
+    socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
+    devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
+    contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
+    googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
+    creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutClientNestedInput
+    seoAnalytics?: SeoAnalyticsUncheckedUpdateManyWithoutClientNestedInput
+    seoBlogSlots?: SeoBlogSlotUncheckedUpdateManyWithoutClientNestedInput
+    seoKeywords?: SeoKeywordUncheckedUpdateManyWithoutClientNestedInput
+    seoBacklinks?: SeoBacklinkUncheckedUpdateManyWithoutClientNestedInput
+    gmbLocations?: GmbClientUncheckedUpdateManyWithoutClientNestedInput
+    seoReports?: SeoReportUncheckedUpdateManyWithoutClientNestedInput
+    shoots?: ShootUncheckedUpdateManyWithoutClientNestedInput
+    videoJobs?: VideoJobUncheckedUpdateManyWithoutClientNestedInput
+    designPostings?: DesignPostingUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type UserUpsertWithoutChangeRequestsRaisedInput = {
+    update: XOR<UserUpdateWithoutChangeRequestsRaisedInput, UserUncheckedUpdateWithoutChangeRequestsRaisedInput>
+    create: XOR<UserCreateWithoutChangeRequestsRaisedInput, UserUncheckedCreateWithoutChangeRequestsRaisedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChangeRequestsRaisedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChangeRequestsRaisedInput, UserUncheckedUpdateWithoutChangeRequestsRaisedInput>
+  }
+
+  export type UserUpdateWithoutChangeRequestsRaisedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    teamLead?: BoolFieldUpdateOperationsInput | boolean
+    shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
+    assignments?: AssignmentUpdateManyWithoutUserNestedInput
+    updates?: WorkUpdateUpdateManyWithoutUserNestedInput
+    devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsAssigned?: WebChangeRequestUpdateManyWithoutAssignedToNestedInput
+    timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
+    tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
+    tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
+    creativeTasks?: CreativeTaskUpdateManyWithoutAssignedToNestedInput
+    creativeAssigned?: CreativeTaskUpdateManyWithoutAssignedByUserNestedInput
+    salesLeads?: LeadUpdateManyWithoutAssignedToNestedInput
+    shoots?: ShootUpdateManyWithoutAssignedToNestedInput
+    shootRequests?: ShootUpdateManyWithoutRequestedByNestedInput
+    editCounts?: EditCountUpdateManyWithoutUserNestedInput
+    designPostings?: DesignPostingUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChangeRequestsRaisedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    teamLead?: BoolFieldUpdateOperationsInput | boolean
+    shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
+    assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
+    updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
+    devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsAssigned?: WebChangeRequestUncheckedUpdateManyWithoutAssignedToNestedInput
+    timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
+    tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    creativeAssigned?: CreativeTaskUncheckedUpdateManyWithoutAssignedByUserNestedInput
+    salesLeads?: LeadUncheckedUpdateManyWithoutAssignedToNestedInput
+    shoots?: ShootUncheckedUpdateManyWithoutAssignedToNestedInput
+    shootRequests?: ShootUncheckedUpdateManyWithoutRequestedByNestedInput
+    editCounts?: EditCountUncheckedUpdateManyWithoutUserNestedInput
+    designPostings?: DesignPostingUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutChangeRequestsAssignedInput = {
+    update: XOR<UserUpdateWithoutChangeRequestsAssignedInput, UserUncheckedUpdateWithoutChangeRequestsAssignedInput>
+    create: XOR<UserCreateWithoutChangeRequestsAssignedInput, UserUncheckedCreateWithoutChangeRequestsAssignedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChangeRequestsAssignedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChangeRequestsAssignedInput, UserUncheckedUpdateWithoutChangeRequestsAssignedInput>
+  }
+
+  export type UserUpdateWithoutChangeRequestsAssignedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    teamLead?: BoolFieldUpdateOperationsInput | boolean
+    shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
+    assignments?: AssignmentUpdateManyWithoutUserNestedInput
+    updates?: WorkUpdateUpdateManyWithoutUserNestedInput
+    devProjects?: DevProjectUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUpdateManyWithoutRequestedByNestedInput
+    timeSessions?: TimeSessionUpdateManyWithoutUserNestedInput
+    tasksAssigned?: TaskUpdateManyWithoutAssignedByNestedInput
+    tasksReceived?: TaskUpdateManyWithoutAssignedToNestedInput
+    creativeTasks?: CreativeTaskUpdateManyWithoutAssignedToNestedInput
+    creativeAssigned?: CreativeTaskUpdateManyWithoutAssignedByUserNestedInput
+    salesLeads?: LeadUpdateManyWithoutAssignedToNestedInput
+    shoots?: ShootUpdateManyWithoutAssignedToNestedInput
+    shootRequests?: ShootUpdateManyWithoutRequestedByNestedInput
+    editCounts?: EditCountUpdateManyWithoutUserNestedInput
+    designPostings?: DesignPostingUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChangeRequestsAssignedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    teamLead?: BoolFieldUpdateOperationsInput | boolean
+    shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
+    assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
+    updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
+    devProjects?: DevProjectUncheckedUpdateManyWithoutAssignedToNestedInput
+    changeRequestsRaised?: WebChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    timeSessions?: TimeSessionUncheckedUpdateManyWithoutUserNestedInput
+    tasksAssigned?: TaskUncheckedUpdateManyWithoutAssignedByNestedInput
+    tasksReceived?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    creativeAssigned?: CreativeTaskUncheckedUpdateManyWithoutAssignedByUserNestedInput
+    salesLeads?: LeadUncheckedUpdateManyWithoutAssignedToNestedInput
+    shoots?: ShootUncheckedUpdateManyWithoutAssignedToNestedInput
+    shootRequests?: ShootUncheckedUpdateManyWithoutRequestedByNestedInput
+    editCounts?: EditCountUncheckedUpdateManyWithoutUserNestedInput
+    designPostings?: DesignPostingUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ClientCreateWithoutAmcChecksInput = {
+    id?: string
+    code: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    monthlyRetainer?: number
+    monthlyGross?: number
+    googleBudget?: number
+    seoPriority?: string
+    seoScheduleDays?: string
+    blogTarget?: number
+    backlinkTarget?: number
+    keywordTarget?: number
+    gscLink?: string
+    gaLink?: string
+    domainAuthority?: number
+    pocName?: string | null
+    pocMobile?: string | null
+    pocEmail?: string | null
+    onboardDate?: Date | string
+    renewalDate?: string
+    status?: string
+    gstApplicable?: boolean
+    gstRate?: number
+    gstin?: string
+    billingCompany?: string
+    billingDay?: number
+    paymentTerm?: string
+    importantNotes?: string
+    websiteName?: string
+    websiteDomain?: string
+    websiteServices?: string
+    domainTaken?: boolean
+    domainAmount?: number
+    hostingTaken?: boolean
+    hostingAmount?: number
+    designAmount?: number
+    websiteTakenDate?: string
+    websiteExpiryDate?: string
+    websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
+    followupLog?: string
+    nextFollowup?: string
+    paymentFollowupBy?: string
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accountManager?: UserCreateNestedOneWithoutManagedClientsInput
+    services?: ClientServiceCreateNestedManyWithoutClientInput
+    deliverables?: DeliverableCreateNestedManyWithoutClientInput
+    assignments?: AssignmentCreateNestedManyWithoutClientInput
+    updates?: WorkUpdateCreateNestedManyWithoutClientInput
+    adsMetrics?: AdsPerformanceCreateNestedManyWithoutClientInput
+    invoices?: InvoiceCreateNestedManyWithoutClientInput
+    salesInvoices?: SalesInvoiceCreateNestedManyWithoutClientInput
+    slas?: SlaCreateNestedManyWithoutClientInput
+    campaigns?: CampaignEntryCreateNestedManyWithoutClientInput
+    socialPosts?: SocialPostCreateNestedManyWithoutClientInput
+    devProjects?: DevProjectCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestCreateNestedManyWithoutClientInput
+    contacts?: ClientContactCreateNestedManyWithoutClientInput
+    tasks?: TaskCreateNestedManyWithoutClientInput
+    googleCampaigns?: GoogleAdsCampaignCreateNestedManyWithoutClientInput
+    creativeTasks?: CreativeTaskCreateNestedManyWithoutClientInput
+    seoAnalytics?: SeoAnalyticsCreateNestedManyWithoutClientInput
+    seoBlogSlots?: SeoBlogSlotCreateNestedManyWithoutClientInput
+    seoKeywords?: SeoKeywordCreateNestedManyWithoutClientInput
+    seoBacklinks?: SeoBacklinkCreateNestedManyWithoutClientInput
+    gmbLocations?: GmbClientCreateNestedManyWithoutClientInput
+    seoReports?: SeoReportCreateNestedManyWithoutClientInput
+    shoots?: ShootCreateNestedManyWithoutClientInput
+    videoJobs?: VideoJobCreateNestedManyWithoutClientInput
+    designPostings?: DesignPostingCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientUncheckedCreateWithoutAmcChecksInput = {
+    id?: string
+    code: string
+    name: string
+    website?: string | null
+    industry?: string | null
+    monthlyRetainer?: number
+    monthlyGross?: number
+    googleBudget?: number
+    seoPriority?: string
+    seoScheduleDays?: string
+    blogTarget?: number
+    backlinkTarget?: number
+    keywordTarget?: number
+    gscLink?: string
+    gaLink?: string
+    domainAuthority?: number
+    pocName?: string | null
+    pocMobile?: string | null
+    pocEmail?: string | null
+    onboardDate?: Date | string
+    renewalDate?: string
+    status?: string
+    gstApplicable?: boolean
+    gstRate?: number
+    gstin?: string
+    billingCompany?: string
+    billingDay?: number
+    paymentTerm?: string
+    importantNotes?: string
+    websiteName?: string
+    websiteDomain?: string
+    websiteServices?: string
+    domainTaken?: boolean
+    domainAmount?: number
+    hostingTaken?: boolean
+    hostingAmount?: number
+    designAmount?: number
+    websiteTakenDate?: string
+    websiteExpiryDate?: string
+    websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
+    followupLog?: string
+    nextFollowup?: string
+    paymentFollowupBy?: string
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    accountManagerId?: string | null
+    services?: ClientServiceUncheckedCreateNestedManyWithoutClientInput
+    deliverables?: DeliverableUncheckedCreateNestedManyWithoutClientInput
+    assignments?: AssignmentUncheckedCreateNestedManyWithoutClientInput
+    updates?: WorkUpdateUncheckedCreateNestedManyWithoutClientInput
+    adsMetrics?: AdsPerformanceUncheckedCreateNestedManyWithoutClientInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutClientInput
+    salesInvoices?: SalesInvoiceUncheckedCreateNestedManyWithoutClientInput
+    slas?: SlaUncheckedCreateNestedManyWithoutClientInput
+    campaigns?: CampaignEntryUncheckedCreateNestedManyWithoutClientInput
+    socialPosts?: SocialPostUncheckedCreateNestedManyWithoutClientInput
+    devProjects?: DevProjectUncheckedCreateNestedManyWithoutClientInput
+    changeRequests?: WebChangeRequestUncheckedCreateNestedManyWithoutClientInput
+    contacts?: ClientContactUncheckedCreateNestedManyWithoutClientInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutClientInput
+    googleCampaigns?: GoogleAdsCampaignUncheckedCreateNestedManyWithoutClientInput
+    creativeTasks?: CreativeTaskUncheckedCreateNestedManyWithoutClientInput
+    seoAnalytics?: SeoAnalyticsUncheckedCreateNestedManyWithoutClientInput
+    seoBlogSlots?: SeoBlogSlotUncheckedCreateNestedManyWithoutClientInput
+    seoKeywords?: SeoKeywordUncheckedCreateNestedManyWithoutClientInput
+    seoBacklinks?: SeoBacklinkUncheckedCreateNestedManyWithoutClientInput
+    gmbLocations?: GmbClientUncheckedCreateNestedManyWithoutClientInput
+    seoReports?: SeoReportUncheckedCreateNestedManyWithoutClientInput
+    shoots?: ShootUncheckedCreateNestedManyWithoutClientInput
+    videoJobs?: VideoJobUncheckedCreateNestedManyWithoutClientInput
+    designPostings?: DesignPostingUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientCreateOrConnectWithoutAmcChecksInput = {
+    where: ClientWhereUniqueInput
+    create: XOR<ClientCreateWithoutAmcChecksInput, ClientUncheckedCreateWithoutAmcChecksInput>
+  }
+
+  export type ClientUpsertWithoutAmcChecksInput = {
+    update: XOR<ClientUpdateWithoutAmcChecksInput, ClientUncheckedUpdateWithoutAmcChecksInput>
+    create: XOR<ClientCreateWithoutAmcChecksInput, ClientUncheckedCreateWithoutAmcChecksInput>
+    where?: ClientWhereInput
+  }
+
+  export type ClientUpdateToOneWithWhereWithoutAmcChecksInput = {
+    where?: ClientWhereInput
+    data: XOR<ClientUpdateWithoutAmcChecksInput, ClientUncheckedUpdateWithoutAmcChecksInput>
+  }
+
+  export type ClientUpdateWithoutAmcChecksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    monthlyRetainer?: IntFieldUpdateOperationsInput | number
+    monthlyGross?: IntFieldUpdateOperationsInput | number
+    googleBudget?: IntFieldUpdateOperationsInput | number
+    seoPriority?: StringFieldUpdateOperationsInput | string
+    seoScheduleDays?: StringFieldUpdateOperationsInput | string
+    blogTarget?: IntFieldUpdateOperationsInput | number
+    backlinkTarget?: IntFieldUpdateOperationsInput | number
+    keywordTarget?: IntFieldUpdateOperationsInput | number
+    gscLink?: StringFieldUpdateOperationsInput | string
+    gaLink?: StringFieldUpdateOperationsInput | string
+    domainAuthority?: IntFieldUpdateOperationsInput | number
+    pocName?: NullableStringFieldUpdateOperationsInput | string | null
+    pocMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    pocEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    renewalDate?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    gstApplicable?: BoolFieldUpdateOperationsInput | boolean
+    gstRate?: IntFieldUpdateOperationsInput | number
+    gstin?: StringFieldUpdateOperationsInput | string
+    billingCompany?: StringFieldUpdateOperationsInput | string
+    billingDay?: IntFieldUpdateOperationsInput | number
+    paymentTerm?: StringFieldUpdateOperationsInput | string
+    importantNotes?: StringFieldUpdateOperationsInput | string
+    websiteName?: StringFieldUpdateOperationsInput | string
+    websiteDomain?: StringFieldUpdateOperationsInput | string
+    websiteServices?: StringFieldUpdateOperationsInput | string
+    domainTaken?: BoolFieldUpdateOperationsInput | boolean
+    domainAmount?: IntFieldUpdateOperationsInput | number
+    hostingTaken?: BoolFieldUpdateOperationsInput | boolean
+    hostingAmount?: IntFieldUpdateOperationsInput | number
+    designAmount?: IntFieldUpdateOperationsInput | number
+    websiteTakenDate?: StringFieldUpdateOperationsInput | string
+    websiteExpiryDate?: StringFieldUpdateOperationsInput | string
+    websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
+    followupLog?: StringFieldUpdateOperationsInput | string
+    nextFollowup?: StringFieldUpdateOperationsInput | string
+    paymentFollowupBy?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountManager?: UserUpdateOneWithoutManagedClientsNestedInput
+    services?: ClientServiceUpdateManyWithoutClientNestedInput
+    deliverables?: DeliverableUpdateManyWithoutClientNestedInput
+    assignments?: AssignmentUpdateManyWithoutClientNestedInput
+    updates?: WorkUpdateUpdateManyWithoutClientNestedInput
+    adsMetrics?: AdsPerformanceUpdateManyWithoutClientNestedInput
+    invoices?: InvoiceUpdateManyWithoutClientNestedInput
+    salesInvoices?: SalesInvoiceUpdateManyWithoutClientNestedInput
+    slas?: SlaUpdateManyWithoutClientNestedInput
+    campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
+    socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
+    devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    contacts?: ClientContactUpdateManyWithoutClientNestedInput
+    tasks?: TaskUpdateManyWithoutClientNestedInput
+    googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
+    creativeTasks?: CreativeTaskUpdateManyWithoutClientNestedInput
+    seoAnalytics?: SeoAnalyticsUpdateManyWithoutClientNestedInput
+    seoBlogSlots?: SeoBlogSlotUpdateManyWithoutClientNestedInput
+    seoKeywords?: SeoKeywordUpdateManyWithoutClientNestedInput
+    seoBacklinks?: SeoBacklinkUpdateManyWithoutClientNestedInput
+    gmbLocations?: GmbClientUpdateManyWithoutClientNestedInput
+    seoReports?: SeoReportUpdateManyWithoutClientNestedInput
+    shoots?: ShootUpdateManyWithoutClientNestedInput
+    videoJobs?: VideoJobUpdateManyWithoutClientNestedInput
+    designPostings?: DesignPostingUpdateManyWithoutClientNestedInput
+  }
+
+  export type ClientUncheckedUpdateWithoutAmcChecksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    industry?: NullableStringFieldUpdateOperationsInput | string | null
+    monthlyRetainer?: IntFieldUpdateOperationsInput | number
+    monthlyGross?: IntFieldUpdateOperationsInput | number
+    googleBudget?: IntFieldUpdateOperationsInput | number
+    seoPriority?: StringFieldUpdateOperationsInput | string
+    seoScheduleDays?: StringFieldUpdateOperationsInput | string
+    blogTarget?: IntFieldUpdateOperationsInput | number
+    backlinkTarget?: IntFieldUpdateOperationsInput | number
+    keywordTarget?: IntFieldUpdateOperationsInput | number
+    gscLink?: StringFieldUpdateOperationsInput | string
+    gaLink?: StringFieldUpdateOperationsInput | string
+    domainAuthority?: IntFieldUpdateOperationsInput | number
+    pocName?: NullableStringFieldUpdateOperationsInput | string | null
+    pocMobile?: NullableStringFieldUpdateOperationsInput | string | null
+    pocEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    onboardDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    renewalDate?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    gstApplicable?: BoolFieldUpdateOperationsInput | boolean
+    gstRate?: IntFieldUpdateOperationsInput | number
+    gstin?: StringFieldUpdateOperationsInput | string
+    billingCompany?: StringFieldUpdateOperationsInput | string
+    billingDay?: IntFieldUpdateOperationsInput | number
+    paymentTerm?: StringFieldUpdateOperationsInput | string
+    importantNotes?: StringFieldUpdateOperationsInput | string
+    websiteName?: StringFieldUpdateOperationsInput | string
+    websiteDomain?: StringFieldUpdateOperationsInput | string
+    websiteServices?: StringFieldUpdateOperationsInput | string
+    domainTaken?: BoolFieldUpdateOperationsInput | boolean
+    domainAmount?: IntFieldUpdateOperationsInput | number
+    hostingTaken?: BoolFieldUpdateOperationsInput | boolean
+    hostingAmount?: IntFieldUpdateOperationsInput | number
+    designAmount?: IntFieldUpdateOperationsInput | number
+    websiteTakenDate?: StringFieldUpdateOperationsInput | string
+    websiteExpiryDate?: StringFieldUpdateOperationsInput | string
+    websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
+    followupLog?: StringFieldUpdateOperationsInput | string
+    nextFollowup?: StringFieldUpdateOperationsInput | string
+    paymentFollowupBy?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountManagerId?: NullableStringFieldUpdateOperationsInput | string | null
+    services?: ClientServiceUncheckedUpdateManyWithoutClientNestedInput
+    deliverables?: DeliverableUncheckedUpdateManyWithoutClientNestedInput
+    assignments?: AssignmentUncheckedUpdateManyWithoutClientNestedInput
+    updates?: WorkUpdateUncheckedUpdateManyWithoutClientNestedInput
+    adsMetrics?: AdsPerformanceUncheckedUpdateManyWithoutClientNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutClientNestedInput
+    salesInvoices?: SalesInvoiceUncheckedUpdateManyWithoutClientNestedInput
+    slas?: SlaUncheckedUpdateManyWithoutClientNestedInput
+    campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
+    socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
+    devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
+    googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
+    creativeTasks?: CreativeTaskUncheckedUpdateManyWithoutClientNestedInput
+    seoAnalytics?: SeoAnalyticsUncheckedUpdateManyWithoutClientNestedInput
+    seoBlogSlots?: SeoBlogSlotUncheckedUpdateManyWithoutClientNestedInput
+    seoKeywords?: SeoKeywordUncheckedUpdateManyWithoutClientNestedInput
+    seoBacklinks?: SeoBacklinkUncheckedUpdateManyWithoutClientNestedInput
+    gmbLocations?: GmbClientUncheckedUpdateManyWithoutClientNestedInput
+    seoReports?: SeoReportUncheckedUpdateManyWithoutClientNestedInput
+    shoots?: ShootUncheckedUpdateManyWithoutClientNestedInput
+    videoJobs?: VideoJobUncheckedUpdateManyWithoutClientNestedInput
+    designPostings?: DesignPostingUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type ClientCreateManyAccountManagerInput = {
@@ -85461,6 +90753,9 @@ export namespace Prisma {
     websiteTakenDate?: string
     websiteExpiryDate?: string
     websiteRenewAmount?: number
+    websitePlatform?: string
+    websiteHosting?: string
+    amc?: boolean
     followupLog?: string
     nextFollowup?: string
     paymentFollowupBy?: string
@@ -85508,6 +90803,34 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestCreateManyRequestedByInput = {
+    id?: string
+    clientId: string
+    title: string
+    details?: string
+    assignedToId?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestCreateManyAssignedToInput = {
+    id?: string
+    clientId: string
+    title: string
+    details?: string
+    requestedById?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -85751,6 +91074,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -85768,6 +91094,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUpdateManyWithoutClientNestedInput
     tasks?: TaskUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUpdateManyWithoutClientNestedInput
@@ -85824,6 +91152,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -85841,6 +91172,8 @@ export namespace Prisma {
     campaigns?: CampaignEntryUncheckedUpdateManyWithoutClientNestedInput
     socialPosts?: SocialPostUncheckedUpdateManyWithoutClientNestedInput
     devProjects?: DevProjectUncheckedUpdateManyWithoutClientNestedInput
+    changeRequests?: WebChangeRequestUncheckedUpdateManyWithoutClientNestedInput
+    amcChecks?: AmcCheckUncheckedUpdateManyWithoutClientNestedInput
     contacts?: ClientContactUncheckedUpdateManyWithoutClientNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutClientNestedInput
     googleCampaigns?: GoogleAdsCampaignUncheckedUpdateManyWithoutClientNestedInput
@@ -85897,6 +91230,9 @@ export namespace Prisma {
     websiteTakenDate?: StringFieldUpdateOperationsInput | string
     websiteExpiryDate?: StringFieldUpdateOperationsInput | string
     websiteRenewAmount?: IntFieldUpdateOperationsInput | number
+    websitePlatform?: StringFieldUpdateOperationsInput | string
+    websiteHosting?: StringFieldUpdateOperationsInput | string
+    amc?: BoolFieldUpdateOperationsInput | boolean
     followupLog?: StringFieldUpdateOperationsInput | string
     nextFollowup?: StringFieldUpdateOperationsInput | string
     paymentFollowupBy?: StringFieldUpdateOperationsInput | string
@@ -85993,6 +91329,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneWithoutDevProjectsNestedInput
@@ -86014,6 +91352,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: DevTaskUncheckedUpdateManyWithoutProjectNestedInput
@@ -86034,6 +91374,86 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestUpdateWithoutRequestedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutChangeRequestsNestedInput
+    assignedTo?: UserUpdateOneWithoutChangeRequestsAssignedNestedInput
+  }
+
+  export type WebChangeRequestUncheckedUpdateWithoutRequestedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestUncheckedUpdateManyWithoutRequestedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestUpdateWithoutAssignedToInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutChangeRequestsNestedInput
+    requestedBy?: UserUpdateOneWithoutChangeRequestsRaisedNestedInput
+  }
+
+  export type WebChangeRequestUncheckedUpdateWithoutAssignedToInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestUncheckedUpdateManyWithoutAssignedToInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -86809,7 +92229,32 @@ export namespace Prisma {
     repoUrl?: string
     notes?: string
     shareId?: string
+    liveAt?: string
+    waitingOn?: string
     createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WebChangeRequestCreateManyClientInput = {
+    id?: string
+    title: string
+    details?: string
+    requestedById?: string | null
+    assignedToId?: string | null
+    status?: string
+    dueDate?: string
+    doneAt?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AmcCheckCreateManyClientInput = {
+    id?: string
+    month: string
+    updates?: boolean
+    backup?: boolean
+    security?: boolean
+    by?: string
     updatedAt?: Date | string
   }
 
@@ -87485,6 +92930,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     assignedTo?: UserUpdateOneWithoutDevProjectsNestedInput
@@ -87506,6 +92953,8 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: DevTaskUncheckedUpdateManyWithoutProjectNestedInput
@@ -87526,7 +92975,78 @@ export namespace Prisma {
     repoUrl?: StringFieldUpdateOperationsInput | string
     notes?: StringFieldUpdateOperationsInput | string
     shareId?: StringFieldUpdateOperationsInput | string
+    liveAt?: StringFieldUpdateOperationsInput | string
+    waitingOn?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    requestedBy?: UserUpdateOneWithoutChangeRequestsRaisedNestedInput
+    assignedTo?: UserUpdateOneWithoutChangeRequestsAssignedNestedInput
+  }
+
+  export type WebChangeRequestUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebChangeRequestUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    details?: StringFieldUpdateOperationsInput | string
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    dueDate?: StringFieldUpdateOperationsInput | string
+    doneAt?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AmcCheckUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    month?: StringFieldUpdateOperationsInput | string
+    updates?: BoolFieldUpdateOperationsInput | boolean
+    backup?: BoolFieldUpdateOperationsInput | boolean
+    security?: BoolFieldUpdateOperationsInput | boolean
+    by?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AmcCheckUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    month?: StringFieldUpdateOperationsInput | string
+    updates?: BoolFieldUpdateOperationsInput | boolean
+    backup?: BoolFieldUpdateOperationsInput | boolean
+    security?: BoolFieldUpdateOperationsInput | boolean
+    by?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AmcCheckUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    month?: StringFieldUpdateOperationsInput | string
+    updates?: BoolFieldUpdateOperationsInput | boolean
+    backup?: BoolFieldUpdateOperationsInput | boolean
+    security?: BoolFieldUpdateOperationsInput | boolean
+    by?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -88203,6 +93723,7 @@ export namespace Prisma {
     title: string
     done?: boolean
     slot?: number
+    golive?: boolean
     createdAt?: Date | string
   }
 
@@ -88218,6 +93739,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     done?: BoolFieldUpdateOperationsInput | boolean
     slot?: IntFieldUpdateOperationsInput | number
+    golive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -88226,6 +93748,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     done?: BoolFieldUpdateOperationsInput | boolean
     slot?: IntFieldUpdateOperationsInput | number
+    golive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -88234,6 +93757,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     done?: BoolFieldUpdateOperationsInput | boolean
     slot?: IntFieldUpdateOperationsInput | number
+    golive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

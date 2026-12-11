@@ -1,4 +1,5 @@
 import { prisma } from "./prisma";
+import { parseWaits } from "./dev-work";
 import { SERVICE_ALIAS, SHARED_AM, managedBy } from "./am-scope";
 import { todayIST } from "./india-date";
 import { getVideoTeamNames } from "./video-job-queries";
@@ -1212,8 +1213,20 @@ export async function getAlerts(userId?: string, role?: string) {
     items.push({ tone: "emerald", title: r.days < 0 ? `${r.name} renewal overdue` : `${r.name} renews in ${r.days}d`, sub: `Contract · ${r.renewalDate}`, href: isAccountant ? `/accounts/${r.id}` : `/clients/${r.id}` });
   }
 
+  // client websites expiring within 30 days (Dev team → Client Websites)
+  let siteCount = 0;
+  if (role === "DEV_HEAD" || role === "SUPER_ADMIN" || role === "SUB_ADMIN") {
+    const sites = await prisma.client.findMany({ where: { websiteExpiryDate: { not: "" } }, select: { name: true, websiteExpiryDate: true, websiteDomain: true } });
+    const soon = sites
+      .map((c) => ({ ...c, days: Math.ceil((new Date(c.websiteExpiryDate + "T23:59:59").getTime() - nowMs) / 86400000) }))
+      .filter((c) => !Number.isNaN(c.days) && c.days >= -7 && c.days <= 30)
+      .sort((a, b) => a.days - b.days);
+    siteCount = soon.length;
+    for (const c of soon.slice(0, 4)) items.push({ tone: c.days < 0 ? "rose" : "amber", title: c.days < 0 ? `${c.name} website expired` : `${c.name} website expires in ${c.days}d`, sub: `${c.websiteDomain || "Website"} · ${c.websiteExpiryDate}`, href: "/websites" });
+  }
+
   const deliveryCount = seesDelivery ? overdue.length + dueSoon.length + (pendingApprovals > 0 ? 1 : 0) : 0;
-  return { count: myNotifs.length + Math.min(dueRem.length, 8) + myNewTasks.length + deliveryCount + renewals.length, items };
+  return { count: myNotifs.length + Math.min(dueRem.length, 8) + myNewTasks.length + deliveryCount + renewals.length + siteCount, items };
 }
 
 // The Clients "book" view — services + agreed monthly deliverables + team + status.
@@ -1755,7 +1768,9 @@ export async function getDevBoard(devId?: string) {
       projectType: p.projectType, platform: p.platform, status: p.status, priority: p.priority,
       progress: p.progress, dueDate: p.dueDate, liveUrl: p.liveUrl, repoUrl: p.repoUrl, notes: p.notes,
       shareId: p.shareId,
-      tasks: p.tasks.sort((a, b) => a.slot - b.slot).map((t) => ({ id: t.id, title: t.title, done: t.done })),
+      tasks: p.tasks.sort((a, b) => a.slot - b.slot).map((t) => ({ id: t.id, title: t.title, done: t.done, golive: t.golive })),
+      goliveLeft: p.tasks.filter((t) => t.golive && !t.done).length,
+      waits: parseWaits(p.waitingOn),
       taskDone: p.tasks.filter((t) => t.done).length, taskTotal: p.tasks.length,
       daysLeft, overdue,
     };

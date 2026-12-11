@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { createDevProject, updateDevProject, deleteDevProject, addDevTask, toggleDevTask, deleteDevTask, toggleDevShare } from "@/app/actions";
 import { redirect } from "next/navigation";
 import DevBoard from "@/components/DevBoard";
+import { addProjectWait, updateProjectWait } from "@/app/dev-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ export default async function ProjectsPage() {
       canPickAssignee={!isDev} isSuper={user.role === "SUPER_ADMIN" || user.role === "SUB_ADMIN"} selfId={user.id} selfName={user.name}
       createAction={createDevProject} updateAction={updateDevProject} deleteAction={deleteDevProject}
       addTaskAction={addDevTask} toggleTaskAction={toggleDevTask} deleteTaskAction={deleteDevTask} shareAction={toggleDevShare}
+      addWaitAction={addProjectWait} updateWaitAction={updateProjectWait}
     />
   );
 }

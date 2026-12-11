@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 import { stateFromGstin, companyFor } from "@/lib/domain";
 import { nextInvoiceNumber } from "@/lib/invoice-number";
 import { todayIST } from "@/lib/india-date";
+import { GO_LIVE_CHECKLIST } from "@/lib/dev-work";
 
 // local form helpers
 function s(fd: FormData, k: string) { return (fd.get(k) as string | null)?.toString().trim() ?? ""; }
@@ -333,9 +334,10 @@ export async function onboardLead(fd: FormData) {
   if (hasWeb) {
     const webSvc = services.find((x) => WEB_SET.has(x)) ?? "Website";
     const dev = s(fd, "assignDev"); // sales picks the developer at onboarding (optional)
-    await prisma.devProject.create({
+    const proj = await prisma.devProject.create({
       data: { name: `${company} — ${webSvc}`, clientId, assignedToId: dev || null, projectType: "WEBSITE", status: dev ? "ASSIGNED" : "UNASSIGNED", priority: "HIGH", notes: `From sales ${lead.code}. Services: ${services.filter((x) => WEB_SET.has(x)).join(", ")}` },
     });
+    await prisma.devTask.createMany({ data: GO_LIVE_CHECKLIST.map((title, i) => ({ projectId: proj.id, title, slot: i, golive: true })) });
     if (dev) await notify(dev, `New website project: ${company}`, "Assigned to you by Sales — start the project", "/projects", "violet");
     await notifyRole("DEV_HEAD", `New website project: ${company}`, dev ? "Assigned by sales" : "Unassigned — assign a developer", "/projects", "amber");
     await notifyRole("SUPER_ADMIN", `New website project (sales): ${company}`, dev ? "Assigned" : "Unassigned", "/projects", "sky");

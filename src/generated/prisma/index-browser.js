@@ -210,6 +210,9 @@ exports.Prisma.ClientScalarFieldEnum = {
   websiteTakenDate: 'websiteTakenDate',
   websiteExpiryDate: 'websiteExpiryDate',
   websiteRenewAmount: 'websiteRenewAmount',
+  websitePlatform: 'websitePlatform',
+  websiteHosting: 'websiteHosting',
+  amc: 'amc',
   followupLog: 'followupLog',
   nextFollowup: 'nextFollowup',
   paymentFollowupBy: 'paymentFollowupBy',
@@ -414,6 +417,8 @@ exports.Prisma.DevProjectScalarFieldEnum = {
   repoUrl: 'repoUrl',
   notes: 'notes',
   shareId: 'shareId',
+  liveAt: 'liveAt',
+  waitingOn: 'waitingOn',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -424,6 +429,7 @@ exports.Prisma.DevTaskScalarFieldEnum = {
   title: 'title',
   done: 'done',
   slot: 'slot',
+  golive: 'golive',
   createdAt: 'createdAt'
 };
 
@@ -784,6 +790,31 @@ exports.Prisma.DesignPostingScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.WebChangeRequestScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  title: 'title',
+  details: 'details',
+  requestedById: 'requestedById',
+  assignedToId: 'assignedToId',
+  status: 'status',
+  dueDate: 'dueDate',
+  doneAt: 'doneAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AmcCheckScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  month: 'month',
+  updates: 'updates',
+  backup: 'backup',
+  security: 'security',
+  by: 'by',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -836,7 +867,9 @@ exports.Prisma.ModelName = {
   Meeting: 'Meeting',
   Expense: 'Expense',
   VideoJob: 'VideoJob',
-  DesignPosting: 'DesignPosting'
+  DesignPosting: 'DesignPosting',
+  WebChangeRequest: 'WebChangeRequest',
+  AmcCheck: 'AmcCheck'
 };
 
 /**

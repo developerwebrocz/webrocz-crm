@@ -60,6 +60,9 @@ export async function middleware(req: NextRequest) {
       { prefix: "/designs", roles: ["DESIGNER"] },
       { prefix: "/videos", roles: ["EDITOR"] },
       { prefix: "/projects", roles: ["DEV_HEAD", "WEB_DEV"] },
+      { prefix: "/dev-requests", roles: ["DEV_HEAD", "WEB_DEV"] },
+      { prefix: "/websites", roles: ["DEV_HEAD", "WEB_DEV"] },
+      { prefix: "/dev-report", roles: ["DEV_HEAD"] },
     ];
     const hit = SECTIONS.find((s) => pathname === s.prefix || pathname.startsWith(s.prefix + "/"));
     if (hit && !hit.roles.includes(session.role)) {

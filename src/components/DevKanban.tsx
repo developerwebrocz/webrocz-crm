@@ -15,7 +15,9 @@ type Row = {
   dueDate: string; liveUrl: string; repoUrl: string; notes: string;
   taskDone: number; taskTotal: number;
   daysLeft: number | null; overdue: boolean;
+  goliveLeft?: number; waits?: { done: boolean; since: string; item: string }[];
 };
+const waitDays = (r: Row) => { const open = (r.waits ?? []).filter((w) => !w.done); if (!open.length) return null; const oldest = open.map((w) => w.since).sort()[0]; return { n: open.length, days: Math.max(0, Math.round((Date.now() - Date.parse(oldest + "T00:00:00+05:30")) / 86400000)) }; };
 
 export default function DevKanban({ rows, updateAction }: { rows: Row[]; updateAction: (fd: FormData) => Promise<void> | void }) {
   const [items, setItems] = useState<Row[]>(rows);
@@ -26,6 +28,7 @@ export default function DevKanban({ rows, updateAction }: { rows: Row[]; updateA
   async function move(id: string, status: string) {
     const r = items.find((x) => x.id === id);
     if (!r || r.status === status) return;
+    if (["COMPLETED", "LIVE"].includes(status) && (r.goliveLeft ?? 0) > 0) { window.alert(`Tick the go-live checklist first — ${r.goliveLeft} item${r.goliveLeft === 1 ? "" : "s"} left (open the List view).`); return; }
     setItems((s) => s.map((x) => (x.id === id ? { ...x, status } : x))); // optimistic
     setSaving(id);
     const fd = new FormData();
@@ -83,6 +86,7 @@ export default function DevKanban({ rows, updateAction }: { rows: Row[]; updateA
                         <span>· {PROJECT_TYPES[r.projectType as keyof typeof PROJECT_TYPES] ?? r.projectType}</span>
                       </div>
                       <div className="mt-1 text-[11px] text-[var(--muted)]">{r.client ? `${r.client}` : "Internal"}</div>
+                      {(() => { const w = waitDays(r); return w ? <div className="mt-1.5 inline-flex rounded px-1.5 py-0.5 text-[10.5px] font-bold" style={{ background: "color-mix(in srgb, var(--amber) 14%, white)", color: "var(--amber)" }}>Waiting on client · {w.days}d</div> : null; })()}
 
                       <div className="mt-2 h-1.5 rounded-full bg-[var(--surface-3)]"><div className="h-full rounded-full" style={{ width: `${Math.max(3, r.progress)}%`, background: tone }} /></div>
 

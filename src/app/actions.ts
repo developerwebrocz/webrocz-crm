@@ -10,6 +10,7 @@ import { setClientFollowupDate } from "@/lib/followup-date";
 import { NAME_ONLY } from "@/lib/team-kinds";
 import { nextInvoiceNumbers } from "@/lib/invoice-number";
 import { todayIST } from "@/lib/india-date";
+import { GO_LIVE_CHECKLIST, isLiveStatus } from "@/lib/dev-work";
 import { WEB_ROCZ_CLIENT_SERVICES, detailFromCounts } from "@/lib/webrocz-services";
 import { hashPassword, verifyPassword, getCurrentUser, getRealUser } from "@/lib/auth";
 import { sendEmailResult, emailConfigured, inviteEmailHtml } from "@/lib/email";
@@ -1686,7 +1687,7 @@ export async function rejectUpdate(fd: FormData) {
 export async function createDevProject(fd: FormData) {
   const name = s(fd, "name");
   if (!name) throw new Error("Project name is required");
-  await prisma.devProject.create({
+  const created = await prisma.devProject.create({
     data: {
       name,
       clientId: s(fd, "clientId") || null,
@@ -1702,6 +1703,7 @@ export async function createDevProject(fd: FormData) {
       notes: s(fd, "notes"),
     },
   });
+  await prisma.devTask.createMany({ data: GO_LIVE_CHECKLIST.map((title, i) => ({ projectId: created.id, title, slot: i, golive: true })) });
   revalidatePath("/projects");
   if (s(fd, "redirectTo") === "1") redirect("/projects");
 }
@@ -1716,7 +1718,14 @@ export async function updateDevProject(fd: FormData) {
   const id = s(fd, "id");
   if (!id) throw new Error("Project id is required");
   const before = await prisma.devProject.findUnique({ where: { id }, include: { client: true } });
-  const status = s(fd, "status") || "PLANNING";
+  let status = s(fd, "status") || "PLANNING";
+  // go-live checklist: a project can be set Live only when every go-live item is ticked
+  const goingLive = isLiveStatus(status) && !isLiveStatus(before?.status ?? "");
+  let blocked = 0;
+  if (goingLive) {
+    blocked = await prisma.devTask.count({ where: { projectId: id, golive: true, done: false } });
+    if (blocked) status = before?.status ?? "PLANNING";
+  }
   const progress = Math.max(0, Math.min(100, n(fd, "progress")));
   // assignment: a form may carry assignedToId (Website Head / Super Admin assigning a developer)
   const hasAssignee = fd.has("assignedToId");
@@ -1728,9 +1737,18 @@ export async function updateDevProject(fd: FormData) {
       status: assigningNow && (status === "UNASSIGNED" || before?.status === "UNASSIGNED") ? "ASSIGNED" : status,
       priority: s(fd, "priority") || "MEDIUM", progress, liveUrl: s(fd, "liveUrl"), repoUrl: s(fd, "repoUrl"), notes: s(fd, "notes"),
       ...(hasAssignee ? { assignedToId: newAssignee } : {}),
+      ...(goingLive && !blocked ? { liveAt: todayIST() } : {}),
     },
   });
   const actor = await actorName();
+  if (blocked) await prisma.devActivity.create({ data: { projectId: id, actor, message: `could not go Live — ${blocked} go-live checklist item${blocked === 1 ? "" : "s"} not ticked` } });
+  // live → hand the client over to its account manager and SEO members
+  if (goingLive && !blocked && before?.clientId) {
+    const seo = await prisma.assignment.findMany({ where: { clientId: before.clientId, department: "SEO" }, select: { userId: true } });
+    const to = new Set([before.client?.accountManagerId, ...seo.map((a) => a.userId)].filter(Boolean) as string[]);
+    const url = s(fd, "liveUrl") || before.liveUrl;
+    await Promise.all([...to].map((uid) => notify(uid, `Website live: ${before.client?.name ?? before.name}`, `${url ? url + " · " : ""}website is live — start SEO / marketing`, `/clients/${before.clientId}`, "emerald")));
+  }
   if (assigningNow) {
     const dev = await prisma.user.findUnique({ where: { id: newAssignee! }, select: { name: true } });
     await prisma.devActivity.create({ data: { projectId: id, actor, message: `assigned to ${dev?.name ?? "developer"}` } });

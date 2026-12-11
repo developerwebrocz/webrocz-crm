@@ -11,6 +11,7 @@ type Row = {
   id: string; name: string; client: string | null; assignee: string | null; assigneeId: string | null;
   platform: string; status: string; priority: string; progress: number;
   repoUrl: string; liveUrl: string; notes: string; taskDone: number; taskTotal: number;
+  goliveLeft?: number;
 };
 type Dev = { id: string; name: string };
 
@@ -22,6 +23,7 @@ export default function DevSwimlanes({ rows, devs, updateAction }: { rows: Row[]
   async function move(id: string, status: string) {
     const r = items.find((x) => x.id === id);
     if (!r || r.status === status) return;
+    if (["COMPLETED", "LIVE"].includes(status) && (r.goliveLeft ?? 0) > 0) { window.alert(`Tick the go-live checklist first — ${r.goliveLeft} item${r.goliveLeft === 1 ? "" : "s"} left (open the List view).`); return; }
     setItems((s) => s.map((x) => (x.id === id ? { ...x, status } : x)));
     const fd = new FormData();
     fd.set("id", id); fd.set("status", status); fd.set("priority", r.priority);

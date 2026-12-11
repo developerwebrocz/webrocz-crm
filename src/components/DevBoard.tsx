@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { DEV_PLATFORMS, PROJECT_TYPES, PROJECT_STATUS, PROJECT_STATUS_KEYS, PRIORITIES, PRIORITY_KEYS, type ProjectStatus } from "@/lib/domain";
 import { Eyebrow, IconChip, Avatar } from "./ui";
+import { WAIT_ITEMS } from "@/lib/dev-work";
 import DevKanban from "./DevKanban";
 import DevSwimlanes from "./DevSwimlanes";
 import { Plus, Trash2, ExternalLink, LayoutGrid, Timer, Eye, Rocket, Code2, CalendarClock, User2, KanbanSquare, List, Search, Flag, GitBranch, AlertTriangle, Rows3, Activity, CheckSquare, Square, X, Share2, Copy, Check } from "lucide-react";
@@ -11,7 +12,8 @@ import { Plus, Trash2, ExternalLink, LayoutGrid, Timer, Eye, Rocket, Code2, Cale
 const TONE: Record<string, string> = { slate: "var(--ink-2)", violet: "var(--violet)", amber: "var(--amber)", emerald: "var(--emerald)", rose: "var(--rose)", sky: "var(--sky)", indigo: "var(--indigo)" };
 const PLAT_SHORT: Record<string, string> = { WORDPRESS: "WP", SHOPIFY: "SH", REACT: "Re", NEXTJS: "Nx", NODEJS: "Nd", HTML: "</>" };
 
-type Task = { id: string; title: string; done: boolean };
+type Task = { id: string; title: string; done: boolean; golive?: boolean };
+type Wait = { id: string; item: string; since: string; done: boolean; doneAt: string };
 type Row = {
   id: string; name: string; client: string | null; clientCode: string | null;
   assignee: string | null; assigneeId: string | null;
@@ -19,6 +21,7 @@ type Row = {
   dueDate: string; liveUrl: string; repoUrl: string; notes: string; shareId: string;
   tasks: Task[]; taskDone: number; taskTotal: number;
   daysLeft: number | null; overdue: boolean;
+  goliveLeft: number; waits: Wait[];
 };
 type Dev = { id: string; name: string };
 type Client = { id: string; name: string; code: string };
@@ -28,13 +31,13 @@ type Act2 = (fd: FormData) => void;
 
 export default function DevBoard({
   rows, stats, devs, workload, unassigned, activity, canPickAssignee, isSuper, selfName,
-  updateAction, deleteAction, addTaskAction, toggleTaskAction, deleteTaskAction, shareAction,
+  updateAction, deleteAction, addTaskAction, toggleTaskAction, deleteTaskAction, shareAction, addWaitAction, updateWaitAction,
 }: {
   rows: Row[]; stats: { total: number; planning: number; inProgress: number; review: number; live: number; onHold: number; overdue: number };
   devs: Dev[]; clients: Client[]; workload: Load[]; unassigned: number; activity: Act[];
   canPickAssignee: boolean; isSuper: boolean; selfId: string; selfName: string;
   createAction: Act2; updateAction: Act2; deleteAction: Act2;
-  addTaskAction: Act2; toggleTaskAction: Act2; deleteTaskAction: Act2; shareAction: Act2;
+  addTaskAction: Act2; toggleTaskAction: Act2; deleteTaskAction: Act2; shareAction: Act2; addWaitAction: Act2; updateWaitAction: Act2;
 }) {
   const [filter, setFilter] = useState<ProjectStatus | null>(null);
   const [devFilter, setDevFilter] = useState<string | null>(null);
@@ -148,10 +151,11 @@ export default function DevBoard({
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {visible.map((r) => (
-            <ProjectCard key={`${r.id}-${r.progress}-${r.taskDone}-${r.taskTotal}-${r.status}-${r.shareId}-${r.assigneeId}`} row={r} canDelete={isSuper}
+            <ProjectCard key={`${r.id}-${r.progress}-${r.taskDone}-${r.taskTotal}-${r.status}-${r.shareId}-${r.assigneeId}-${JSON.stringify(r.waits)}`} row={r} canDelete={isSuper}
               devs={devs} canAssign={canPickAssignee}
               updateAction={updateAction} deleteAction={deleteAction}
-              addTaskAction={addTaskAction} toggleTaskAction={toggleTaskAction} deleteTaskAction={deleteTaskAction} shareAction={shareAction} />
+              addTaskAction={addTaskAction} toggleTaskAction={toggleTaskAction} deleteTaskAction={deleteTaskAction} shareAction={shareAction}
+              addWaitAction={addWaitAction} updateWaitAction={updateWaitAction} />
           ))}
           {visible.length === 0 && <div className="card card-pad text-center text-sm text-[var(--muted)] lg:col-span-2">No projects in this status.</div>}
         </div>
@@ -191,10 +195,13 @@ function Kpi({ icon, tone, label, value, sub }: { icon: typeof LayoutGrid; tone:
   );
 }
 
-function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssign, addTaskAction, toggleTaskAction, deleteTaskAction, shareAction }: {
+function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssign, addTaskAction, toggleTaskAction, deleteTaskAction, shareAction, addWaitAction, updateWaitAction }: {
   row: Row; updateAction: Act2; deleteAction: Act2; canDelete: boolean; devs: Dev[]; canAssign: boolean;
-  addTaskAction: Act2; toggleTaskAction: Act2; deleteTaskAction: Act2; shareAction: Act2;
+  addTaskAction: Act2; toggleTaskAction: Act2; deleteTaskAction: Act2; shareAction: Act2; addWaitAction: Act2; updateWaitAction: Act2;
 }) {
+  const [waitItem, setWaitItem] = useState("Content");
+  const openWaits = row.waits.filter((w) => !w.done);
+  const daysSince = (d: string) => Math.max(0, Math.round((Date.now() - Date.parse(d + "T00:00:00+05:30")) / 86400000));
   const [status, setStatus] = useState(row.status);
   const [priority, setPriority] = useState(row.priority);
   const [progress, setProgress] = useState(row.progress);
@@ -278,6 +285,7 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
           <span>Checklist</span>
           {row.taskTotal > 0 && <span className="tnum text-[var(--muted)]">{row.taskDone}/{row.taskTotal} done</span>}
         </div>
+        {row.goliveLeft > 0 && <div className="mb-2 rounded-[var(--r-md)] bg-[color-mix(in_srgb,var(--rose)_7%,white)] px-2.5 py-1.5 text-[11.5px] font-semibold text-[var(--rose)]"><Rocket size={12} className="mr-1 inline" />Go-live checklist: {row.goliveLeft} left — the project can be set Completed / Live only when all are ticked.</div>}
         <div className="space-y-1">
           {row.tasks.map((t) => (
             <div key={t.id} className="group flex items-center gap-2">
@@ -286,6 +294,7 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
                 <button className="flex w-full items-center gap-2 text-left text-[13px]">
                   {t.done ? <CheckSquare size={15} className="flex-none text-[var(--emerald)]" /> : <Square size={15} className="flex-none text-[var(--faint)]" />}
                   <span className={t.done ? "truncate text-[var(--faint)] line-through" : "truncate text-[var(--ink-2)]"}>{t.title}</span>
+                  {t.golive && <span className="flex-none rounded bg-[var(--surface-2)] px-1 text-[9.5px] font-bold uppercase text-[var(--muted)]" title="Go-live checklist item">Go-live</span>}
                 </button>
               </form>
               <form action={deleteTaskAction} className="opacity-0 transition group-hover:opacity-100">
@@ -302,6 +311,42 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
         </form>
       </div>
 
+      {/* waiting on client */}
+      <div className="border-t border-[var(--line)] px-5 py-3">
+        <div className="eyebrow mb-2 flex items-center justify-between">
+          <span>Waiting on client</span>
+          {openWaits.length > 0 && <span className="tnum font-bold text-[var(--amber)]">{openWaits.length} pending</span>}
+        </div>
+        <div className="space-y-1">
+          {row.waits.map((w) => (
+            <div key={w.id} className="group flex items-center gap-2 text-[13px]">
+              <form action={updateWaitAction} className="min-w-0 flex-1">
+                <input type="hidden" name="projectId" value={row.id} /><input type="hidden" name="waitId" value={w.id} />
+                <button className="flex w-full items-center gap-2 text-left" title={w.done ? "Received — click to undo" : "Mark received"}>
+                  {w.done ? <CheckSquare size={15} className="flex-none text-[var(--emerald)]" /> : <Square size={15} className="flex-none text-[var(--amber)]" />}
+                  <span className={w.done ? "truncate text-[var(--faint)] line-through" : "truncate font-semibold text-[var(--ink-2)]"}>{w.item}</span>
+                  <span className="flex-none text-[11.5px] tnum" style={{ color: w.done ? "var(--faint)" : "var(--amber)" }}>{w.done ? `received ${w.doneAt}` : `pending ${daysSince(w.since)}d (since ${w.since})`}</span>
+                </button>
+              </form>
+              <form action={updateWaitAction} className="opacity-0 transition group-hover:opacity-100">
+                <input type="hidden" name="projectId" value={row.id} /><input type="hidden" name="waitId" value={w.id} /><input type="hidden" name="remove" value="1" />
+                <button className="grid h-6 w-6 place-items-center rounded text-[var(--faint)] hover:text-[var(--rose)]"><X size={13} /></button>
+              </form>
+            </div>
+          ))}
+        </div>
+        <form action={addWaitAction} className="mt-2 flex flex-wrap gap-2">
+          <input type="hidden" name="projectId" value={row.id} />
+          <select name="item" value={waitItem} onChange={(e) => setWaitItem(e.target.value)} className="select !h-8 !w-auto !py-1 !text-[12.5px]">
+            {WAIT_ITEMS.map((w) => <option key={w} value={w}>{w}</option>)}
+            <option value="Other">Other…</option>
+          </select>
+          {waitItem === "Other" && <input name="other" required placeholder="What is pending?" className="input !h-8 flex-1 !text-[12.5px]" />}
+          <input type="date" name="since" title="Asked the client on" className="input !h-8 !w-auto !text-[12.5px]" />
+          <button className="btn btn-ghost btn-sm">Add</button>
+        </form>
+      </div>
+
       {/* edit strip */}
       <form action={updateAction} className="flex flex-col gap-3 border-t border-[var(--line)] bg-[var(--surface-2)] px-5 py-3">
         <input type="hidden" name="id" value={row.id} />
@@ -313,7 +358,10 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
           <label className="block">
             <span className="eyebrow">Status</span>
             <select name="status" value={status} onChange={(e) => setStatus(e.target.value)} className="select !h-9 mt-1 !w-auto !py-1.5 !text-[13px] font-semibold">
-              {PROJECT_STATUS_KEYS.map((k) => <option key={k} value={k}>{PROJECT_STATUS[k].label}</option>)}
+              {PROJECT_STATUS_KEYS.map((k) => {
+                const locked = row.goliveLeft > 0 && ["COMPLETED", "LIVE"].includes(k) && !["COMPLETED", "LIVE"].includes(row.status);
+                return <option key={k} value={k} disabled={locked}>{PROJECT_STATUS[k].label}{locked ? " (tick go-live checklist first)" : ""}</option>;
+              })}
             </select>
           </label>
           <label className="block">

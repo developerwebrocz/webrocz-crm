@@ -24,20 +24,22 @@ model User {
   shootTeam    Boolean  @default(false) // a video editor who also goes on shoots: can be picked as the shooter, gets "My Shoots"
   createdAt    DateTime @default(now())
 
-  managedClients   Client[]        @relation("AccountManager")
-  assignments      Assignment[]
-  updates          WorkUpdate[]
-  devProjects      DevProject[]    @relation("DevAssignee")
-  timeSessions     TimeSession[]
-  tasksAssigned    Task[]          @relation("TaskAssigner")
-  tasksReceived    Task[]          @relation("TaskAssignee")
-  creativeTasks    CreativeTask[]  @relation("CreativeAssignee")
-  creativeAssigned CreativeTask[]  @relation("CreativeAssigner")
-  salesLeads       Lead[]          @relation("LeadOwner")
-  shoots           Shoot[]         @relation("ShootAssignee")
-  shootRequests    Shoot[]         @relation("ShootRequester")
-  editCounts       EditCount[]
-  designPostings   DesignPosting[]
+  managedClients         Client[]           @relation("AccountManager")
+  assignments            Assignment[]
+  updates                WorkUpdate[]
+  devProjects            DevProject[]       @relation("DevAssignee")
+  changeRequestsRaised   WebChangeRequest[] @relation("ChangeRequester")
+  changeRequestsAssigned WebChangeRequest[] @relation("ChangeAssignee")
+  timeSessions           TimeSession[]
+  tasksAssigned          Task[]             @relation("TaskAssigner")
+  tasksReceived          Task[]             @relation("TaskAssignee")
+  creativeTasks          CreativeTask[]     @relation("CreativeAssignee")
+  creativeAssigned       CreativeTask[]     @relation("CreativeAssigner")
+  salesLeads             Lead[]             @relation("LeadOwner")
+  shoots                 Shoot[]            @relation("ShootAssignee")
+  shootRequests          Shoot[]            @relation("ShootRequester")
+  editCounts             EditCount[]
+  designPostings         DesignPosting[]
 }
 
 // Video team's daily "Editing Count" (kept in a Google Sheet before): how many videos an
@@ -142,6 +144,9 @@ model Client {
   websiteTakenDate   String   @default("") // "2026-01-15" — when the website/hosting started
   websiteExpiryDate  String   @default("") // "2027-01-15" — renewal/expiry date
   websiteRenewAmount Int      @default(0) // INR to renew the website/hosting
+  websitePlatform    String   @default("") // WORDPRESS | SHOPIFY | ... (Dev team → Websites)
+  websiteHosting     String   @default("") // hosting provider, e.g. Hostinger (no passwords stored)
+  amc                Boolean  @default(false) // website on monthly maintenance (AMC)
   // --- Accountant follow-up log (client level): JSON [{ date, by, note, next }] ---
   followupLog        String   @default("[]")
   nextFollowup       String   @default("") // next planned follow-up date
@@ -164,6 +169,8 @@ model Client {
   campaigns       CampaignEntry[]
   socialPosts     SocialPost[]
   devProjects     DevProject[]
+  changeRequests  WebChangeRequest[]
+  amcChecks       AmcCheck[]
   contacts        ClientContact[]
   tasks           Task[]
   googleCampaigns GoogleAdsCampaign[]
@@ -463,6 +470,8 @@ model DevProject {
   repoUrl      String   @default("")
   notes        String   @default("")
   shareId      String   @default("")
+  liveAt       String   @default("") // IST date the project moved to Live (monthly dev report)
+  waitingOn    String   @default("[]") // JSON [{ id, item, since, done, doneAt }] — what the client still has to send
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -481,6 +490,7 @@ model DevTask {
   title     String
   done      Boolean    @default(false)
   slot      Int        @default(0)
+  golive    Boolean    @default(false) // part of the automatic go-live checklist
   createdAt DateTime   @default(now())
 
   @@index([projectId])
@@ -972,4 +982,41 @@ model DesignPosting {
   @@index([weekStart])
   @@index([userId])
   @@index([clientId])
+}
+
+// Website change request — raised by the account team on a client page, assigned by the Dev Head.
+model WebChangeRequest {
+  id            String   @id @default(cuid())
+  clientId      String
+  client        Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  title         String
+  details       String   @default("")
+  requestedById String?
+  requestedBy   User?    @relation("ChangeRequester", fields: [requestedById], references: [id], onDelete: SetNull)
+  assignedToId  String?
+  assignedTo    User?    @relation("ChangeAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  status        String   @default("NEW") // NEW | ASSIGNED | IN_PROGRESS | DONE
+  dueDate       String   @default("")
+  doneAt        String   @default("") // IST date it was finished
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([clientId])
+  @@index([assignedToId])
+  @@index([status])
+}
+
+// Monthly maintenance (AMC) check for one client website: updates / backup / security done?
+model AmcCheck {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  month     String // "2026-12"
+  updates   Boolean  @default(false)
+  backup    Boolean  @default(false)
+  security  Boolean  @default(false)
+  by        String   @default("")
+  updatedAt DateTime @updatedAt
+
+  @@unique([clientId, month])
 }
