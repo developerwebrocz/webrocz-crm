@@ -1250,6 +1250,11 @@ export async function createUser(fd: FormData) {
   if (role === "SUPER_ADMIN" && me.role !== "SUPER_ADMIN") return; // only the owner can create a Super Admin
   const password = s(fd, "password");
   const email = s(fd, "email").toLowerCase() || null;
+  // One login per email: if this email already has an account, say so instead of crashing.
+  if (email) {
+    const existing = await prisma.user.findFirst({ where: { email }, select: { name: true } });
+    if (existing) redirect(`/team?mail=exists&to=${encodeURIComponent(existing.name)}&email=${encodeURIComponent(email)}`);
+  }
   await prisma.user.create({
     data: { name, role, email, phone: s(fd, "phone") || null, passwordHash: password ? hashPassword(password) : null },
   });

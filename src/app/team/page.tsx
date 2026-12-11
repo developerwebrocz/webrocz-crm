@@ -19,6 +19,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
     : one("mail") === "pwset" ? { ok: true, text: `Password set for ${one("to")}. Their login: the email on their row + the password you typed, at the Team Portal (/staff).` }
     : one("mail") === "test" ? { ok: true, text: `Test email sent to ${one("to")}. Check that inbox (and Spam).` }
     : one("mail") === "off" ? { ok: false, text: `${one("to") || "The member"} was added, but no invite email was sent — the email service is not set up on the server. Use “Copy login link” and send it to them.` }
+    : one("mail") === "exists" ? { ok: false, text: `${one("email")} already has an account (${one("to")}) — nothing new was added. Find ${one("to")} in the list below and use Edit to change the role or set a password.` }
     : one("mail") === "fail" ? { ok: false, text: /password was not changed/.test(one("why")) ? one("why") : `Email was NOT sent. ${one("why")}` }
     : null;
 
