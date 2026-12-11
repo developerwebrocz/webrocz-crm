@@ -1076,11 +1076,11 @@ export async function getTasksView(userId: string, role: string) {
   ]);
   const m = (t: (typeof mine)[number]) => ({
     id: t.id, title: t.title, detail: t.detail, priority: t.priority, status: t.status, dueDate: t.dueDate, seen: t.seen,
-    client: t.client?.name ?? null, from: t.assignedBy.name, createdAt: t.createdAt,
+    client: t.client?.name ?? null, from: t.assignedBy.name, createdAt: t.createdAt, fileUrl: t.fileUrl, fileName: t.fileName,
   });
   const b = (t: (typeof byMe)[number]) => ({
     id: t.id, title: t.title, priority: t.priority, status: t.status, dueDate: t.dueDate,
-    client: t.client?.name ?? null, to: t.assignedTo.name, toRole: t.assignedTo.role,
+    client: t.client?.name ?? null, to: t.assignedTo.name, toRole: t.assignedTo.role, fileUrl: t.fileUrl, fileName: t.fileName,
   });
   return { isAssigner, myTasks: mine.map(m), assignedByMe: byMe.map(b), users, clients };
 }

@@ -4,7 +4,7 @@ import { createTask, createMyTask, setTaskStatus, deleteTask } from "@/app/actio
 import { redirect } from "next/navigation";
 import { ROLES, TASK_STATUS, TASK_STATUS_KEYS, PRIORITIES, PRIORITY_KEYS } from "@/lib/domain";
 import { Avatar, Card, PageHeader } from "@/components/ui";
-import { Play, Check, RotateCcw, Trash2, Flag, CalendarClock, Inbox, Send, ListTodo, Loader, CheckCircle2, AlertTriangle, Plus } from "lucide-react";
+import { Play, Check, RotateCcw, Trash2, Flag, CalendarClock, Inbox, Send, ListTodo, Loader, CheckCircle2, AlertTriangle, Plus, Paperclip } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +46,7 @@ export default async function TasksPage() {
               <select name="clientId" className="select mt-1.5" defaultValue=""><option value="">— None —</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
             </label>
             <label className="block lg:col-span-2"><span className="eyebrow">Details</span><input name="detail" className="input mt-1.5" placeholder="Notes (optional)" /></label>
+            <label className="block lg:col-span-2"><span className="eyebrow">Attach file (optional)</span><input type="file" name="file" className="input mt-1.5 !py-2" /></label>
             <div className="flex items-end lg:col-span-4"><button className="btn btn-violet"><Plus size={15} /> Add task</button></div>
           </form>
         </Card>
@@ -80,6 +81,7 @@ export default async function TasksPage() {
                     <span className="badge flex-none tnum" style={{ background: `color-mix(in srgb, ${TONE[st.tone]} 12%, white)`, color: TONE[st.tone] }}>{st.label}</span>
                   </div>
                   {t.detail && <p className="mt-2 text-[13px] text-[var(--ink-2)]">{t.detail}</p>}
+                  {t.fileUrl && <a href={t.fileUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--violet)] hover:underline"><Paperclip size={13} /> {t.fileName || "Attached file"}</a>}
                   {/* status controls */}
                   <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--line)] pt-3">
                     {t.status === "TODO" && <StatusBtn id={t.id} to="IN_PROGRESS" icon={Play} label="Start" tone="violet" />}
@@ -114,6 +116,7 @@ export default async function TasksPage() {
             </label>
             <label className="block"><span className="eyebrow">Due date</span><input type="date" name="dueDate" className="input mt-1.5" /></label>
             <label className="block lg:col-span-2"><span className="eyebrow">Details</span><input name="detail" className="input mt-1.5" placeholder="Brief / notes (optional)" /></label>
+            <label className="block lg:col-span-3"><span className="eyebrow">Attach file (optional)</span><input type="file" name="file" className="input mt-1.5 !py-2" /></label>
             <div className="flex items-end lg:col-span-3"><button className="btn btn-violet"><Send size={15} /> Assign task</button></div>
           </form>
 
@@ -129,7 +132,7 @@ export default async function TasksPage() {
                       const st = TASK_STATUS[t.status as keyof typeof TASK_STATUS];
                       return (
                         <tr key={t.id} className="border-b border-[var(--line)] last:border-0">
-                          <td className="px-3 py-2 font-semibold">{t.title}</td>
+                          <td className="px-3 py-2 font-semibold">{t.title}{t.fileUrl && <a href={t.fileUrl} target="_blank" rel="noreferrer" className="ml-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--violet)] hover:underline" title={t.fileName}><Paperclip size={12} /> File</a>}</td>
                           <td className="px-3 py-2"><span className="inline-flex items-center gap-1.5"><Avatar name={t.to} size={20} tone="slate" /> {t.to}</span></td>
                           <td className="px-3 py-2 text-[var(--muted)]">{t.client ?? "—"}</td>
                           <td className="px-3 py-2 tnum text-[var(--muted)]">{t.dueDate || "—"}</td>

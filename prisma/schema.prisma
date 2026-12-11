@@ -72,6 +72,8 @@ model Task {
   status       String   @default("TODO") // TODO | IN_PROGRESS | DONE
   dueDate      String   @default("")
   seen         Boolean  @default(false) // has the assignee opened it
+  fileUrl      String   @default("") // optional attached file (brief, reference) under /uploads/tasks
+  fileName     String   @default("")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

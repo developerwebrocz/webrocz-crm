@@ -153,6 +153,8 @@ exports.Prisma.TaskScalarFieldEnum = {
   status: 'status',
   dueDate: 'dueDate',
   seen: 'seen',
+  fileUrl: 'fileUrl',
+  fileName: 'fileName',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

@@ -1606,10 +1606,18 @@ export async function createTask(fd: FormData) {
       clientId: s(fd, "clientId") || null,
       priority: s(fd, "priority") || "MEDIUM",
       dueDate: s(fd, "dueDate"),
+      ...(await taskFile(fd)),
     },
   });
   revalidatePath("/tasks");
   if (s(fd, "redirectTo") === "1") redirect("/tasks");
+}
+
+// Optional file attached to a task (brief / reference) — saved under /public/uploads/tasks.
+async function taskFile(fd: FormData): Promise<{ fileUrl: string; fileName: string }> {
+  const f = fd.get("file");
+  const fileUrl = await saveClientUpload(f, "tasks");
+  return { fileUrl, fileName: fileUrl && f && typeof f !== "string" ? (f as File).name || "file" : "" };
 }
 
 // Any team member can add a task for THEMSELVES (a personal to-do), no assigner role needed.
@@ -1626,6 +1634,7 @@ export async function createMyTask(fd: FormData) {
       priority: s(fd, "priority") || "MEDIUM",
       dueDate: s(fd, "dueDate"),
       seen: true, // self-created, so it's not "new"
+      ...(await taskFile(fd)),
     },
   });
   revalidatePath("/tasks");
