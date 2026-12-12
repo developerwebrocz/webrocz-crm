@@ -22,6 +22,7 @@ model User {
   active       Boolean  @default(true)
   teamLead     Boolean  @default(false) // video team lead: sees the whole team's work and assigns it
   shootTeam    Boolean  @default(false) // a video editor who also goes on shoots: can be picked as the shooter, gets "My Shoots"
+  alertsSeen   String   @default("[]") // JSON keys of bell alerts cleared with "Mark all read"
   createdAt    DateTime @default(now())
 
   managedClients         Client[]           @relation("AccountManager")

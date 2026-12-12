@@ -1165,7 +1165,7 @@ export async function getAlerts(userId?: string, role?: string) {
   // and point client alerts at the accountant's own client page (/accounts/[id]).
   const isAccountant = role === "ACCOUNTANT";
   const seesDelivery = !isAccountant;
-  const [projects, pendingApprovals, renewClients, myNewTasks, myNotifs, myFollowups, myReminders] = await Promise.all([
+  const [projects, pendingApprovals, renewClients, myNewTasks, myNotifs, myFollowups, myReminders, me] = await Promise.all([
     prisma.devProject.findMany({ where: { status: { not: "LIVE" } }, include: { assignedTo: true } }),
     prisma.workUpdate.count({ where: { status: "PENDING_APPROVAL" } }),
     prisma.client.findMany({ where: { renewalDate: { not: "" } }, select: { id: true, name: true, renewalDate: true } }),
@@ -1174,18 +1174,26 @@ export async function getAlerts(userId?: string, role?: string) {
     // Sales reminders/follow-ups due today or overdue, for this user's leads.
     userId ? prisma.followup.findMany({ where: { status: "PENDING", lead: { assignedToId: userId } }, include: { lead: { select: { id: true, name: true } } } }) : Promise.resolve([]),
     userId ? prisma.reminder.findMany({ where: { status: "PENDING", lead: { assignedToId: userId } }, include: { lead: { select: { id: true, name: true } } } }) : Promise.resolve([]),
+    userId ? prisma.user.findUnique({ where: { id: userId }, select: { alertsSeen: true } }) : Promise.resolve(null),
   ]);
-
-  const items: { tone: string; title: string; sub: string; href: string }[] = [];
+  // Alerts worked out from live data (reminders, overdue projects, renewals…) carry a key; "Mark all read"
+  // stores the keys, so those stop counting until something new comes up. They stay in the list, faded.
+  let seenKeys: string[] = [];
+  try { seenKeys = JSON.parse(me?.alertsSeen || "[]"); } catch { /* bad JSON = nothing seen */ }
+  const seen = new Set(seenKeys);
+  const keys: string[] = [];
+  const items: { tone: string; title: string; sub: string; href: string; seen?: boolean }[] = [];
+  // a computed alert: always counted in keys, listed when show is true
+  const add = (key: string, show: boolean, it: { tone: string; title: string; sub: string; href: string }) => { keys.push(key); if (show) items.push({ ...it, seen: seen.has(key) }); };
   // Stored notifications first (client onboarding, creative assignments, …).
   for (const nt of myNotifs) {
     items.push({ tone: nt.tone, title: nt.title, sub: nt.body, href: nt.link });
   }
   // Sales reminders due today / overdue — keep reminding until acted on.
   const dueRem = [...myFollowups, ...myReminders].filter((r) => r.date && r.date >= "2000-01-01" && r.date <= today).sort((a, b) => (a.date < b.date ? -1 : 1));
-  for (const r of dueRem.slice(0, 8)) {
+  for (const [i, r] of dueRem.entries()) {
     const overdue = r.date < today;
-    items.push({ tone: overdue ? "rose" : "amber", title: `⏰ Reminder: ${r.lead?.name ?? "lead"}`, sub: `${r.type || "Call"} · ${r.date}${overdue ? " · overdue" : " · today"}${r.notes ? ` — ${r.notes}` : ""}`, href: `/sales/${r.leadId}` });
+    add(`rem:${r.id}:${overdue ? "late" : "today"}`, i < 8, { tone: overdue ? "rose" : "amber", title: `⏰ Reminder: ${r.lead?.name ?? "lead"}`, sub: `${r.type || "Call"} · ${r.date}${overdue ? " · overdue" : " · today"}${r.notes ? ` — ${r.notes}` : ""}`, href: `/sales/${r.leadId}` });
   }
   for (const t of myNewTasks) {
     items.push({ tone: "violet", title: `New task: ${t.title}`, sub: `From ${t.assignedBy.name}${t.client ? ` · ${t.client.name}` : ""}`, href: "/tasks" });
@@ -1197,16 +1205,16 @@ export async function getAlerts(userId?: string, role?: string) {
     return d >= 0 && d <= 3;
   });
   if (seesDelivery) {
-    for (const p of overdue.slice(0, 6)) {
+    for (const [i, p] of overdue.entries()) {
       const days = Math.abs(Math.ceil((new Date(p.dueDate + "T23:59:59").getTime() - nowMs) / 86400000));
-      items.push({ tone: "rose", title: `${p.name} is ${days}d overdue`, sub: `${p.assignedTo?.name ?? "Unassigned"} · ${p.progress}% done`, href: "/projects" });
+      add(`proj:${p.id}:late`, i < 6, { tone: "rose", title: `${p.name} is ${days}d overdue`, sub: `${p.assignedTo?.name ?? "Unassigned"} · ${p.progress}% done`, href: "/projects" });
     }
-    for (const p of dueSoon.slice(0, 4)) {
+    for (const [i, p] of dueSoon.entries()) {
       const days = Math.ceil((new Date(p.dueDate + "T23:59:59").getTime() - nowMs) / 86400000);
-      items.push({ tone: "amber", title: `${p.name} due in ${days}d`, sub: `${p.assignedTo?.name ?? "Unassigned"} · ${p.progress}% done`, href: "/projects" });
+      add(`proj:${p.id}:soon`, i < 4, { tone: "amber", title: `${p.name} due in ${days}d`, sub: `${p.assignedTo?.name ?? "Unassigned"} · ${p.progress}% done`, href: "/projects" });
     }
     if (pendingApprovals > 0) {
-      items.push({ tone: "violet", title: `${pendingApprovals} update${pendingApprovals !== 1 ? "s" : ""} awaiting approval`, sub: "Review in Approvals", href: "/approvals" });
+      add(`appr:${pendingApprovals}`, true, { tone: "violet", title: `${pendingApprovals} update${pendingApprovals !== 1 ? "s" : ""} awaiting approval`, sub: "Review in Approvals", href: "/approvals" });
     }
   }
   // contract renewals within 30 days
@@ -1214,24 +1222,24 @@ export async function getAlerts(userId?: string, role?: string) {
     .map((c) => ({ ...c, days: Math.ceil((new Date(c.renewalDate + "T23:59:59").getTime() - nowMs) / 86400000) }))
     .filter((c) => !Number.isNaN(c.days) && c.days >= -7 && c.days <= 30)
     .sort((a, b) => a.days - b.days);
-  for (const r of renewals.slice(0, 4)) {
-    items.push({ tone: "emerald", title: r.days < 0 ? `${r.name} renewal overdue` : `${r.name} renews in ${r.days}d`, sub: `Contract · ${r.renewalDate}`, href: isAccountant ? `/accounts/${r.id}` : `/clients/${r.id}` });
+  for (const [i, r] of renewals.entries()) {
+    add(`renew:${r.id}:${r.renewalDate}:${r.days < 0 ? "late" : "soon"}`, i < 4, { tone: "emerald", title: r.days < 0 ? `${r.name} renewal overdue` : `${r.name} renews in ${r.days}d`, sub: `Contract · ${r.renewalDate}`, href: isAccountant ? `/accounts/${r.id}` : `/clients/${r.id}` });
   }
 
   // client websites expiring within 30 days (Dev team → Client Websites)
-  let siteCount = 0;
   if (role === "DEV_HEAD" || role === "SUPER_ADMIN" || role === "SUB_ADMIN") {
-    const sites = await prisma.client.findMany({ where: { websiteExpiryDate: { not: "" } }, select: { name: true, websiteExpiryDate: true, websiteDomain: true } });
+    const sites = await prisma.client.findMany({ where: { websiteExpiryDate: { not: "" } }, select: { id: true, name: true, websiteExpiryDate: true, websiteDomain: true } });
     const soon = sites
       .map((c) => ({ ...c, days: Math.ceil((new Date(c.websiteExpiryDate + "T23:59:59").getTime() - nowMs) / 86400000) }))
       .filter((c) => !Number.isNaN(c.days) && c.days >= -7 && c.days <= 30)
       .sort((a, b) => a.days - b.days);
-    siteCount = soon.length;
-    for (const c of soon.slice(0, 4)) items.push({ tone: c.days < 0 ? "rose" : "amber", title: c.days < 0 ? `${c.name} website expired` : `${c.name} website expires in ${c.days}d`, sub: `${c.websiteDomain || "Website"} · ${c.websiteExpiryDate}`, href: "/websites" });
+    for (const [i, c] of soon.entries()) add(`site:${c.id}:${c.websiteExpiryDate}:${c.days < 0 ? "late" : "soon"}`, i < 4, { tone: c.days < 0 ? "rose" : "amber", title: c.days < 0 ? `${c.name} website expired` : `${c.name} website expires in ${c.days}d`, sub: `${c.websiteDomain || "Website"} · ${c.websiteExpiryDate}`, href: "/websites" });
   }
 
-  const deliveryCount = seesDelivery ? overdue.length + dueSoon.length + (pendingApprovals > 0 ? 1 : 0) : 0;
-  return { count: myNotifs.length + Math.min(dueRem.length, 8) + myNewTasks.length + deliveryCount + renewals.length + siteCount, items };
+  const fresh = keys.filter((k) => !seen.has(k)).length;
+  // unread first, the ones already marked read after them
+  items.sort((a, b) => Number(!!a.seen) - Number(!!b.seen));
+  return { count: myNotifs.length + myNewTasks.length + fresh, items, keys };
 }
 
 // The Clients "book" view — services + agreed monthly deliverables + team + status.

@@ -529,7 +529,12 @@ export async function markNotificationsRead() {
   const me = await getCurrentUser();
   if (!me) return;
   await prisma.notification.updateMany({ where: { userId: me.id, read: false }, data: { read: true } });
-  revalidatePath("/");
+  await prisma.task.updateMany({ where: { assignedToId: me.id, seen: false }, data: { seen: true } });
+  // the live alerts showing right now (reminders, overdue projects, renewals…) stop counting until something new comes up
+  const { getAlerts } = await import("@/lib/queries");
+  const { keys } = await getAlerts(me.id, me.role);
+  await prisma.user.update({ where: { id: me.id }, data: { alertsSeen: JSON.stringify(keys) } });
+  revalidatePath("/", "layout");
 }
 
 // Account Manager (or a head / admin) prepares content and assigns a design/video task to a

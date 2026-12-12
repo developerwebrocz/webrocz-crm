@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Bell, AlertTriangle, Clock, CheckCircle2 } from "lucide-react";
 import { markNotificationsRead } from "@/app/actions";
 
-type Item = { tone: string; title: string; sub: string; href: string };
+type Item = { tone: string; title: string; sub: string; href: string; seen?: boolean };
 const TONE: Record<string, string> = { rose: "var(--rose)", amber: "var(--amber)", violet: "var(--violet)", emerald: "var(--emerald)" };
 const ICON: Record<string, typeof Bell> = { rose: AlertTriangle, amber: Clock, violet: CheckCircle2, emerald: CheckCircle2 };
 
@@ -34,11 +34,12 @@ export default function Notifications({ count, items }: { count: number; items: 
               : <span className="badge badge-slate tnum">{count}</span>}
           </div>
           <div className="max-h-[360px] overflow-y-auto scroll-thin">
+            {count === 0 && items.length > 0 && <div className="border-b border-[var(--line)] px-4 py-2 text-[11.5px] text-[var(--muted)]">All read — these still need action.</div>}
             {items.length === 0 && <div className="px-4 py-8 text-center text-[13px] text-[var(--muted)]">You&apos;re all caught up 🎉</div>}
             {items.map((it, i) => {
               const Icon = ICON[it.tone] ?? Bell;
               return (
-                <a key={i} href={it.href} className="flex items-start gap-3 border-b border-[var(--line)] px-4 py-3 transition last:border-0 hover:bg-[var(--surface-2)]">
+                <a key={i} href={it.href} className={`flex items-start gap-3 border-b border-[var(--line)] px-4 py-3 transition last:border-0 hover:bg-[var(--surface-2)] ${it.seen ? "opacity-55" : ""}`}>
                   <span className="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-lg" style={{ background: `color-mix(in srgb, ${TONE[it.tone]} 12%, white)`, color: TONE[it.tone] }}><Icon size={15} /></span>
                   <div className="min-w-0 flex-1">
                     <div className="text-[13px] font-semibold leading-snug">{it.title}</div>

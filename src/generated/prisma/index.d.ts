@@ -5304,6 +5304,7 @@ export namespace Prisma {
     active: boolean | null
     teamLead: boolean | null
     shootTeam: boolean | null
+    alertsSeen: string | null
     createdAt: Date | null
   }
 
@@ -5317,6 +5318,7 @@ export namespace Prisma {
     active: boolean | null
     teamLead: boolean | null
     shootTeam: boolean | null
+    alertsSeen: string | null
     createdAt: Date | null
   }
 
@@ -5330,6 +5332,7 @@ export namespace Prisma {
     active: number
     teamLead: number
     shootTeam: number
+    alertsSeen: number
     createdAt: number
     _all: number
   }
@@ -5345,6 +5348,7 @@ export namespace Prisma {
     active?: true
     teamLead?: true
     shootTeam?: true
+    alertsSeen?: true
     createdAt?: true
   }
 
@@ -5358,6 +5362,7 @@ export namespace Prisma {
     active?: true
     teamLead?: true
     shootTeam?: true
+    alertsSeen?: true
     createdAt?: true
   }
 
@@ -5371,6 +5376,7 @@ export namespace Prisma {
     active?: true
     teamLead?: true
     shootTeam?: true
+    alertsSeen?: true
     createdAt?: true
     _all?: true
   }
@@ -5457,6 +5463,7 @@ export namespace Prisma {
     active: boolean
     teamLead: boolean
     shootTeam: boolean
+    alertsSeen: string
     createdAt: Date
     _count: UserCountAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
@@ -5487,6 +5494,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: boolean
     createdAt?: boolean
     managedClients?: boolean | User$managedClientsArgs<ExtArgs>
     assignments?: boolean | User$assignmentsArgs<ExtArgs>
@@ -5517,6 +5525,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -5530,6 +5539,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -5543,10 +5553,11 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: boolean
     createdAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "role" | "email" | "phone" | "passwordHash" | "active" | "teamLead" | "shootTeam" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "role" | "email" | "phone" | "passwordHash" | "active" | "teamLead" | "shootTeam" | "alertsSeen" | "createdAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     managedClients?: boolean | User$managedClientsArgs<ExtArgs>
     assignments?: boolean | User$assignmentsArgs<ExtArgs>
@@ -5599,6 +5610,7 @@ export namespace Prisma {
       active: boolean
       teamLead: boolean
       shootTeam: boolean
+      alertsSeen: string
       createdAt: Date
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -6048,6 +6060,7 @@ export namespace Prisma {
     readonly active: FieldRef<"User", 'Boolean'>
     readonly teamLead: FieldRef<"User", 'Boolean'>
     readonly shootTeam: FieldRef<"User", 'Boolean'>
+    readonly alertsSeen: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
   }
     
@@ -58409,6 +58422,7 @@ export namespace Prisma {
     active: 'active',
     teamLead: 'teamLead',
     shootTeam: 'shootTeam',
+    alertsSeen: 'alertsSeen',
     createdAt: 'createdAt'
   };
 
@@ -59300,6 +59314,7 @@ export namespace Prisma {
     active?: BoolFilter<"User"> | boolean
     teamLead?: BoolFilter<"User"> | boolean
     shootTeam?: BoolFilter<"User"> | boolean
+    alertsSeen?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     managedClients?: ClientListRelationFilter
     assignments?: AssignmentListRelationFilter
@@ -59329,6 +59344,7 @@ export namespace Prisma {
     active?: SortOrder
     teamLead?: SortOrder
     shootTeam?: SortOrder
+    alertsSeen?: SortOrder
     createdAt?: SortOrder
     managedClients?: ClientOrderByRelationAggregateInput
     assignments?: AssignmentOrderByRelationAggregateInput
@@ -59361,6 +59377,7 @@ export namespace Prisma {
     active?: BoolFilter<"User"> | boolean
     teamLead?: BoolFilter<"User"> | boolean
     shootTeam?: BoolFilter<"User"> | boolean
+    alertsSeen?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     managedClients?: ClientListRelationFilter
     assignments?: AssignmentListRelationFilter
@@ -59390,6 +59407,7 @@ export namespace Prisma {
     active?: SortOrder
     teamLead?: SortOrder
     shootTeam?: SortOrder
+    alertsSeen?: SortOrder
     createdAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -59409,6 +59427,7 @@ export namespace Prisma {
     active?: BoolWithAggregatesFilter<"User"> | boolean
     teamLead?: BoolWithAggregatesFilter<"User"> | boolean
     shootTeam?: BoolWithAggregatesFilter<"User"> | boolean
+    alertsSeen?: StringWithAggregatesFilter<"User"> | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
@@ -63686,6 +63705,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -63715,6 +63735,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -63744,6 +63765,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -63773,6 +63795,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -63802,6 +63825,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
   }
 
@@ -63815,6 +63839,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -63828,6 +63853,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -68908,6 +68934,7 @@ export namespace Prisma {
     active?: SortOrder
     teamLead?: SortOrder
     shootTeam?: SortOrder
+    alertsSeen?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -68921,6 +68948,7 @@ export namespace Prisma {
     active?: SortOrder
     teamLead?: SortOrder
     shootTeam?: SortOrder
+    alertsSeen?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -68934,6 +68962,7 @@ export namespace Prisma {
     active?: SortOrder
     teamLead?: SortOrder
     shootTeam?: SortOrder
+    alertsSeen?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -76438,6 +76467,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -76466,6 +76496,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -76510,6 +76541,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -76538,6 +76570,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -76566,6 +76599,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -76594,6 +76628,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -76627,6 +76662,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -76655,6 +76691,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -76860,6 +76897,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -76888,6 +76926,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -76927,6 +76966,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -76955,6 +76995,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -77150,6 +77191,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -77178,6 +77220,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -77222,6 +77265,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -77250,6 +77294,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -77278,6 +77323,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     assignments?: AssignmentCreateNestedManyWithoutUserInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
@@ -77306,6 +77352,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
@@ -78390,6 +78437,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
@@ -78418,6 +78466,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
@@ -80339,6 +80388,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     updates?: WorkUpdateCreateNestedManyWithoutUserInput
@@ -80367,6 +80417,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     updates?: WorkUpdateUncheckedCreateNestedManyWithoutUserInput
@@ -80578,6 +80629,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     updates?: WorkUpdateUpdateManyWithoutUserNestedInput
@@ -80606,6 +80658,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     updates?: WorkUpdateUncheckedUpdateManyWithoutUserNestedInput
@@ -80795,6 +80848,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -80823,6 +80877,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -81034,6 +81089,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -81062,6 +81118,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -82846,6 +82903,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -82874,6 +82932,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -83135,6 +83194,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -83163,6 +83223,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -85912,6 +85973,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -85940,6 +86002,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -85973,6 +86036,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -86001,6 +86065,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -86212,6 +86277,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -86240,6 +86306,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -86279,6 +86346,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -86307,6 +86375,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -86496,6 +86565,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -86524,6 +86594,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -86557,6 +86628,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -86585,6 +86657,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -86796,6 +86869,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -86824,6 +86898,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -86863,6 +86938,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -86891,6 +86967,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -87575,6 +87652,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -87603,6 +87681,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -87843,6 +87922,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -87871,6 +87951,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -89426,6 +89507,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -89454,6 +89536,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -89659,6 +89742,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -89687,6 +89771,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -90043,6 +90128,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -90071,6 +90157,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -90104,6 +90191,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentCreateNestedManyWithoutUserInput
@@ -90132,6 +90220,7 @@ export namespace Prisma {
     active?: boolean
     teamLead?: boolean
     shootTeam?: boolean
+    alertsSeen?: string
     createdAt?: Date | string
     managedClients?: ClientUncheckedCreateNestedManyWithoutAccountManagerInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -90343,6 +90432,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -90371,6 +90461,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -90410,6 +90501,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUpdateManyWithoutUserNestedInput
@@ -90438,6 +90530,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     teamLead?: BoolFieldUpdateOperationsInput | boolean
     shootTeam?: BoolFieldUpdateOperationsInput | boolean
+    alertsSeen?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     managedClients?: ClientUncheckedUpdateManyWithoutAccountManagerNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutUserNestedInput

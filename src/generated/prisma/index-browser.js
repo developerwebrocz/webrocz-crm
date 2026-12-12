@@ -127,6 +127,7 @@ exports.Prisma.UserScalarFieldEnum = {
   active: 'active',
   teamLead: 'teamLead',
   shootTeam: 'shootTeam',
+  alertsSeen: 'alertsSeen',
   createdAt: 'createdAt'
 };
 
