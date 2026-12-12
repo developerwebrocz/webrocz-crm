@@ -46,6 +46,11 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
+  // Sub Admin = digital marketing only: sales, SLAs, Studio X and the developer team stay closed.
+  if (session?.role === "SUB_ADMIN" && ["/sales", "/sla", "/shoots", "/projects", "/dev-requests", "/websites", "/dev-report"].some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+
   // Section access model — an employee can only open their OWN team's section; heads get
   // their department; admins (Super/Sub) get everything. Prevents seeing other teams' data by URL.
   if (session && !isAdminRole) {

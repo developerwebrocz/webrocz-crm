@@ -124,8 +124,10 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
   ];
   if (isAccountant) groups.push(...financeGroups);
 
+  // Sub Admin runs digital marketing only: no sales, accounts, Studio X or developer team.
+  const dmOnly = user.role === "SUB_ADMIN";
   if (isAdmin) {
-    groups.push(...salesGroups);
+    if (!dmOnly) groups.push(...salesGroups);
     groups.push({ label: "Marketing", items: [
       { href: "/seo", label: "SEO Performance", icon: Search },
       { href: "/seo-report", label: "SEO Work Report", icon: FileBarChart },
@@ -151,13 +153,13 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
         { href: "/video-team", label: "Editing Count", icon: ListOrdered },
         { href: "/video-report", label: "Work Report", icon: FileBarChart },
       ] : [] },
-      { href: "/shoots", label: "Studiox Shoot", icon: Camera },
+      ...(dmOnly ? [] : [{ href: "/shoots", label: "Studiox Shoot", icon: Camera }]),
       { href: "/reports/creative", label: "Creative Report", icon: FileBarChart },
-      { href: "/projects", label: "Developer Team", icon: Code2, forceActive: onDev, subItems: onDev ? [
+      ...(dmOnly ? [] : [{ href: "/projects", label: "Developer Team", icon: Code2, forceActive: onDev, subItems: onDev ? [
         { href: "/dev-requests", label: "Change Requests", icon: Wrench },
         { href: "/websites", label: "Client Websites", icon: Globe },
         { href: "/dev-report", label: "Dev Report", icon: FileBarChart },
-      ] : [] },
+      ] : [] }]),
     ] });
     groups.push({ label: "Clients", items: [
       { href: "/clients", label: "Clients", icon: Users, badge: clientCount },
