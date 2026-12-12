@@ -109,7 +109,7 @@ export default function ClientPostCard({ row, date, action }: { row: Row; date: 
                       <select value={p.postType} onChange={(e) => setPost(k, j, "postType", e.target.value)} className="select !h-9 !w-auto !py-1.5 !text-[12.5px]">
                         {POST_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                       </select>
-                      <input value={p.link} onChange={(e) => setPost(k, j, "link", e.target.value)} placeholder="Paste link https://…" className="input !h-9 min-w-[180px] flex-1 !text-[12.5px]" />
+                      <input value={p.link} onChange={(e) => setPost(k, j, "link", e.target.value)} placeholder="Paste link https://…" className="input !h-9 min-w-[180px] flex-1 !text-[12.5px] !py-0" />
                       <select value={p.status} onChange={(e) => setPost(k, j, "status", e.target.value)} className="select !h-9 !w-auto !py-1.5 !text-[12.5px] font-semibold">
                         {(Object.entries(POST_STATUS) as [string, string][]).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                       </select>

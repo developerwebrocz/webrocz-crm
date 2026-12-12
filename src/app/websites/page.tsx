@@ -76,13 +76,13 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
                   <Field label="Website URL" name="websiteName" value={c.websiteName} placeholder="https://…" />
                   <Field label="Domain" name="websiteDomain" value={c.websiteDomain} placeholder="example.com" />
                   <label className="block"><span className="eyebrow">Platform</span>
-                    <select name="websitePlatform" defaultValue={c.websitePlatform} className="select mt-1 !h-9 !text-[13px]">
+                    <select name="websitePlatform" defaultValue={c.websitePlatform} className="select mt-1 !h-9 !text-[13px] !py-0">
                       <option value="">—</option>
                       {PLATFORMS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                     </select>
                   </label>
                   <Field label="Hosting" name="websiteHosting" value={c.websiteHosting} placeholder="e.g. Hostinger" />
-                  <label className="block"><span className="eyebrow">Expiry date</span><input type="date" name="websiteExpiryDate" defaultValue={c.websiteExpiryDate} className="input mt-1 !h-9 !text-[13px]" /></label>
+                  <label className="block"><span className="eyebrow">Expiry date</span><input type="date" name="websiteExpiryDate" defaultValue={c.websiteExpiryDate} className="input mt-1 !h-9 !text-[13px] !py-0" /></label>
                   <div className="flex items-center gap-3">
                     <label className="inline-flex items-center gap-1.5 text-[13px] font-semibold"><input type="checkbox" name="amc" defaultChecked={c.amc} className="accent-[var(--violet)]" /> AMC</label>
                     {canEdit && <button className="btn btn-violet btn-sm">Save</button>}
@@ -98,7 +98,7 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
               <h2 className="text-[14.5px] font-bold">Add a client website</h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-7 lg:items-end">
                 <label className="block lg:col-span-2"><span className="eyebrow">Client *</span>
-                  <select name="clientId" required defaultValue="" className="select mt-1 !h-9 !text-[13px]">
+                  <select name="clientId" required defaultValue="" className="select mt-1 !h-9 !text-[13px] !py-0">
                     <option value="" disabled>Pick a client…</option>
                     {others.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.code}</option>)}
                   </select>
@@ -106,13 +106,13 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
                 <Field label="Website URL" name="websiteName" value="" placeholder="https://…" />
                 <Field label="Domain" name="websiteDomain" value="" placeholder="example.com" />
                 <label className="block"><span className="eyebrow">Platform</span>
-                  <select name="websitePlatform" defaultValue="" className="select mt-1 !h-9 !text-[13px]">
+                  <select name="websitePlatform" defaultValue="" className="select mt-1 !h-9 !text-[13px] !py-0">
                     <option value="">—</option>
                     {PLATFORMS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                   </select>
                 </label>
                 <Field label="Hosting" name="websiteHosting" value="" placeholder="e.g. Hostinger" />
-                <label className="block"><span className="eyebrow">Expiry date</span><input type="date" name="websiteExpiryDate" className="input mt-1 !h-9 !text-[13px]" /></label>
+                <label className="block"><span className="eyebrow">Expiry date</span><input type="date" name="websiteExpiryDate" className="input mt-1 !h-9 !text-[13px] !py-0" /></label>
               </div>
               <div className="mt-3 flex items-center gap-3">
                 <label className="inline-flex items-center gap-1.5 text-[13px] font-semibold"><input type="checkbox" name="amc" className="accent-[var(--violet)]" /> On monthly maintenance (AMC)</label>
@@ -130,7 +130,7 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
             </div>
             <form className="flex items-center gap-2">
               <input type="hidden" name="tab" value="amc" />
-              <select name="month" defaultValue={month} className="select !h-9 !w-auto !text-[13px]">{months.map((m) => <option key={m} value={m}>{m}</option>)}</select>
+              <select name="month" defaultValue={month} className="select !h-9 !w-auto !text-[13px] !py-0">{months.map((m) => <option key={m} value={m}>{m}</option>)}</select>
               <button className="btn btn-ghost btn-sm">Show</button>
             </form>
           </div>
@@ -164,5 +164,5 @@ export default async function WebsitesPage({ searchParams }: { searchParams: Pro
 }
 
 function Field({ label, name, value, placeholder }: { label: string; name: string; value: string; placeholder: string }) {
-  return <label className="block"><span className="eyebrow">{label}</span><input name={name} defaultValue={value} placeholder={placeholder} className="input mt-1 !h-9 !text-[13px]" /></label>;
+  return <label className="block"><span className="eyebrow">{label}</span><input name={name} defaultValue={value} placeholder={placeholder} className="input mt-1 !h-9 !text-[13px] !py-0" /></label>;
 }

@@ -40,13 +40,13 @@ export default async function DevRequestsPage({ searchParams }: { searchParams: 
           <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">e.g. a new landing page, change the phone number, add a banner. Attach the content, design or brief.</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
             <label className="block lg:col-span-2"><span className="eyebrow">Client *</span>
-              <select name="clientId" required defaultValue="" className="select mt-1 !h-9 !text-[13px]">
+              <select name="clientId" required defaultValue="" className="select mt-1 !h-9 !text-[13px] !py-0">
                 <option value="" disabled>Pick a client…</option>
                 {clients.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.code}</option>)}
               </select>
             </label>
-            <label className="block lg:col-span-2"><span className="eyebrow">What is needed *</span><input name="title" required maxLength={140} placeholder="e.g. New landing page for the admission campaign" className="input mt-1 !h-9 !text-[13px]" /></label>
-            <label className="block"><span className="eyebrow">Needed by</span><input name="dueDate" type="date" className="input mt-1 !h-9 !text-[13px]" /></label>
+            <label className="block lg:col-span-2"><span className="eyebrow">What is needed *</span><input name="title" required maxLength={140} placeholder="e.g. New landing page for the admission campaign" className="input mt-1 !h-9 !text-[13px] !py-0" /></label>
+            <label className="block"><span className="eyebrow">Needed by</span><input name="dueDate" type="date" className="input mt-1 !h-9 !text-[13px] !py-0" /></label>
             <label className="block"><span className="eyebrow">Attach file</span><input name="file" type="file" className="mt-1 block w-full text-[12px] file:mr-2 file:rounded-md file:border-0 file:bg-[var(--surface-2)] file:px-2 file:py-1.5 file:text-[12px] file:font-semibold" /></label>
             <label className="block sm:col-span-2 lg:col-span-5"><span className="eyebrow">Details</span><textarea name="details" rows={2} placeholder="Sections, links, form fields, colours…" className="input mt-1 !h-auto !py-2 !text-[13px]" /></label>
             <button className="btn btn-violet"><Plus size={15} /> Send to developers</button>
@@ -112,7 +112,7 @@ export default async function DevRequestsPage({ searchParams }: { searchParams: 
                 {lead && (
                   <label className="block">
                     <span className="eyebrow">Due date</span>
-                    <input type="date" name="dueDate" defaultValue={r.dueDate} className="input mt-1 !h-9 !text-[13px]" />
+                    <input type="date" name="dueDate" defaultValue={r.dueDate} className="input mt-1 !h-9 !text-[13px] !py-0" />
                   </label>
                 )}
                 <label className="block">

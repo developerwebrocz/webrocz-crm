@@ -44,7 +44,7 @@ export default function ClientAdCard({ row, date, action }: { row: Row; date: st
       <input
         type="number" min={0} name={`${t}_${k}`} value={val(t)[k] || ""}
         onChange={(e) => set(t, k, parseInt(e.target.value || "0", 10) || 0)}
-        className="input !h-9 mt-1 !text-[13px]" placeholder="0"
+        className="input !h-9 mt-1 !text-[13px] !py-0" placeholder="0"
       />
     </label>
   );

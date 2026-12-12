@@ -65,7 +65,7 @@ export default function DashboardClientsTable({ rows }: { rows: ClientRow[] }) {
           <input
             value={q} onChange={(e) => setQ(e.target.value)}
             placeholder="Search client, POC, CRM…"
-            className="input !h-9 !w-[240px] !text-[13px]"
+            className="input !h-9 !w-[240px] !text-[13px] !py-0"
           />
         </div>
       </div>

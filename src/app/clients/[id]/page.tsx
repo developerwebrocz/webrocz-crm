@@ -136,7 +136,7 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
             <form action={setRenewalDate} className="mt-2 flex items-center gap-2">
               <input type="hidden" name="clientId" value={c.id} />
               <CalendarClock size={15} className="text-[var(--muted)]" />
-              <input type="date" name="renewalDate" defaultValue={c.renewalDate} className="input !h-9 flex-1 !text-[13px]" />
+              <input type="date" name="renewalDate" defaultValue={c.renewalDate} className="input !h-9 flex-1 !text-[13px] !py-0" />
               <button className="btn btn-ghost btn-sm">Save</button>
             </form>
           </div>
@@ -209,10 +209,10 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         {/* add contact */}
         <form action={addClientContact} className="mt-4 grid gap-2 border-t border-[var(--line)] pt-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
           <input type="hidden" name="clientId" value={c.id} />
-          <label className="block"><span className="eyebrow">Name *</span><input name="name" required className="input mt-1 !h-9 !text-[13px]" placeholder="Full name" /></label>
-          <label className="block"><span className="eyebrow">Role</span><input name="role" className="input mt-1 !h-9 !text-[13px]" placeholder="e.g. Marketing Head" /></label>
-          <label className="block"><span className="eyebrow">Phone</span><input name="phone" className="input mt-1 !h-9 !text-[13px]" placeholder="+91 …" /></label>
-          <label className="block"><span className="eyebrow">Email</span><input name="email" type="email" className="input mt-1 !h-9 !text-[13px]" placeholder="name@…" /></label>
+          <label className="block"><span className="eyebrow">Name *</span><input name="name" required className="input mt-1 !h-9 !text-[13px] !py-0" placeholder="Full name" /></label>
+          <label className="block"><span className="eyebrow">Role</span><input name="role" className="input mt-1 !h-9 !text-[13px] !py-0" placeholder="e.g. Marketing Head" /></label>
+          <label className="block"><span className="eyebrow">Phone</span><input name="phone" className="input mt-1 !h-9 !text-[13px] !py-0" placeholder="+91 …" /></label>
+          <label className="block"><span className="eyebrow">Email</span><input name="email" type="email" className="input mt-1 !h-9 !text-[13px] !py-0" placeholder="name@…" /></label>
           <button className="btn btn-violet btn-sm"><Plus size={14} /> Add contact</button>
         </form>
       </Card>
@@ -245,9 +245,9 @@ export default async function ClientDetailPage({ params, searchParams }: PagePro
         )}
         <form action={createChangeRequest} className="mt-4 grid gap-2 border-t border-[var(--line)] pt-4 sm:grid-cols-2 lg:grid-cols-7 lg:items-end">
           <input type="hidden" name="clientId" value={c.id} />
-          <label className="block lg:col-span-2"><span className="eyebrow">What to change *</span><input name="title" required maxLength={140} className="input mt-1 !h-9 !text-[13px]" placeholder="e.g. Change phone number on the website" /></label>
-          <label className="block lg:col-span-2"><span className="eyebrow">Details</span><input name="details" className="input mt-1 !h-9 !text-[13px]" placeholder="New number, page, link…" /></label>
-          <label className="block"><span className="eyebrow">Needed by</span><input name="dueDate" type="date" className="input mt-1 !h-9 !text-[13px]" /></label>
+          <label className="block lg:col-span-2"><span className="eyebrow">What to change *</span><input name="title" required maxLength={140} className="input mt-1 !h-9 !text-[13px] !py-0" placeholder="e.g. Change phone number on the website" /></label>
+          <label className="block lg:col-span-2"><span className="eyebrow">Details</span><input name="details" className="input mt-1 !h-9 !text-[13px] !py-0" placeholder="New number, page, link…" /></label>
+          <label className="block"><span className="eyebrow">Needed by</span><input name="dueDate" type="date" className="input mt-1 !h-9 !text-[13px] !py-0" /></label>
           <label className="block"><span className="eyebrow">Attach file</span><input name="file" type="file" className="mt-1 block w-full text-[12px] file:mr-2 file:rounded-md file:border-0 file:bg-[var(--surface-2)] file:px-2 file:py-1.5 file:text-[12px] file:font-semibold" /></label>
           <button className="btn btn-violet btn-sm"><Plus size={14} /> Send to dev team</button>
         </form>

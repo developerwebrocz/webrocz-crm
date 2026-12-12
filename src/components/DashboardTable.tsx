@@ -57,7 +57,7 @@ export default function DashboardTable({ rows, amList }: { rows: Row[]; amList: 
         ))}
         <div className="relative ml-auto min-w-[200px] flex-1 sm:max-w-[280px]">
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--faint)]" />
-          <input className="input !h-9 !pl-9 !text-[13px]" placeholder="Search client / POC" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="input !h-9 !pl-9 !text-[13px] !py-0" placeholder="Search client / POC" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
       </div>
 

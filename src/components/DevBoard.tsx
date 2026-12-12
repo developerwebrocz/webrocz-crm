@@ -306,7 +306,7 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
         </div>
         <form action={addTaskAction} className="mt-2 flex gap-2">
           <input type="hidden" name="projectId" value={row.id} />
-          <input name="title" required placeholder="Add a task…" className="input !h-8 flex-1 !text-[12.5px]" />
+          <input name="title" required placeholder="Add a task…" className="input !h-8 flex-1 !text-[12.5px] !py-0" />
           <button className="btn btn-ghost btn-sm">Add</button>
         </form>
       </div>
@@ -341,8 +341,8 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
             {WAIT_ITEMS.map((w) => <option key={w} value={w}>{w}</option>)}
             <option value="Other">Other…</option>
           </select>
-          {waitItem === "Other" && <input name="other" required placeholder="What is pending?" className="input !h-8 flex-1 !text-[12.5px]" />}
-          <input type="date" name="since" title="Asked the client on" className="input !h-8 !w-auto !text-[12.5px]" />
+          {waitItem === "Other" && <input name="other" required placeholder="What is pending?" className="input !h-8 flex-1 !text-[12.5px] !py-0" />}
+          <input type="date" name="since" title="Asked the client on" className="input !h-8 !w-auto !text-[12.5px] !py-0" />
           <button className="btn btn-ghost btn-sm">Add</button>
         </form>
       </div>
@@ -352,7 +352,7 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
         <input type="hidden" name="id" value={row.id} />
         <label className="block">
           <span className="eyebrow">Follow-up note</span>
-          <input name="notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. waiting on client logo, deploy Friday…" className="input !h-9 mt-1 !text-[12.5px]" />
+          <input name="notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. waiting on client logo, deploy Friday…" className="input !h-9 mt-1 !text-[12.5px] !py-0" />
         </label>
         <div className="flex flex-wrap items-end gap-3">
           <label className="block">
@@ -385,11 +385,11 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
           </label>
           <label className="block w-[150px]">
             <span className="eyebrow">Live URL</span>
-            <input name="liveUrl" value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} placeholder="https://…" className="input !h-9 mt-1 !text-[12.5px]" />
+            <input name="liveUrl" value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} placeholder="https://…" className="input !h-9 mt-1 !text-[12.5px] !py-0" />
           </label>
           <label className="block w-[150px]">
             <span className="eyebrow">Repo URL</span>
-            <input name="repoUrl" value={repoUrl} onChange={(e) => setRepoUrl(e.target.value)} placeholder="github.com/…" className="input !h-9 mt-1 !text-[12.5px]" />
+            <input name="repoUrl" value={repoUrl} onChange={(e) => setRepoUrl(e.target.value)} placeholder="github.com/…" className="input !h-9 mt-1 !text-[12.5px] !py-0" />
           </label>
           <SubmitBtn label="Save" small />
           {canDelete && (
@@ -408,7 +408,7 @@ function ProjectCard({ row, updateAction, deleteAction, canDelete, devs, canAssi
         </form>
         {row.shareId && shareUrl && (
           <div className="flex flex-1 items-center gap-2">
-            <input readOnly value={shareUrl} onFocus={(e) => e.target.select()} className="input !h-8 min-w-[140px] flex-1 !text-[11.5px]" />
+            <input readOnly value={shareUrl} onFocus={(e) => e.target.select()} className="input !h-8 min-w-[140px] flex-1 !text-[11.5px] !py-0" />
             <button type="button" onClick={() => { navigator.clipboard?.writeText(shareUrl); setCopied(true); setTimeout(() => setCopied(false), 1500); }} className="btn btn-ghost btn-sm">
               {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
             </button>
