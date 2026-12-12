@@ -47,7 +47,7 @@ export async function middleware(req: NextRequest) {
   }
 
   // Sub Admin = digital marketing only: sales, SLAs, Studio X and the developer team stay closed.
-  if (session?.role === "SUB_ADMIN" && ["/sales", "/sla", "/shoots", "/projects", "/dev-requests", "/websites", "/dev-report"].some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+  if (session?.role === "SUB_ADMIN" && ["/sales", "/sla", "/shoots", "/projects", "/websites", "/dev-report"].some((p) => pathname === p || pathname.startsWith(p + "/"))) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 

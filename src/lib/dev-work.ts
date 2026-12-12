@@ -33,5 +33,8 @@ export const CHANGE_STATUS_KEYS = Object.keys(CHANGE_STATUS);
 
 // who works where
 export const DEV_ROLES = ["DEV_HEAD", "WEB_DEV"];
-export const DEV_LEADS = ["SUPER_ADMIN", "SUB_ADMIN", "DEV_HEAD"];
+// assign / manage dev work (the Sub Admin only raises change requests)
+export const DEV_LEADS = ["SUPER_ADMIN", "DEV_HEAD"];
+// may raise a website change request from the Change Requests page
+export const REQUESTERS = ["SUPER_ADMIN", "SUB_ADMIN", "DEV_HEAD"];
 export const ACCOUNT_TEAM = ["AM_HEAD", "ACCOUNT_MANAGER", "DM_EXEC"];

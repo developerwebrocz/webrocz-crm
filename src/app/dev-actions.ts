@@ -7,6 +7,7 @@ import { todayIST } from "@/lib/india-date";
 import { managesClient } from "@/lib/am-access";
 import { parseWaits, CHANGE_STATUS_KEYS, DEV_ROLES, DEV_LEADS, ACCOUNT_TEAM } from "@/lib/dev-work";
 import { revalidatePath } from "next/cache";
+import { saveUpload } from "@/lib/upload";
 
 const s = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const isAdmin = (r: string) => r === "SUPER_ADMIN" || r === "SUB_ADMIN";
@@ -33,8 +34,9 @@ export async function createChangeRequest(fd: FormData) {
   if (!allowed) return;
   const client = await prisma.client.findUnique({ where: { id: clientId }, select: { name: true } });
   if (!client) return;
-  await prisma.webChangeRequest.create({ data: { clientId, title, details: s(fd, "details"), dueDate: s(fd, "dueDate"), requestedById: me.id } });
-  await notifyRole("DEV_HEAD", `Website change: ${client.name}`, `${title} · from ${me.name}`, "/dev-requests", "amber");
+  const file = await saveUpload(fd.get("file"), "change-requests");
+  await prisma.webChangeRequest.create({ data: { clientId, title, details: s(fd, "details"), dueDate: s(fd, "dueDate"), requestedById: me.id, ...file } });
+  await notifyRole("DEV_HEAD", `Website change: ${client.name}`, `${title} · from ${me.name}${file.fileUrl ? " · file attached" : ""}`, "/dev-requests", "amber");
   revalidatePath(`/clients/${clientId}`);
   revalidatePath("/dev-requests");
 }

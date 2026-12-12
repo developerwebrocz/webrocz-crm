@@ -56089,6 +56089,8 @@ export namespace Prisma {
     status: string | null
     dueDate: string | null
     doneAt: string | null
+    fileUrl: string | null
+    fileName: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -56103,6 +56105,8 @@ export namespace Prisma {
     status: string | null
     dueDate: string | null
     doneAt: string | null
+    fileUrl: string | null
+    fileName: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -56117,6 +56121,8 @@ export namespace Prisma {
     status: number
     dueDate: number
     doneAt: number
+    fileUrl: number
+    fileName: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -56133,6 +56139,8 @@ export namespace Prisma {
     status?: true
     dueDate?: true
     doneAt?: true
+    fileUrl?: true
+    fileName?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -56147,6 +56155,8 @@ export namespace Prisma {
     status?: true
     dueDate?: true
     doneAt?: true
+    fileUrl?: true
+    fileName?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -56161,6 +56171,8 @@ export namespace Prisma {
     status?: true
     dueDate?: true
     doneAt?: true
+    fileUrl?: true
+    fileName?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -56248,6 +56260,8 @@ export namespace Prisma {
     status: string
     dueDate: string
     doneAt: string
+    fileUrl: string
+    fileName: string
     createdAt: Date
     updatedAt: Date
     _count: WebChangeRequestCountAggregateOutputType | null
@@ -56279,6 +56293,8 @@ export namespace Prisma {
     status?: boolean
     dueDate?: boolean
     doneAt?: boolean
+    fileUrl?: boolean
+    fileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | ClientDefaultArgs<ExtArgs>
@@ -56296,6 +56312,8 @@ export namespace Prisma {
     status?: boolean
     dueDate?: boolean
     doneAt?: boolean
+    fileUrl?: boolean
+    fileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | ClientDefaultArgs<ExtArgs>
@@ -56313,6 +56331,8 @@ export namespace Prisma {
     status?: boolean
     dueDate?: boolean
     doneAt?: boolean
+    fileUrl?: boolean
+    fileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | ClientDefaultArgs<ExtArgs>
@@ -56330,11 +56350,13 @@ export namespace Prisma {
     status?: boolean
     dueDate?: boolean
     doneAt?: boolean
+    fileUrl?: boolean
+    fileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type WebChangeRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clientId" | "title" | "details" | "requestedById" | "assignedToId" | "status" | "dueDate" | "doneAt" | "createdAt" | "updatedAt", ExtArgs["result"]["webChangeRequest"]>
+  export type WebChangeRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clientId" | "title" | "details" | "requestedById" | "assignedToId" | "status" | "dueDate" | "doneAt" | "fileUrl" | "fileName" | "createdAt" | "updatedAt", ExtArgs["result"]["webChangeRequest"]>
   export type WebChangeRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | ClientDefaultArgs<ExtArgs>
     requestedBy?: boolean | WebChangeRequest$requestedByArgs<ExtArgs>
@@ -56368,6 +56390,8 @@ export namespace Prisma {
       status: string
       dueDate: string
       doneAt: string
+      fileUrl: string
+      fileName: string
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["webChangeRequest"]>
@@ -56805,6 +56829,8 @@ export namespace Prisma {
     readonly status: FieldRef<"WebChangeRequest", 'String'>
     readonly dueDate: FieldRef<"WebChangeRequest", 'String'>
     readonly doneAt: FieldRef<"WebChangeRequest", 'String'>
+    readonly fileUrl: FieldRef<"WebChangeRequest", 'String'>
+    readonly fileName: FieldRef<"WebChangeRequest", 'String'>
     readonly createdAt: FieldRef<"WebChangeRequest", 'DateTime'>
     readonly updatedAt: FieldRef<"WebChangeRequest", 'DateTime'>
   }
@@ -59179,6 +59205,8 @@ export namespace Prisma {
     status: 'status',
     dueDate: 'dueDate',
     doneAt: 'doneAt',
+    fileUrl: 'fileUrl',
+    fileName: 'fileName',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -63489,6 +63517,8 @@ export namespace Prisma {
     status?: StringFilter<"WebChangeRequest"> | string
     dueDate?: StringFilter<"WebChangeRequest"> | string
     doneAt?: StringFilter<"WebChangeRequest"> | string
+    fileUrl?: StringFilter<"WebChangeRequest"> | string
+    fileName?: StringFilter<"WebChangeRequest"> | string
     createdAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
     updatedAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
     client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
@@ -63506,6 +63536,8 @@ export namespace Prisma {
     status?: SortOrder
     dueDate?: SortOrder
     doneAt?: SortOrder
+    fileUrl?: SortOrder
+    fileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     client?: ClientOrderByWithRelationInput
@@ -63526,6 +63558,8 @@ export namespace Prisma {
     status?: StringFilter<"WebChangeRequest"> | string
     dueDate?: StringFilter<"WebChangeRequest"> | string
     doneAt?: StringFilter<"WebChangeRequest"> | string
+    fileUrl?: StringFilter<"WebChangeRequest"> | string
+    fileName?: StringFilter<"WebChangeRequest"> | string
     createdAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
     updatedAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
     client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
@@ -63543,6 +63577,8 @@ export namespace Prisma {
     status?: SortOrder
     dueDate?: SortOrder
     doneAt?: SortOrder
+    fileUrl?: SortOrder
+    fileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: WebChangeRequestCountOrderByAggregateInput
@@ -63563,6 +63599,8 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"WebChangeRequest"> | string
     dueDate?: StringWithAggregatesFilter<"WebChangeRequest"> | string
     doneAt?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    fileUrl?: StringWithAggregatesFilter<"WebChangeRequest"> | string
+    fileName?: StringWithAggregatesFilter<"WebChangeRequest"> | string
     createdAt?: DateTimeWithAggregatesFilter<"WebChangeRequest"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"WebChangeRequest"> | Date | string
   }
@@ -68513,6 +68551,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     client: ClientCreateNestedOneWithoutChangeRequestsInput
@@ -68530,6 +68570,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -68541,6 +68583,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneRequiredWithoutChangeRequestsNestedInput
@@ -68558,6 +68602,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -68572,6 +68618,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -68583,6 +68631,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -68597,6 +68647,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -71737,6 +71789,8 @@ export namespace Prisma {
     status?: SortOrder
     dueDate?: SortOrder
     doneAt?: SortOrder
+    fileUrl?: SortOrder
+    fileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -71751,6 +71805,8 @@ export namespace Prisma {
     status?: SortOrder
     dueDate?: SortOrder
     doneAt?: SortOrder
+    fileUrl?: SortOrder
+    fileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -71765,6 +71821,8 @@ export namespace Prisma {
     status?: SortOrder
     dueDate?: SortOrder
     doneAt?: SortOrder
+    fileUrl?: SortOrder
+    fileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -75253,6 +75311,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     client: ClientCreateNestedOneWithoutChangeRequestsInput
@@ -75268,6 +75328,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -75288,6 +75350,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     client: ClientCreateNestedOneWithoutChangeRequestsInput
@@ -75303,6 +75367,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -76020,6 +76086,8 @@ export namespace Prisma {
     status?: StringFilter<"WebChangeRequest"> | string
     dueDate?: StringFilter<"WebChangeRequest"> | string
     doneAt?: StringFilter<"WebChangeRequest"> | string
+    fileUrl?: StringFilter<"WebChangeRequest"> | string
+    fileName?: StringFilter<"WebChangeRequest"> | string
     createdAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
     updatedAt?: DateTimeFilter<"WebChangeRequest"> | Date | string
   }
@@ -77715,6 +77783,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     requestedBy?: UserCreateNestedOneWithoutChangeRequestsRaisedInput
@@ -77730,6 +77800,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -90818,6 +90890,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -90831,6 +90905,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -91387,6 +91463,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneRequiredWithoutChangeRequestsNestedInput
@@ -91402,6 +91480,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -91415,6 +91495,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -91426,6 +91508,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneRequiredWithoutChangeRequestsNestedInput
@@ -91441,6 +91525,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -91454,6 +91540,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -92244,6 +92332,8 @@ export namespace Prisma {
     status?: string
     dueDate?: string
     doneAt?: string
+    fileUrl?: string
+    fileName?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -92988,6 +93078,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     requestedBy?: UserUpdateOneWithoutChangeRequestsRaisedNestedInput
@@ -93003,6 +93095,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -93016,6 +93110,8 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     dueDate?: StringFieldUpdateOperationsInput | string
     doneAt?: StringFieldUpdateOperationsInput | string
+    fileUrl?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

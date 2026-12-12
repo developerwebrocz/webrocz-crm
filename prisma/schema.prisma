@@ -998,6 +998,8 @@ model WebChangeRequest {
   status        String    @default("NEW") // NEW | ASSIGNED | IN_PROGRESS | DONE
   dueDate       String    @default("")
   doneAt        String    @default("") // IST date it was finished
+  fileUrl       String    @default("") // attachment (content, design, landing page brief…)
+  fileName      String    @default("")
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 

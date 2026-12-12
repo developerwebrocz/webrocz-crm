@@ -153,7 +153,7 @@ export default function Sidebar({ clientCount, approvalsCount = 0, taskCount = 0
         { href: "/video-team", label: "Editing Count", icon: ListOrdered },
         { href: "/video-report", label: "Work Report", icon: FileBarChart },
       ] : [] },
-      ...(dmOnly ? [] : [{ href: "/shoots", label: "Studiox Shoot", icon: Camera }]),
+      ...(dmOnly ? [{ href: "/dev-requests", label: "Developer Requests", icon: Wrench }] : [{ href: "/shoots", label: "Studiox Shoot", icon: Camera }]),
       { href: "/reports/creative", label: "Creative Report", icon: FileBarChart },
       ...(dmOnly ? [] : [{ href: "/projects", label: "Developer Team", icon: Code2, forceActive: onDev, subItems: onDev ? [
         { href: "/dev-requests", label: "Change Requests", icon: Wrench },

@@ -18,7 +18,7 @@ export async function getChangeRequests(me: Me) {
   ]);
   const today = todayIST();
   const list = rows.map((r) => ({
-    id: r.id, title: r.title, details: r.details, status: r.status, dueDate: r.dueDate, doneAt: r.doneAt,
+    id: r.id, title: r.title, details: r.details, status: r.status, dueDate: r.dueDate, doneAt: r.doneAt, fileUrl: r.fileUrl, fileName: r.fileName,
     client: r.client.name, clientId: r.client.id, clientCode: r.client.code,
     requestedBy: r.requestedBy?.name ?? "—", assignedToId: r.assignedToId, assignedTo: r.assignedTo?.name ?? "",
     raised: r.createdAt.toISOString().slice(0, 10),
@@ -37,7 +37,7 @@ export async function getClientChangeRequests(clientId: string) {
     where: { clientId }, include: { requestedBy: { select: { name: true } }, assignedTo: { select: { name: true } } },
     orderBy: { createdAt: "desc" }, take: 30,
   });
-  return rows.map((r) => ({ id: r.id, title: r.title, details: r.details, status: r.status, dueDate: r.dueDate, doneAt: r.doneAt, requestedBy: r.requestedBy?.name ?? "—", assignedTo: r.assignedTo?.name ?? "", raised: r.createdAt.toISOString().slice(0, 10) }));
+  return rows.map((r) => ({ id: r.id, title: r.title, details: r.details, status: r.status, dueDate: r.dueDate, doneAt: r.doneAt, fileUrl: r.fileUrl, fileName: r.fileName, requestedBy: r.requestedBy?.name ?? "—", assignedTo: r.assignedTo?.name ?? "", raised: r.createdAt.toISOString().slice(0, 10) }));
 }
 
 // Websites page: every client with website details, expiry countdown and this month's AMC checks.

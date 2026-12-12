@@ -800,6 +800,8 @@ exports.Prisma.WebChangeRequestScalarFieldEnum = {
   status: 'status',
   dueDate: 'dueDate',
   doneAt: 'doneAt',
+  fileUrl: 'fileUrl',
+  fileName: 'fileName',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

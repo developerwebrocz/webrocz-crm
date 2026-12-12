@@ -232,6 +232,7 @@ export default async function ClientDetailPage({ params }: PageProps<"/clients/[
                   <div className="min-w-0">
                     <div className="text-[13.5px] font-semibold">{r.title}</div>
                     {r.details && <div className="mt-0.5 whitespace-pre-wrap text-[12.5px] text-[var(--ink-2)]">{r.details}</div>}
+                    {r.fileUrl && <a href={r.fileUrl} target="_blank" rel="noreferrer" className="mt-0.5 inline-block text-[12px] font-semibold text-[var(--violet)] hover:underline">📎 {r.fileName || "Attached file"}</a>}
                     <div className="mt-0.5 text-[11.5px] text-[var(--muted)]">Raised by {r.requestedBy} on {r.raised}{r.assignedTo ? ` · ${r.assignedTo}` : " · not assigned yet"}{r.dueDate ? ` · due ${r.dueDate}` : ""}{r.doneAt ? ` · done ${r.doneAt}` : ""}</div>
                   </div>
                   <span className="badge" style={{ background: `color-mix(in srgb, var(--${st.tone}) 12%, white)`, color: `var(--${st.tone})` }}>{st.label}</span>
@@ -240,11 +241,12 @@ export default async function ClientDetailPage({ params }: PageProps<"/clients/[
             })}
           </div>
         )}
-        <form action={createChangeRequest} className="mt-4 grid gap-2 border-t border-[var(--line)] pt-4 sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
+        <form action={createChangeRequest} className="mt-4 grid gap-2 border-t border-[var(--line)] pt-4 sm:grid-cols-2 lg:grid-cols-7 lg:items-end">
           <input type="hidden" name="clientId" value={c.id} />
           <label className="block lg:col-span-2"><span className="eyebrow">What to change *</span><input name="title" required maxLength={140} className="input mt-1 !h-9 !text-[13px]" placeholder="e.g. Change phone number on the website" /></label>
           <label className="block lg:col-span-2"><span className="eyebrow">Details</span><input name="details" className="input mt-1 !h-9 !text-[13px]" placeholder="New number, page, link…" /></label>
           <label className="block"><span className="eyebrow">Needed by</span><input name="dueDate" type="date" className="input mt-1 !h-9 !text-[13px]" /></label>
+          <label className="block"><span className="eyebrow">Attach file</span><input name="file" type="file" className="mt-1 block w-full text-[12px] file:mr-2 file:rounded-md file:border-0 file:bg-[var(--surface-2)] file:px-2 file:py-1.5 file:text-[12px] file:font-semibold" /></label>
           <button className="btn btn-violet btn-sm"><Plus size={14} /> Send to dev team</button>
         </form>
       </Card>
