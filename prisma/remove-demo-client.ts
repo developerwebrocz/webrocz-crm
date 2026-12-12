@@ -3,6 +3,7 @@
 //
 //   npx tsx prisma/remove-demo-client.ts 'name=yuva'             (preview only)
 //   npx tsx prisma/remove-demo-client.ts 'name=yuva' --apply     (delete them)
+//   npx tsx prisma/remove-demo-client.ts 'name=yuva' 'codes=CLI-1104,CLI-1105' --apply   (only these of them)
 //
 // With --apply a full copy of the database is saved first (prisma/dev.db.backup-before-demo-client-…),
 // then each matching client is deleted together with what belongs only to it: its invoices and their
@@ -39,7 +40,8 @@ async function main() {
   if (name.length < 3) { console.log("Give part of the client name (3+ letters): 'name=yuva'. Nothing was changed.\nDEMO_CLIENT_DONE"); return; }
   const needle = name.toLowerCase();
   const all = await prisma.client.findMany({ select: { id: true, code: true, name: true, createdAt: true } });
-  const hits = all.filter((c) => c.name.toLowerCase().includes(needle));
+  const codes = (args.get("codes") ?? "").split(",").map((x) => x.trim().toUpperCase()).filter(Boolean);
+  const hits = all.filter((c) => c.name.toLowerCase().includes(needle) && (!codes.length || codes.includes(c.code.toUpperCase())));
   if (!hits.length) { console.log(`No client with "${name}" in its name. Nothing was changed.\nDEMO_CLIENT_DONE`); return; }
 
   console.log(`${hits.length} client${hits.length === 1 ? "" : "s"} with "${name}" in the name:\n`);
