@@ -11,7 +11,7 @@ export type Collector = { name: string; role: string };
 // Read-only: the people a payment can be recorded under — accountants first, then admins.
 export async function getPaymentCollectors(): Promise<Collector[]> {
   const me = await getCurrentUser();
-  if (!me || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(me.role)) return [];
+  if (!me || !["ACCOUNTANT", "SUPER_ADMIN"].includes(me.role)) return [];
   const users = await prisma.user.findMany({ where: { active: true, role: { in: ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"] } }, orderBy: { name: "asc" }, select: { name: true, role: true } });
   return [...users.filter((u) => u.role === "ACCOUNTANT"), ...users.filter((u) => u.role !== "ACCOUNTANT")];
 }
@@ -23,7 +23,7 @@ export type ReassignResult = { ok: boolean; message: string } | null;
 // Only the "collected by" name changes — amounts, dates and invoices are untouched.
 export async function reassignPaymentCollector(_prev: ReassignResult, fd: FormData): Promise<ReassignResult> {
   const me = await getCurrentUser();
-  if (!me || !["SUPER_ADMIN", "SUB_ADMIN"].includes(me.role)) return { ok: false, message: "Only a Super Admin or Sub Admin can change who collected a payment." };
+  if (!me || !["SUPER_ADMIN"].includes(me.role)) return { ok: false, message: "Only the Super Admin can change who collected a payment." };
   const from = String(fd.get("from") ?? "").trim();
   const to = String(fd.get("to") ?? "").trim();
   if (!from || !to) return { ok: false, message: "Choose who the payments should be under." };
@@ -43,7 +43,7 @@ export async function reassignPaymentCollector(_prev: ReassignResult, fd: FormDa
 export async function getInvoiceForDownload(invoiceId: string) {
   const me = await getCurrentUser();
   // Super Admin (Payments) and the accounts team (GST report) download invoice PDFs
-  if (!me || !["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"].includes(me.role) || !invoiceId) return null;
+  if (!me || !["SUPER_ADMIN", "ACCOUNTANT"].includes(me.role) || !invoiceId) return null;
   const { getPublicInvoice } = await import("@/lib/queries");
   return getPublicInvoice(invoiceId);
 }

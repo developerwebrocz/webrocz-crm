@@ -40,6 +40,23 @@ async function isAdmin() {
   const u = await getCurrentUser();
   return u?.role === "SUPER_ADMIN" || u?.role === "SUB_ADMIN";
 }
+// the logged-in user when their role is in the list, otherwise null
+async function userIn(roles: string[]) {
+  const u = await getCurrentUser();
+  return u && roles.includes(u.role) ? u : null;
+}
+const CLIENT_TEAM = ["SUPER_ADMIN", "SUB_ADMIN", "AM_HEAD", "ACCOUNT_MANAGER", "DM_EXEC"];
+// A client with invoices (old billing or GST invoices) is never deleted: deleting a client also deletes its invoices and payments.
+async function hasInvoices(clientId: string) {
+  const [a, b] = await Promise.all([prisma.invoice.count({ where: { clientId } }), prisma.salesInvoice.count({ where: { clientId } })]);
+  return a + b > 0;
+}
+// a Sub Admin may not change, deactivate or reset the Super Admin account
+async function protectsOwner(me: { role: string }, targetId: string) {
+  if (me.role === "SUPER_ADMIN") return false;
+  const t = await prisma.user.findUnique({ where: { id: targetId }, select: { role: true } });
+  return t?.role === "SUPER_ADMIN";
+}
 
 // ---- Google Ads daily entry: replace one client+date's campaigns from the form ----
 export async function saveGoogleAdsDay(fd: FormData) {
@@ -335,6 +352,7 @@ export async function deleteSeoClient(fd: FormData) {
   const clientId = s(fd, "clientId");
   const u = await canEditSeo(clientId);
   if (!u) redirect(`/seo?client=${clientId}`);
+  if (await hasInvoices(clientId)) redirect(`/seo?client=${clientId}&nodelete=1`);
   await prisma.client.delete({ where: { id: clientId } });
   revalidatePath("/seo");
   redirect("/seo");
@@ -619,6 +637,7 @@ function clientScalars(fd: FormData) {
 }
 
 export async function createClient(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) redirect("/");
   const scalars = clientScalars(fd);
   if (!scalars.name) throw new Error("Client name is required");
 
@@ -664,7 +683,7 @@ async function saveClientUpload(file: unknown, subdir: string): Promise<string> 
 
 export async function addClientFromFinance(fd: FormData) {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) redirect("/");
   const scalars = clientScalars(fd);
   if (!scalars.name) redirect("/?client=missingname");
 
@@ -819,7 +838,7 @@ export async function addClientFromFinance(fd: FormData) {
 // fields — leaves onboardDate / team assignments / services untouched).
 export async function updateClientFinance(fd: FormData) {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) redirect("/");
   const id = s(fd, "id");
   if (!id) redirect("/accounts");
   const name = s(fd, "name");
@@ -873,7 +892,7 @@ export async function updateClientFinance(fd: FormData) {
 // Appended to the client's followupLog JSON. Also usable to just set the next date.
 export async function logClientFollowup(fd: FormData) {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) redirect("/");
   const id = s(fd, "id");
   const back = s(fd, "return") || (id ? `/accounts/${id}` : "/accounts");
   if (!id) redirect(back);
@@ -911,7 +930,7 @@ export async function logClientFollowup(fd: FormData) {
 // Website renewals page or the client profile). Kept separate so it can be inline.
 export async function updateClientWebsite(fd: FormData) {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) redirect("/");
   const id = s(fd, "id");
   const back = s(fd, "return") || "/renewals";
   if (!id) redirect(back);
@@ -935,7 +954,7 @@ export async function updateClientWebsite(fd: FormData) {
 // or create a new one, then save the website/hosting/renewal details onto it.
 export async function addClientWebsite(fd: FormData) {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) redirect("/");
   const clientName = s(fd, "clientName");
   const back = s(fd, "return") || "/renewals";
   if (!clientName) redirect(`${back}?err=client`);
@@ -981,7 +1000,7 @@ export async function addClientWebsite(fd: FormData) {
 export async function deleteClientFinance(fd: FormData) {
   const u = await getCurrentUser();
   // Delete is Super Admin only — accountants can raise/manage but not delete clients.
-  if (!u || !["SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["SUPER_ADMIN"].includes(u.role)) redirect("/");
   const id = s(fd, "id");
   if (id) { try { await prisma.client.delete({ where: { id } }); } catch { /* already gone */ } }
   revalidatePath("/accounts");
@@ -990,7 +1009,7 @@ export async function deleteClientFinance(fd: FormData) {
 }
 
 // ---- Expenses (for company-wise Profit & Loss) -------------------------------------------
-const FINANCE_ROLES = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const FINANCE_ROLES = ["ACCOUNTANT", "SUPER_ADMIN"];
 export async function addExpense(fd: FormData) {
   const u = await getCurrentUser();
   if (!u || !FINANCE_ROLES.includes(u.role)) redirect("/");
@@ -1008,7 +1027,7 @@ export async function addExpense(fd: FormData) {
 export async function deleteExpense(fd: FormData) {
   const u = await getCurrentUser();
   // Delete is Super Admin only (same as clients/invoices).
-  if (!u || !["SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["SUPER_ADMIN"].includes(u.role)) redirect("/");
   const id = s(fd, "id");
   if (id) { try { await prisma.expense.delete({ where: { id } }); } catch { /* gone */ } }
   revalidatePath("/expenses"); revalidatePath("/profit-loss");
@@ -1073,6 +1092,7 @@ export async function updateClient(fd: FormData) {
 }
 
 export async function setClientStatus(fd: FormData) {
+  if (!(await isAdmin())) return;
   const id = s(fd, "id");
   const status = s(fd, "status");
   if (id && status) await prisma.client.update({ where: { id }, data: { status } });
@@ -1084,6 +1104,7 @@ export async function setClientStatus(fd: FormData) {
 export async function deleteClient(fd: FormData) {
   if (!(await isAdmin())) redirect("/");
   const id = s(fd, "id");
+  if (id && (await hasInvoices(id))) redirect(`/clients/${id}?nodelete=1`);
   if (id) await prisma.client.delete({ where: { id } });
   revalidatePath("/clients");
   revalidatePath("/");
@@ -1208,8 +1229,10 @@ export async function activateAccount(fd: FormData) {
 
 // Super Admin resets a user's password → clears it so the user sets a new one on next login.
 export async function resetUserPassword(fd: FormData) {
-  if (!(await isAdmin())) return;
+  const me = await userIn(["SUPER_ADMIN", "SUB_ADMIN"]);
+  if (!me) return;
   const id = s(fd, "id");
+  if (id && (await protectsOwner(me, id))) return; // a Sub Admin cannot reset the Super Admin's password
   if (id) await prisma.user.update({ where: { id }, data: { passwordHash: null } });
   revalidatePath("/team");
 }
@@ -1229,6 +1252,11 @@ export async function impersonate(fd: FormData) {
   const real = await getRealUser();
   if (!real || !(real.role === "SUPER_ADMIN" || real.role === "SUB_ADMIN")) redirect("/");
   const userId = s(fd, "userId");
+  if (userId && real.role === "SUB_ADMIN") {
+    // a Sub Admin can "view as" only digital-marketing staff — not the owner, another admin, accounts or sales
+    const t = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
+    if (!t || ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT", "SALES_HEAD", "SALES_EXEC"].includes(t.role)) redirect("/team");
+  }
   if (userId && userId !== real.id) {
     const store = await cookies();
     store.set(IMPERSONATE_COOKIE, await signImpersonation(userId), { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 8 });
@@ -1294,7 +1322,10 @@ export async function sendTestEmail() {
 }
 
 export async function toggleUserActive(fd: FormData) {
+  const me = await userIn(["SUPER_ADMIN", "SUB_ADMIN"]);
+  if (!me) return;
   const id = s(fd, "id");
+  if (!id || id === me.id || (await protectsOwner(me, id))) return; // not yourself, and a Sub Admin cannot switch off the Super Admin
   const u = await prisma.user.findUnique({ where: { id } });
   if (u) await prisma.user.update({ where: { id }, data: { active: !u.active } });
   revalidatePath("/team");
@@ -1345,6 +1376,7 @@ export async function deleteUser(fd: FormData) {
 
 // ---- Billing (Super Admin) ----
 export async function generateInvoices(fd: FormData) {
+  if (!(await userIn(["SUPER_ADMIN"]))) return;
   const month = s(fd, "month");
   if (!month) throw new Error("Month is required");
 
@@ -1376,7 +1408,10 @@ export async function generateInvoices(fd: FormData) {
 }
 
 // Backfill an invoice for every month from each active client's onboarding up to now.
+const APPROVERS = ["SUPER_ADMIN", "SUB_ADMIN", "AM_HEAD", "SEO_HEAD", "DEV_HEAD"]; // same as the Approvals page
+
 export async function generateAllInvoices() {
+  if (!(await userIn(["SUPER_ADMIN"]))) return;
   const clients = await prisma.client.findMany({
     where: { status: "ACTIVE", monthlyRetainer: { gt: 0 } },
     include: { invoices: true },
@@ -1408,6 +1443,7 @@ export async function generateAllInvoices() {
 
 // Open a month's invoice — create it (unpaid) if it doesn't exist yet — then go to it.
 export async function viewMonthInvoice(fd: FormData) {
+  if (!(await userIn(["SUPER_ADMIN"]))) return;
   const clientId = s(fd, "clientId");
   const month = s(fd, "month");
   if (!clientId || !month) return;
@@ -1424,6 +1460,7 @@ export async function viewMonthInvoice(fd: FormData) {
 
 // One-click: mark a client's month paid/unpaid. Creates the invoice if needed.
 export async function toggleMonthPayment(fd: FormData) {
+  if (!(await userIn(["SUPER_ADMIN"]))) return;
   const clientId = s(fd, "clientId");
   const month = s(fd, "month");
   if (!clientId || !month) return;
@@ -1444,6 +1481,7 @@ export async function toggleMonthPayment(fd: FormData) {
 }
 
 export async function setInvoicePaid(fd: FormData) {
+  if (!(await userIn(["SUPER_ADMIN"]))) return;
   const id = s(fd, "id");
   const paid = s(fd, "paid") === "true";
   if (id) await prisma.invoice.update({ where: { id }, data: { status: paid ? "PAID" : "PENDING", paidAt: paid ? new Date() : null } });
@@ -1452,6 +1490,7 @@ export async function setInvoicePaid(fd: FormData) {
 
 // ---- Meta Ads daily campaign entry (AM) ----
 export async function saveClientCampaigns(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) return;
   const clientId = s(fd, "clientId");
   const date = s(fd, "date");
   if (!clientId || !date) throw new Error("Client and date are required");
@@ -1488,6 +1527,7 @@ function prevDay(date: string) {
 }
 
 export async function copyAdsYesterday(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) return;
   const date = s(fd, "date"); const amId = s(fd, "amId");
   if (!date) return;
   const yKey = prevDay(date);
@@ -1502,6 +1542,7 @@ export async function copyAdsYesterday(fd: FormData) {
 }
 
 export async function copySmoYesterday(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) return;
   const date = s(fd, "date"); const amId = s(fd, "amId");
   if (!date) return;
   const yKey = prevDay(date);
@@ -1517,6 +1558,7 @@ export async function copySmoYesterday(fd: FormData) {
 }
 
 export async function saveClientPosts(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) return;
   const clientId = s(fd, "clientId");
   const date = s(fd, "date");
   if (!clientId || !date) throw new Error("Client and date are required");
@@ -1567,6 +1609,7 @@ export async function clockOut() {
 }
 
 export async function addClientContact(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) return;
   const clientId = s(fd, "clientId");
   const name = s(fd, "name");
   if (!clientId || !name) return;
@@ -1585,6 +1628,7 @@ export async function deleteClientContact(fd: FormData) {
 }
 
 export async function setRenewalDate(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) return;
   const clientId = s(fd, "clientId");
   if (!clientId) return;
   await prisma.client.update({ where: { id: clientId }, data: { renewalDate: s(fd, "renewalDate") } });
@@ -1657,8 +1701,10 @@ export async function setTaskStatus(fd: FormData) {
 }
 
 export async function markTaskSeen(fd: FormData) {
+  const me = await getCurrentUser();
+  if (!me) return;
   const id = s(fd, "id");
-  if (id) await prisma.task.update({ where: { id }, data: { seen: true } }).catch(() => {});
+  if (id) await prisma.task.updateMany({ where: { id, assignedToId: me.id }, data: { seen: true } }).catch(() => {});
   revalidatePath("/tasks");
 }
 
@@ -1671,6 +1717,7 @@ export async function deleteTask(fd: FormData) {
 }
 
 export async function approveUpdate(fd: FormData) {
+  if (!(await userIn(APPROVERS))) return;
   const id = s(fd, "id");
   if (id) await prisma.workUpdate.update({ where: { id }, data: { status: "APPROVED" } });
   revalidatePath("/approvals");
@@ -1678,6 +1725,7 @@ export async function approveUpdate(fd: FormData) {
 }
 
 export async function rejectUpdate(fd: FormData) {
+  if (!(await userIn(APPROVERS))) return;
   const id = s(fd, "id");
   if (id) await prisma.workUpdate.update({ where: { id }, data: { status: "IN_PROGRESS" } });
   revalidatePath("/approvals");
@@ -1823,6 +1871,7 @@ export async function toggleDevShare(fd: FormData) {
 
 // ---- Ads performance entry ----
 export async function upsertAds(fd: FormData) {
+  if (!(await userIn(CLIENT_TEAM))) return;
   const clientId = s(fd, "clientId");
   const platform = s(fd, "platform");
   const month = s(fd, "month") || "2026-08";

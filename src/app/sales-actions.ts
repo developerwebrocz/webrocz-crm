@@ -416,7 +416,7 @@ export async function generateInvoice(fd: FormData) {
   redirect(`/sales/${lead.id}/invoice`);
 }
 
-const INVOICE_MANAGE = ["SUPER_ADMIN", "SUB_ADMIN", "SALES_HEAD", "SALES_EXEC", "ACCOUNTANT"];
+const INVOICE_MANAGE = ["SUPER_ADMIN", "SALES_HEAD", "SALES_EXEC", "ACCOUNTANT"]; // no Sub Admin: accounts are hidden from them
 function invoiceReturn(leadId: string, invId: string) { return leadId ? `/sales/${leadId}/invoice` : `/invoices/${invId}`; }
 
 // Edit invoice fields (bill-to, GST, amount, received, client tax details).
@@ -761,7 +761,7 @@ export async function importFinanceCsv(fd: FormData) {
 // Super Admin approves an invoice → unlocks download / send for sales + accountant.
 export async function approveInvoice(fd: FormData) {
   const me = await getCurrentUser();
-  if (!me || !["SUPER_ADMIN", "SUB_ADMIN"].includes(me.role)) redirect("/sales");
+  if (!me || !["SUPER_ADMIN"].includes(me.role)) redirect("/sales");
   const invId = s(fd, "invoiceId"); const leadId = s(fd, "leadId");
   const on = s(fd, "approve") !== "0";
   const inv = await prisma.salesInvoice.findUnique({ where: { id: invId } });
@@ -956,7 +956,7 @@ export async function generateInvoiceFromSla(fd: FormData) {
 export async function deleteSalesInvoice(fd: FormData) {
   const me = await getCurrentUser();
   // Delete is Super Admin only — accountants manage invoices but cannot delete them.
-  if (!me || !["SUPER_ADMIN", "SUB_ADMIN"].includes(me.role)) redirect("/");
+  if (!me || !["SUPER_ADMIN"].includes(me.role)) redirect("/");
   const id = s(fd, "invoiceId");
   const back = s(fd, "return") || "/invoices";
   if (id) {

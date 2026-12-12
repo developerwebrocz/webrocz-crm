@@ -48,7 +48,7 @@ function servicesFromText(text: string): string[] {
 
 export async function importWebRoczPvtClients(_prev: WebRoczPvtClientImportResult, fd: FormData): Promise<WebRoczPvtClientImportResult> {
   const me = await getCurrentUser();
-  if (!me || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(me.role)) return { ok: false, message: "You do not have access to import clients." };
+  if (!me || !["ACCOUNTANT", "SUPER_ADMIN"].includes(me.role)) return { ok: false, message: "You do not have access to import clients." };
   const file = fd.get("file");
   if (!file || typeof file === "string" || !(file as File).size) return { ok: false, message: "Choose the clients CSV file first." };
   const rows = parseCsvRows(await (file as File).text());

@@ -27,7 +27,7 @@ function n(fd: FormData, k: string) {
 
 export type WebRoczPvtInvoiceDefaults = Record<string, { gstin: string; projectDate: string; paymentTerm: string; services: { service: string; detail: string | null }[] }>;
 
-const PVT_ROLES = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const PVT_ROLES = ["ACCOUNTANT", "SUPER_ADMIN"];
 const GST_PCT = 18;
 // Next number in the Pvt Ltd series for the invoice date's financial year ("2026-27/164").
 const nextPvtNumber = (iso: string) => nextInvoiceNumber(true, /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : undefined);
@@ -166,7 +166,7 @@ export async function addWebRoczPvtInvoice(_prev: PvtInvoiceResult, fd: FormData
 // amounts, register + renewal dates) are deliberately left untouched.
 export async function updateWebRoczPvtClient(fd: FormData) {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) redirect("/");
   const id = s(fd, "id");
   if (!id) redirect("/pipeline/web-rocz-pvt");
   const back = `/accounts/${id}?company=WEB_ROCZ_PVT`;
@@ -270,7 +270,7 @@ function isoDate(v: string): string {
 
 export async function importWebRoczPvtSaleReport(_prev: PvtImportResult, fd: FormData): Promise<PvtImportResult> {
   const me = await getCurrentUser();
-  if (!me || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(me.role)) return { ok: false, message: "You do not have access to import invoices." };
+  if (!me || !["ACCOUNTANT", "SUPER_ADMIN"].includes(me.role)) return { ok: false, message: "You do not have access to import invoices." };
   const file = fd.get("file");
   if (!file || typeof file === "string" || !(file as File).size) return { ok: false, message: "Choose the sale report CSV file first." };
   const rows = parseCsv(await (file as File).text());

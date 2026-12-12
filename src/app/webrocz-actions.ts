@@ -24,7 +24,7 @@ export type WebRoczInvoiceDefaults = Record<string, { domain: string; services: 
 // invoice form can fill them in as soon as a company is picked.
 export async function getWebRoczInvoiceDefaults(): Promise<WebRoczInvoiceDefaults> {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) return {};
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) return {};
   return getClientInvoiceDefaults();
 }
 
@@ -32,7 +32,7 @@ export async function getWebRoczInvoiceDefaults(): Promise<WebRoczInvoiceDefault
 // screens already use), for the Account manager dropdown in the Web Rocz client forms.
 export async function getWebRoczAccountManagers(): Promise<{ id: string; name: string }[]> {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) return [];
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) return [];
   return prisma.user.findMany({ where: { active: true, role: { in: ["ACCOUNT_MANAGER", "AM_HEAD", "DM_EXEC"] } }, orderBy: { name: "asc" }, select: { id: true, name: true } });
 }
 
@@ -41,7 +41,7 @@ export async function getWebRoczAccountManagers(): Promise<{ id: string; name: s
 // register + renewal dates) belong to Web Solutions and are deliberately left untouched.
 export async function updateWebRoczClient(fd: FormData) {
   const u = await getCurrentUser();
-  if (!u || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(u.role)) redirect("/");
+  if (!u || !["ACCOUNTANT", "SUPER_ADMIN"].includes(u.role)) redirect("/");
   const id = s(fd, "id");
   if (!id) redirect("/pipeline/web-rocz");
   const back = `/accounts/${id}?company=WEB_ROCZ`;
@@ -143,7 +143,7 @@ function servicesFromText(text: string): string[] {
 
 export async function importWebRoczClients(_prev: WebRoczClientImportResult, fd: FormData): Promise<WebRoczClientImportResult> {
   const me = await getCurrentUser();
-  if (!me || !["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"].includes(me.role)) return { ok: false, message: "You do not have access to import clients." };
+  if (!me || !["ACCOUNTANT", "SUPER_ADMIN"].includes(me.role)) return { ok: false, message: "You do not have access to import clients." };
   const file = fd.get("file");
   if (!file || typeof file === "string" || !(file as File).size) return { ok: false, message: "Choose the clients CSV file first." };
   const rows = parseCsvRows(await (file as File).text());

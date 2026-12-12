@@ -1,5 +1,6 @@
 import { getInvoice } from "@/lib/queries";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
 import Image from "next/image";
 import { inr, SERVICES } from "@/lib/domain";
 import PrintButton from "@/components/PrintButton";
@@ -8,6 +9,9 @@ import { setInvoicePaid } from "@/app/actions";
 export const dynamic = "force-dynamic";
 
 export default async function InvoicePage({ params }: PageProps<"/billing/invoice/[id]">) {
+  const me = await getCurrentUser();
+  if (!me) redirect("/login");
+  if (me.role !== "SUPER_ADMIN") redirect("/"); // billing is the Super Admin's only
   const { id } = await params;
   const inv = await getInvoice(id);
   if (!inv) notFound();

@@ -25,7 +25,7 @@ import { getCurrentUser } from "@/lib/auth";
 // Until the token + phone id are set this action answers NOT_CONFIGURED and the invoice page
 // keeps working the old way (PDF saved + chat opened).
 
-const ROLES = ["SUPER_ADMIN", "SUB_ADMIN", "SALES_HEAD", "SALES_EXEC", "ACCOUNTANT"];
+const ROLES = ["SUPER_ADMIN", "SALES_HEAD", "SALES_EXEC", "ACCOUNTANT"];
 const GREETINGS = ["Good morning", "Good afternoon", "Good evening"];
 
 export type WhatsAppSendResult = { ok: boolean; code?: "NOT_CONFIGURED" | "LOCKED" | "NO_PHONE" | "FAILED"; message: string };

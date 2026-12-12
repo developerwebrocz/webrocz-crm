@@ -1,6 +1,7 @@
 import { getClientStatement } from "@/lib/queries";
 import { viewMonthInvoice } from "@/app/actions";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
 import Image from "next/image";
 import { inr, SERVICES } from "@/lib/domain";
 import { Card } from "@/components/ui";
@@ -9,6 +10,9 @@ import { FileText } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function StatementPage({ params }: PageProps<"/billing/statement/[id]">) {
+  const me = await getCurrentUser();
+  if (!me) redirect("/login");
+  if (me.role !== "SUPER_ADMIN") redirect("/"); // billing is the Super Admin's only
   const { id } = await params;
   const data = await getClientStatement(id);
   if (!data) notFound();

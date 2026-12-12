@@ -9,7 +9,7 @@ import { revalidatePath } from "next/cache";
 // Payment Reminders (accounts): the accountant sets "follow up again on this date" by hand, on a
 // client or on one invoice, with an optional note of what the client said — and marks it done
 // when it needs no more reminding. The note joins that client's / invoice's follow-up log.
-const CAN_REMIND = ["SUPER_ADMIN", "SUB_ADMIN", "ACCOUNTANT"];
+const CAN_REMIND = ["SUPER_ADMIN", "ACCOUNTANT"]; // accounts are hidden from the Sub Admin
 const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
 const refresh = () => { revalidatePath("/"); revalidatePath("/reminders"); revalidatePath("/invoices"); revalidatePath("/accounts"); };
 const nowIST = () => {

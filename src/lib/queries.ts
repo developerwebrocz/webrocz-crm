@@ -326,7 +326,11 @@ export async function getWorkTracking(date?: string, teamDept?: string) {
 }
 
 // SEO console — per-client monthly deliverables for the SEO team.
-const SEO_BOARD_MONTHS = ["2026-08", "2026-07", "2026-06"];
+// The current IST month first, then the 11 before it (worked out on every request, so it rolls over by itself).
+function seoBoardMonths() {
+  const [y, m] = todayIST().slice(0, 7).split("-").map(Number);
+  return Array.from({ length: 12 }, (_, i) => { const d = new Date(Date.UTC(y, m - 1 - i, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`; });
+}
 const mLabelOf = (k: string) => new Date(k + "-01T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" });
 // Real SEO clients from the team's master sheet carry codes SEO-xxx.
 const seoClientWhere = (userId: string, isHead: boolean) => ({
@@ -336,7 +340,7 @@ const seoClientWhere = (userId: string, isHead: boolean) => ({
 
 // ---- SEO employee's own dashboard (their personal home) — scoped to their work only ----
 export async function getSeoEmployeeDashboard(userId: string, role: string, monthIn?: string) {
-  const selMonth = monthIn && SEO_BOARD_MONTHS.includes(monthIn) ? monthIn : SEO_BOARD_MONTHS[0];
+  const selMonth = monthIn && seoBoardMonths().includes(monthIn) ? monthIn : seoBoardMonths()[0];
   const isHead = role === "SEO_HEAD";
   const me = await prisma.user.findUnique({ where: { id: userId } });
   const myName = me?.name ?? "";
@@ -401,7 +405,7 @@ export async function getSeoEmployeeDashboard(userId: string, role: string, mont
 
   return {
     name: myName, isHead, month: selMonth,
-    months: SEO_BOARD_MONTHS.map((k) => ({ key: k, label: mLabelOf(k) })),
+    months: seoBoardMonths().map((k) => ({ key: k, label: mLabelOf(k) })),
     monthLabel: mLabelOf(selMonth),
     kpis: {
       clients: rows.length, clientsDone,
@@ -426,10 +430,11 @@ function timeAgo(d: Date) {
   const days = Math.floor(h / 24);
   return `${days}d ago`;
 }
-const CHART_MONTHS = ["2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08"];
+// chart: the last 6 months, oldest first, ending with the current month
+const chartMonths = () => seoBoardMonths().slice(0, 6).reverse();
 const blogStatusLabel = (b: string) => (b === "PUBLISHED" ? "Published" : b === "REVIEW" ? "Pending Review" : "Draft");
 export async function getSeoEmployeeBoard(userId: string, role: string, monthIn?: string) {
-  const selMonth = monthIn && SEO_BOARD_MONTHS.includes(monthIn) ? monthIn : SEO_BOARD_MONTHS[0];
+  const selMonth = monthIn && seoBoardMonths().includes(monthIn) ? monthIn : seoBoardMonths()[0];
   const isHead = role === "SEO_HEAD" || role === "SUPER_ADMIN" || role === "SUB_ADMIN";
   const me = await prisma.user.findUnique({ where: { id: userId } });
   const [clients, amUsers] = await Promise.all([
@@ -461,7 +466,7 @@ export async function getSeoEmployeeBoard(userId: string, role: string, monthIn?
     const pct = target ? Math.round((written / target) * 100) : 0;
     const cur = c.seoAnalytics.find((a) => a.month === selMonth) ?? null;
     const prev = c.seoAnalytics.find((a) => a.month === prevMonth) ?? null;
-    const chart = CHART_MONTHS.map((m) => { const a = c.seoAnalytics.find((x) => x.month === m); return { label: monthShort(m), impressions: a?.gscImpressions ?? 0, clicks: a?.gscClicks ?? 0, active: a?.gaUsers ?? 0, organic: a?.gaOrganic ?? 0 }; });
+    const chart = chartMonths().map((m) => { const a = c.seoAnalytics.find((x) => x.month === m); return { label: monthShort(m), impressions: a?.gscImpressions ?? 0, clicks: a?.gscClicks ?? 0, active: a?.gaUsers ?? 0, organic: a?.gaOrganic ?? 0 }; });
     const lastUpdated = [...slots, ...c.seoKeywords, ...c.seoBacklinks].reduce<Date | null>((mx, r) => (!mx || r.updatedAt > mx ? r.updatedAt : mx), null);
     return {
       id: c.id, name: c.name, industry: c.industry ?? "SEO",
@@ -495,7 +500,7 @@ export async function getSeoEmployeeBoard(userId: string, role: string, monthIn?
   const dueDate = new Date(y, mm, 0);
   return {
     name: me?.name ?? "", isHead,
-    month: selMonth, months: SEO_BOARD_MONTHS.map((k) => ({ key: k, label: mLabelOf(k) })),
+    month: selMonth, months: seoBoardMonths().map((k) => ({ key: k, label: mLabelOf(k) })),
     monthLabel: mLabelOf(selMonth),
     dueLabel: dueDate.toLocaleDateString("en-IN", { month: "short", day: "2-digit" }),
     dueFull: dueDate.toLocaleDateString("en-IN", { month: "short", day: "2-digit", year: "numeric" }),
@@ -508,7 +513,7 @@ export async function getSeoEmployeeBoard(userId: string, role: string, monthIn?
 
 // SEO team leaderboard (Super Admin / SEO Head) — output per SEO exec this month.
 export async function getSeoLeaderboard(monthIn?: string) {
-  const selMonth = monthIn && SEO_BOARD_MONTHS.includes(monthIn) ? monthIn : SEO_BOARD_MONTHS[0];
+  const selMonth = monthIn && seoBoardMonths().includes(monthIn) ? monthIn : seoBoardMonths()[0];
   const [execs, clients] = await Promise.all([
     prisma.user.findMany({ where: { active: true, role: { in: ["SEO", "SEO_HEAD"] } }, orderBy: { name: "asc" }, select: { id: true, name: true, role: true } }),
     prisma.client.findMany({
@@ -534,11 +539,11 @@ export async function getSeoLeaderboard(monthIn?: string) {
     }
     return { id: u.id, name: u.name, role: u.role, clients: mine.length, written, target, pct: target ? Math.round((written / target) * 100) : 0, onTrack, kwImproved, blLive };
   }).filter((r) => r.clients > 0).sort((a, b) => b.pct - a.pct || b.written - a.written);
-  return { month: selMonth, months: SEO_BOARD_MONTHS.map((k) => ({ key: k, label: mLabelOf(k) })), rows };
+  return { month: selMonth, months: seoBoardMonths().map((k) => ({ key: k, label: mLabelOf(k) })), rows };
 }
 
 export async function getSeoBoard(userId: string, role: string, monthIn?: string) {
-  const selMonth = monthIn && SEO_BOARD_MONTHS.includes(monthIn) ? monthIn : SEO_BOARD_MONTHS[0];
+  const selMonth = monthIn && seoBoardMonths().includes(monthIn) ? monthIn : seoBoardMonths()[0];
   const isHead = role === "SEO_HEAD" || role === "SUPER_ADMIN" || role === "SUB_ADMIN";
   const clients = await prisma.client.findMany({
     where: seoClientWhere(userId, isHead),
@@ -575,7 +580,7 @@ export async function getSeoBoard(userId: string, role: string, monthIn?: string
   const overall = blogsTotal ? Math.round((blogsWritten / blogsTotal) * 100) : 0;
   return {
     rows, overall,
-    month: selMonth, months: SEO_BOARD_MONTHS.map((k) => ({ key: k, label: mLabelOf(k) })),
+    month: selMonth, months: seoBoardMonths().map((k) => ({ key: k, label: mLabelOf(k) })),
     monthLabel: mLabelOf(selMonth),
     kpis: { activeClients: rows.length, blogsPublished: blogsWritten, imagesDone, pctPublished: overall, blogsTotal },
   };
@@ -605,7 +610,7 @@ export async function getGmbBoard(userId: string, role: string) {
 
 // Monthly report-delivery board — mirrors the SEO Reports Data tab.
 export async function getSeoReportsBoard(userId: string, role: string, monthIn?: string) {
-  const selMonth = monthIn && SEO_BOARD_MONTHS.includes(monthIn) ? monthIn : SEO_BOARD_MONTHS[0];
+  const selMonth = monthIn && seoBoardMonths().includes(monthIn) ? monthIn : seoBoardMonths()[0];
   const isHead = role === "SEO_HEAD" || role === "SUPER_ADMIN" || role === "SUB_ADMIN";
   const reports = await prisma.seoReport.findMany({
     where: { month: selMonth, client: seoClientWhere(userId, isHead) },
@@ -619,7 +624,7 @@ export async function getSeoReportsBoard(userId: string, role: string, monthIn?:
   }));
   return {
     rows,
-    month: selMonth, months: SEO_BOARD_MONTHS.map((k) => ({ key: k, label: mLabelOf(k) })),
+    month: selMonth, months: seoBoardMonths().map((k) => ({ key: k, label: mLabelOf(k) })),
     kpis: { total: rows.length, sent: rows.filter((r) => r.status === "SENT").length, pending: rows.filter((r) => r.status !== "SENT").length },
   };
 }
@@ -643,7 +648,7 @@ export async function getSeoClient(clientId: string, userId: string, role: strin
   if (!isHead && !client.assignments.some((a) => a.userId === userId)) return null;
 
   const monthOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-  const monthsSet = new Set<string>([...client.updates.map((u) => monthOf(u.date)), ...client.seoAnalytics.map((a) => a.month), ...client.seoBlogSlots.map((b) => b.month), ...SEO_BOARD_MONTHS]);
+  const monthsSet = new Set<string>([...client.updates.map((u) => monthOf(u.date)), ...client.seoAnalytics.map((a) => a.month), ...client.seoBlogSlots.map((b) => b.month), ...seoBoardMonths()]);
   const availableMonths = [...monthsSet].sort((a, b) => b.localeCompare(a));
   const month = monthIn && availableMonths.includes(monthIn) ? monthIn : (availableMonths[0] ?? monthOf(now()));
   const monthLabel = (k: string) => new Date(k + "-01T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" });

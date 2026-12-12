@@ -18,8 +18,9 @@ const METRIC_LABEL: Record<string, string> = {
   reels: "Reels", aiVideos: "AI videos", reelsEdit: "Reels edit",
 };
 
-export default async function ClientDetailPage({ params }: PageProps<"/clients/[id]">) {
+export default async function ClientDetailPage({ params, searchParams }: PageProps<"/clients/[id]">) {
   const { id } = await params;
+  const noDelete = (await searchParams).nodelete === "1";
   const data = await getClientDetail(id);
   if (!data) notFound();
   const { client: c, pct, agreed, cp, band, track, updates } = data;
@@ -40,6 +41,7 @@ export default async function ClientDetailPage({ params }: PageProps<"/clients/[
 
   return (
     <div className="space-y-5">
+      {noDelete && <div className="rounded-xl border border-[var(--rose)] bg-[color-mix(in_srgb,var(--rose)_8%,white)] px-4 py-3 text-[13px] font-semibold text-[var(--rose)]">This client was not deleted — it has invoices. Clients with invoices are kept so no invoice or payment is lost.</div>}
       <a href="/clients" className="text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)]">← All clients</a>
 
       {/* header */}

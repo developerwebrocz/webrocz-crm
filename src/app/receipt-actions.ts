@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
 // Payment receipts: note that a receipt was sent to the client (or undo that).
-const ROLES = ["ACCOUNTANT", "SUPER_ADMIN", "SUB_ADMIN"];
+const ROLES = ["ACCOUNTANT", "SUPER_ADMIN"];
 
 export async function setReceiptSent(paymentId: string, sent: boolean): Promise<{ ok: boolean }> {
   const me = await getCurrentUser();
