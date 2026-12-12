@@ -1170,9 +1170,8 @@ export async function createUpdate(fd: FormData) {
 
 // ---- Authentication ----
 // Which roles may sign in through each portal.
-// Management portal = Super Admin only. Everyone else uses the Team portal.
-const MANAGEMENT_ROLES = ["SUPER_ADMIN", "SUB_ADMIN"];
-// Sub Admin is included in staff too, so the emailed set-password invite (/staff) works for them.
+// Management portal (/login) = Super Admin only. Everyone else, the Sub Admin included, uses the Team portal (/staff).
+const MANAGEMENT_ROLES = ["SUPER_ADMIN"];
 const STAFF_ROLES = ["SUB_ADMIN", "SALES_HEAD", "SALES_EXEC", "AM_HEAD", "ACCOUNT_MANAGER", "DM_HEAD", "DM_EXEC", "SEO_HEAD", "SEO", "DESIGNER", "EDITOR", "DEV_HEAD", "WEB_DEV", "ACCOUNTANT", "STUDIO_HEAD", "VIDEOGRAPHER"];
 
 export async function login(fd: FormData) {
@@ -1243,9 +1242,9 @@ export async function resetUserPassword(fd: FormData) {
 }
 
 export async function logout() {
-  // Send team members back to the Team Portal (/staff); only admins use /login.
-  const me = await getCurrentUser().catch(() => null);
-  const isAdmin = !!me && (me.role === "SUPER_ADMIN" || me.role === "SUB_ADMIN");
+  // Send team members (and the Sub Admin) back to the Team Portal (/staff); only the Super Admin uses /login.
+  const me = await getRealUser().catch(() => null);
+  const isAdmin = me?.role === "SUPER_ADMIN";
   const store = await cookies();
   store.delete(SESSION_COOKIE);
   store.delete(IMPERSONATE_COOKIE);
