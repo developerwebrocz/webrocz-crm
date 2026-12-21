@@ -6,6 +6,7 @@
 // text on the client's service, e.g. "8 blogs/month · 30 keywords".
 export type WebRoczCount = { field: string; label: string; unit: string };
 export const WEB_ROCZ_CLIENT_SERVICES: { name: string; counts?: WebRoczCount[] }[] = [
+  { name: "Digital Marketing Services" }, // ticked → printed as its own line on the invoice (first, with the amount)
   { name: "Meta Ads" },
   { name: "Google Ads" },
   { name: "SEO", counts: [{ field: "seoBlogs", label: "Blogs / month", unit: "blogs/month" }, { field: "seoKeywords", label: "Keywords", unit: "keywords" }] },
@@ -51,12 +52,14 @@ export const DM_LINE = "Digital Marketing Services";
 // another way of saying the default line ("Digital Marketing", "All DM") is not a service of its own
 const isGenericDm = (name: string) => /^(all\s*)?(dm|digital\s+marketing(\s+services?)?)$/i.test(name.trim());
 
-// Clean list of service names for the invoice: trimmed, no repeats, no "Digital Marketing".
+// Clean list of service names for the invoice: trimmed, no repeats. "Digital Marketing" / "All DM"
+// are written as "Digital Marketing Services" (the tick of that name), and it always comes first.
 export function invoiceServiceNames(names: string[]): string[] {
   const seen = new Set<string>();
-  return names.map((c) => String(c ?? "").trim().replace(/\s+/g, " ")).filter((c) => {
+  const list = names.map((c) => String(c ?? "").trim().replace(/\s+/g, " ")).map((c) => (c && isGenericDm(c) ? DM_LINE : c));
+  return [...list.filter((c) => c === DM_LINE), ...list.filter((c) => c !== DM_LINE)].filter((c) => {
     const k = c.toLowerCase();
-    if (!c || seen.has(k) || isGenericDm(c)) return false;
+    if (!c || seen.has(k)) return false;
     seen.add(k);
     return true;
   });
