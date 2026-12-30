@@ -46,7 +46,8 @@ export function invoiceExtraLines(customs: string[]): string[] {
 
 // ---- What a Web Rocz / Web Rocz Pvt Ltd invoice prints as its service lines ----
 // • services ticked and / or typed with "+ Add service" → exactly those, one line each
-//   (the first line carries the invoice amount, the others read "Included");
+//   (each with the amount typed beside it; with no amounts typed the first line carries the
+//   invoice amount, the others read "Included");
 // • nothing ticked and nothing added → one line, "Digital Marketing Services".
 export const DM_LINE = "Digital Marketing Services";
 // another way of saying the default line ("Digital Marketing", "All DM") is not a service of its own
@@ -68,9 +69,33 @@ export function invoiceServiceNames(names: string[]): string[] {
 export type DmInvoiceItem = { name: string; qty: number; rate: number; amount: number; picked?: boolean };
 // Lines saved with a new invoice. `picked` on the first line says: these are exactly what was
 // chosen on the form (so an invoice saved with nothing chosen keeps "Digital Marketing Services").
-export function buildDmInvoiceItems(names: string[], amount: number): DmInvoiceItem[] {
+// `lineAmounts` (same order as `names`): the amount typed beside each service, e.g. Digital
+// Marketing Services 25,000 + Video editing 3,000. When any is given, each line carries its own
+// amount (shared out of `amount` in the same proportion, so the lines always add up to the
+// invoice amount exactly) and a service left blank reads "Included". Without them, line 1
+// carries the whole amount as before.
+export function buildDmInvoiceItems(names: string[], amount: number, lineAmounts: number[] = []): DmInvoiceItem[] {
   const list = invoiceServiceNames(names);
-  return (list.length ? list : [DM_LINE]).map((name, i) => ({ name, qty: 1, rate: i === 0 ? amount : 0, amount: i === 0 ? amount : 0, ...(i === 0 ? { picked: true } : {}) }));
+  const typed = new Map<string, number>();
+  names.forEach((raw, i) => {
+    const c = String(raw ?? "").trim().replace(/\s+/g, " ");
+    if (!c) return;
+    const k = (isGenericDm(c) ? DM_LINE : c).toLowerCase();
+    const v = Math.max(0, Number(lineAmounts[i]) || 0);
+    typed.set(k, (typed.get(k) ?? 0) + v);
+  });
+  const amts = list.map((nm) => typed.get(nm.toLowerCase()) ?? 0);
+  const sum = amts.reduce((a, v) => a + v, 0);
+  if (!list.length || sum <= 0) {
+    return (list.length ? list : [DM_LINE]).map((name, i) => ({ name, qty: 1, rate: i === 0 ? amount : 0, amount: i === 0 ? amount : 0, ...(i === 0 ? { picked: true } : {}) }));
+  }
+  const lastPriced = amts.map((v, i) => (v > 0 ? i : -1)).filter((i) => i >= 0).pop() ?? 0;
+  let given = 0;
+  return list.map((name, i) => {
+    let a = 0;
+    if (amts[i] > 0) { a = i === lastPriced ? amount - given : Math.round((amount * amts[i]) / sum); given += a; }
+    return { name, qty: 1, rate: a, amount: a, ...(i === 0 ? { picked: true } : {}) };
+  });
 }
 
 // Lines to print. New invoices print what was saved. Invoices saved before this rule did not

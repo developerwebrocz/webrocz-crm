@@ -143,7 +143,7 @@ export async function addWebRoczPvtInvoice(_prev: PvtInvoiceResult, fd: FormData
       ...(state ? { clientState: state, placeOfSupply: state } : {}),
       // the services ticked / added on the form, one line each (line 1 carries the amount) —
       // or one "Digital Marketing Services" line when none was chosen
-      items: JSON.stringify(buildDmInvoiceItems(fd.getAll("services").map((v) => String(v)), base)),
+      items: JSON.stringify(buildDmInvoiceItems(fd.getAll("services").map((v) => String(v)), base, fd.getAll("serviceAmounts").map((v) => Number(v) || 0))),
       subtotal: base, taxPct, taxAmount, total, received, paymentProof: proofUrl, invoiceDoc: invoiceDocUrl,
       ...(currency !== "INR" ? { currency, fxRate, fxSubtotal, fxTax, fxTotal } : {}),
       paymentStatus: received >= total ? "Fully Received" : received > 0 ? "Partially Received" : "Pending",

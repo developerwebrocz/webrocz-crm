@@ -21,6 +21,9 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
   const today = todayIST(); // today in India
   const [on, setOn] = useState<Record<string, boolean>>({});
   const [customs, setCustoms] = useState<string[]>([]);
+  // Optional amount (before GST) typed beside each service (ticked: by name; "+ Add service" rows: by position).
+  const [lineAmt, setLineAmt] = useState<Record<string, string>>({});
+  const [customAmts, setCustomAmts] = useState<string[]>([]);
   const [gstin, setGstin] = useState("");
   const [amount, setAmount] = useState("");
   // Invoice number: the next one in the Pvt Ltd series is suggested, and stays editable.
@@ -68,7 +71,10 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
   // The invoice lists the services ticked / added here (first line carries the amount, GST is
   // added on top by the save action); with nothing chosen it carries one "Digital Marketing
   // Services" line.
-  const picked = [...PVT_SERVICES.filter((k) => on[k]), ...customs.map((c) => c.trim()).filter(Boolean)];
+  // With an amount beside the services, the amount before GST is their sum (e.g. 25,000 + 3,000).
+  const rows = [...PVT_SERVICES.filter((k) => on[k]).map((k) => ({ name: k, amt: lineAmt[k] })), ...customs.map((c, i) => ({ name: c.trim(), amt: customAmts[i] })).filter((x) => x.name)];
+  const picked = rows.map((x) => x.name);
+  const lineAmts = rows.map((x) => Math.max(0, Number(x.amt) || 0));
   // Two linked boxes: type the amount before GST, or type the total with GST — the other one
   // follows. The total is what gets saved on the invoice, exactly as shown.
   const [gross, setGross] = useState("");
@@ -81,8 +87,9 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
   const money = (v: number) => (cad ? "CA$" : "₹") + (v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const typeBase = (v: string) => { setAmount(v); const b = Math.max(0, rnd(Number(v) || 0)); setGross(v === "" ? "" : String(rnd(b + (b * GST_PCT) / 100))); };
   const typeGross = (v: string) => { setGross(v); const g = Math.max(0, rnd(Number(v) || 0)); setAmount(v === "" ? "" : String(rnd((g * 100) / (100 + GST_PCT)))); };
-  const total = Math.max(0, rnd(Number(gross) || 0));
-  const base = Math.max(0, rnd(Number(amount) || 0));
+  const lineSum = rnd(lineAmts.reduce((a, v) => a + v, 0));
+  const total = lineSum > 0 ? rnd(lineSum + (lineSum * GST_PCT) / 100) : Math.max(0, rnd(Number(gross) || 0));
+  const base = lineSum > 0 ? lineSum : Math.max(0, rnd(Number(amount) || 0));
   const gstAmount = Math.max(0, rnd(total - base));
   const rate = Number(fxRate) || 0;
   const [err, setErr] = useState("");
@@ -101,6 +108,7 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
         </div>
         <form action={save} className="space-y-3 overflow-y-auto scroll-thin px-6 py-4">
           {picked.map((sv, i) => <input key={i} type="hidden" name="services" value={sv} />)}
+          {lineAmts.map((v, i) => <input key={i} type="hidden" name="serviceAmounts" value={String(v)} />)}
           <datalist id="webrocz-pvt-inv-client-names">{clientNames.map((nm) => <option key={nm} value={nm} />)}</datalist>
 
           <div className="grid grid-cols-2 gap-3">
@@ -117,15 +125,19 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
             <span className="eyebrow">Services</span>
             <div className="mt-1.5 space-y-2 rounded-[10px] border border-[var(--line)] p-3">
               {PVT_SERVICES.map((sv) => (
-                <label key={sv} className="flex cursor-pointer items-center gap-2 text-[13px] font-medium">
-                  <input type="checkbox" checked={on[sv] || false} onChange={(e) => tick(sv, e.target.checked)} className="h-4 w-4 accent-[var(--violet)]" /> {sv}
-                  {on[sv] && detailOf(sv) ? <span className="text-[11px] font-normal text-[var(--muted)]">· {detailOf(sv)}</span> : null}
-                </label>
+                <div key={sv} className="flex min-h-8 items-center gap-2">
+                  <label className="flex flex-1 cursor-pointer items-center gap-2 text-[13px] font-medium">
+                    <input type="checkbox" checked={on[sv] || false} onChange={(e) => tick(sv, e.target.checked)} className="h-4 w-4 accent-[var(--violet)]" /> {sv}
+                    {on[sv] && detailOf(sv) ? <span className="text-[11px] font-normal text-[var(--muted)]">· {detailOf(sv)}</span> : null}
+                  </label>
+                  {on[sv] && <input type="number" min={0} step="any" value={lineAmt[sv] ?? ""} onChange={(e) => { setLineAmt((p) => ({ ...p, [sv]: e.target.value })); setErr(""); }} className="input !h-8 w-[120px] flex-none !py-0 text-right tnum" placeholder="Amount" title="Amount for this service (optional)" />}
+                </div>
               ))}
               {customs.map((c, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <input value={c} onChange={(e) => editCustoms((cs) => cs.map((v, j) => (j === i ? e.target.value : v)))} className="input flex-1" placeholder="Other service" />
-                  <button type="button" onClick={() => editCustoms((cs) => cs.filter((_, j) => j !== i))} title="Remove" className="grid h-8 w-8 flex-none place-items-center rounded-[8px] border border-[var(--line-2)] text-[var(--rose)] hover:bg-[color-mix(in_srgb,var(--rose)_10%,white)]"><X size={14} /></button>
+                  <input type="number" min={0} step="any" value={customAmts[i] ?? ""} onChange={(e) => { setCustomAmts((a) => { const n = [...a]; n[i] = e.target.value; return n; }); setErr(""); }} className="input !h-8 w-[120px] flex-none !py-0 text-right tnum" placeholder="Amount" title="Amount for this service (optional)" />
+                  <button type="button" onClick={() => { editCustoms((cs) => cs.filter((_, j) => j !== i)); setCustomAmts((a) => a.filter((_, j) => j !== i)); }} title="Remove" className="grid h-8 w-8 flex-none place-items-center rounded-[8px] border border-[var(--line-2)] text-[var(--rose)] hover:bg-[color-mix(in_srgb,var(--rose)_10%,white)]"><X size={14} /></button>
                 </div>
               ))}
               <button type="button" onClick={() => editCustoms((cs) => [...cs, ""])} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[var(--violet)] hover:underline"><Plus size={13} /> Add service</button>
@@ -147,14 +159,14 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
                 <span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Amount ({cad ? "CA$" : "₹"}) <span className="font-normal normal-case text-[var(--faint)]">before GST</span></span>
-                <input name="amount" type="number" min={0} step="any" value={amount} onChange={(e) => { typeBase(e.target.value); setErr(""); }} className={"input mt-1.5 !text-[17px] !font-extrabold tnum" + (err && base <= 0 ? " !border-[var(--rose)]" : "")} placeholder="0" />
+                <input name="amount" type="number" min={0} step="any" value={lineSum > 0 ? String(lineSum) : amount} readOnly={lineSum > 0} onChange={(e) => { typeBase(e.target.value); setErr(""); }} className={"input mt-1.5 !text-[17px] !font-extrabold tnum" + (lineSum > 0 ? " bg-[var(--surface-2)]" : "") + (err && base <= 0 ? " !border-[var(--rose)]" : "")} placeholder="0" />
               </label>
               <label className="block">
                 <span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Total ({cad ? "CA$" : "₹"}) <span className="font-normal normal-case text-[var(--faint)]">with GST</span></span>
-                <input name="grandTotal" type="number" min={0} step="any" value={gross} onChange={(e) => { typeGross(e.target.value); setErr(""); }} className={"input mt-1.5 !text-[17px] !font-extrabold tnum" + (err && base <= 0 ? " !border-[var(--rose)]" : "")} placeholder="0" />
+                <input name={lineSum > 0 ? undefined : "grandTotal"} type="number" min={0} step="any" value={lineSum > 0 ? String(total) : gross} readOnly={lineSum > 0} onChange={(e) => { typeGross(e.target.value); setErr(""); }} className={"input mt-1.5 !text-[17px] !font-extrabold tnum" + (lineSum > 0 ? " bg-[var(--surface-2)]" : "") + (err && base <= 0 ? " !border-[var(--rose)]" : "")} placeholder="0" />
               </label>
             </div>
-            <div className="mt-1.5 text-[11.5px] text-[var(--faint)]">Fill either box — the other is worked out. The invoice is saved with exactly the total shown.</div>
+            <div className="mt-1.5 text-[11.5px] text-[var(--faint)]">{lineSum > 0 ? "Added up from the amounts beside the services (before GST)." : "Fill either box — the other is worked out. Or type an amount (before GST) beside each service."} The invoice is saved with exactly the total shown.</div>
             <div className="mt-2 flex items-center justify-between text-[12px] text-[var(--muted)]"><span>GST {GST_PCT}%</span><span className="tnum">{money(gstAmount)}</span></div>
             <div className="mt-1.5 flex items-center justify-between border-t border-[var(--line)] pt-1.5"><span className="text-[12px] font-bold uppercase tracking-wide text-[var(--muted)]">Invoice total</span><span className="text-[22px] font-extrabold tnum text-[var(--violet)]">{money(total)}</span></div>
             {cad && rate > 0 && total > 0 && <div className="mt-1 text-right text-[11.5px] text-[var(--muted)]">In ₹ for the books: <b className="text-[var(--ink-2)] tnum">{inr(Math.round(total * rate))}</b> (1 CAD = ₹{rate})</div>}
