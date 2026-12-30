@@ -6,6 +6,7 @@
 // Step 2 — delete one entry by its id (shown in the preview):
 //
 //   npx tsx prisma/remove-payment.ts 'invoice=NG/2026-27/067' 'id=<entry id>' --apply
+//       (or 'amount=-25000' instead of the id, when only one entry has that amount)
 //       deletes the entry only; the invoice's "Received" amount stays as it is now.
 //   npx tsx prisma/remove-payment.ts 'invoice=NG/2026-27/067' 'id=<entry id>' --apply --undo
 //       deletes the entry AND undoes its effect on "Received" (a ₹-25,000 entry adds ₹25,000 back).
@@ -50,10 +51,13 @@ async function main() {
   console.log(`  Total ${inr(inv.total)} · Received ${inr(inv.received)} · ${inv.paymentStatus}`);
   console.log(`  ${inv.payments.length} payment entr${inv.payments.length === 1 ? "y" : "ies"} (they add up to ${inr(sum)}):`);
   for (const p of inv.payments) console.log(`  - id=${p.id} · ${p.date} · ${inr(p.amount)} · ${p.mode}${p.ref ? ` · ref ${p.ref}` : ""} · "${p.note}" · by ${p.by}${p.receiptNo ? ` · receipt ${p.receiptNo}` : ""} · entered ${p.createdAt.toISOString().slice(0, 16).replace("T", " ")}`);
+  // Pick the entry by its id, or by its exact amount (e.g. 'amount=-25000') when only ONE entry has that amount.
   const id = (args.get("id") ?? "").trim();
-  if (!id) { console.log("\nPreview only — nothing was changed.\nPAY_DONE"); return; }
-  const p = inv.payments.find((x) => x.id === id);
-  if (!p) { console.log(`\nNo entry with id=${id} on this invoice. Nothing was changed.\nPAY_DONE`); return; }
+  const amt = (args.get("amount") ?? "").replace(/[,\s₹]/g, "");
+  if (!id && !amt) { console.log("\nPreview only — nothing was changed.\nPAY_DONE"); return; }
+  const picked = id ? inv.payments.filter((x) => x.id === id) : inv.payments.filter((x) => String(x.amount) === amt);
+  if (picked.length !== 1) { console.log(`\n${picked.length === 0 ? "No entry matches" : `${picked.length} entries match`} ${id ? `id=${id}` : `amount=${amt}`} — nothing was changed. Use the id shown above.\nPAY_DONE`); return; }
+  const p = picked[0];
   const newReceived = UNDO ? Math.max(0, Math.min(inv.total, inv.received - p.amount)) : inv.received;
   const newStatus = UNDO ? statusFor(newReceived, inv.total) : inv.paymentStatus;
   console.log(`\nWill delete: ${p.date} · ${inr(p.amount)} · "${p.note}" · by ${p.by}`);
