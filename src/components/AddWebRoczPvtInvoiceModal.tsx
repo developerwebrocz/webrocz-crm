@@ -126,17 +126,17 @@ export default function AddWebRoczPvtInvoiceModal({ clientNames, close, returnTo
             <div className="mt-1.5 space-y-2 rounded-[10px] border border-[var(--line)] p-3">
               {PVT_SERVICES.map((sv) => (
                 <div key={sv} className="flex min-h-8 items-center gap-2">
-                  <label className="flex flex-1 cursor-pointer items-center gap-2 text-[13px] font-medium">
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-[13px] font-medium">
                     <input type="checkbox" checked={on[sv] || false} onChange={(e) => tick(sv, e.target.checked)} className="h-4 w-4 accent-[var(--violet)]" /> {sv}
                     {on[sv] && detailOf(sv) ? <span className="text-[11px] font-normal text-[var(--muted)]">· {detailOf(sv)}</span> : null}
                   </label>
-                  {on[sv] && <input type="number" min={0} step="any" value={lineAmt[sv] ?? ""} onChange={(e) => { setLineAmt((p) => ({ ...p, [sv]: e.target.value })); setErr(""); }} className="input !h-8 w-[120px] flex-none !py-0 text-right tnum" placeholder="Amount" title="Amount for this service (optional)" />}
+                  {on[sv] && <span className="relative w-[140px] flex-none"><span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[12.5px] text-[var(--muted)]">₹</span><input type="number" min={0} step="any" value={lineAmt[sv] ?? ""} onChange={(e) => { setLineAmt((p) => ({ ...p, [sv]: e.target.value })); setErr(""); }} className="input !h-8 !w-full !py-0 !pl-6 text-right text-[13px] tnum" placeholder="Amount" title="Amount for this service (optional)" /></span>}
                 </div>
               ))}
               {customs.map((c, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <input value={c} onChange={(e) => editCustoms((cs) => cs.map((v, j) => (j === i ? e.target.value : v)))} className="input flex-1" placeholder="Other service" />
-                  <input type="number" min={0} step="any" value={customAmts[i] ?? ""} onChange={(e) => { setCustomAmts((a) => { const n = [...a]; n[i] = e.target.value; return n; }); setErr(""); }} className="input !h-8 w-[120px] flex-none !py-0 text-right tnum" placeholder="Amount" title="Amount for this service (optional)" />
+                  <span className="relative w-[140px] flex-none"><span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[12.5px] text-[var(--muted)]">₹</span><input type="number" min={0} step="any" value={customAmts[i] ?? ""} onChange={(e) => { setCustomAmts((a) => { const n = [...a]; n[i] = e.target.value; return n; }); setErr(""); }} className="input !h-8 !w-full !py-0 !pl-6 text-right text-[13px] tnum" placeholder="Amount" title="Amount for this service (optional)" /></span>
                   <button type="button" onClick={() => { editCustoms((cs) => cs.filter((_, j) => j !== i)); setCustomAmts((a) => a.filter((_, j) => j !== i)); }} title="Remove" className="grid h-8 w-8 flex-none place-items-center rounded-[8px] border border-[var(--line-2)] text-[var(--rose)] hover:bg-[color-mix(in_srgb,var(--rose)_10%,white)]"><X size={14} /></button>
                 </div>
               ))}
